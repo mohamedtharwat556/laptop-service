@@ -10469,21 +10469,21 @@ class AdminManager {
             .sort((a, b) => b[1] - a[1])
             .slice(0, 10);
 
-        // Count recorded by (محمود vs شروق)
-        const recordedByCounts = { 'محمود': 0, 'شروق': 0 };
+        // Count recorded by (user vs شروق)
+        const recordedByCounts = { 'user': 0, 'شروق': 0 };
         this.requests.forEach(req => {
             const rec = req.recordedBy || req.recorded_by || '';
-            if (rec === 'محمود') recordedByCounts['محمود']++;
+            if (rec === 'user' || rec === 'محمود') recordedByCounts['user']++;
             else if (rec === 'شروق') recordedByCounts['شروق']++;
         });
         this.bulkRequests.forEach(req => {
             const rec = req.recordedBy || req.recorded_by || '';
-            if (rec === 'محمود') recordedByCounts['محمود']++;
+            if (rec === 'user' || rec === 'محمود') recordedByCounts['user']++;
             else if (rec === 'شروق') recordedByCounts['شروق']++;
         });
         this.companyRequests.forEach(req => {
             const rec = req.recordedBy || req.recorded_by || '';
-            if (rec === 'محمود') recordedByCounts['محمود']++;
+            if (rec === 'user' || rec === 'محمود') recordedByCounts['user']++;
             else if (rec === 'شروق') recordedByCounts['شروق']++;
         });
 
@@ -10643,7 +10643,7 @@ class AdminManager {
                         ` : '<p style="color: #94a3b8; text-align: center;">لا توجد بيانات</p>'}
                     </div>
 
-                    <!-- Recorded By Statistics (محمود vs شروق) -->
+                    <!-- Recorded By Statistics (user vs شروق) -->
                     <div class="glass-card" style="padding: 1.5rem;">
                         <h3 style="color: #ec4899; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
                             <i class="fas fa-edit"></i>
@@ -10651,8 +10651,8 @@ class AdminManager {
                         </h3>
                         <div style="display: flex; justify-content: space-around; align-items: center; margin-top: 2rem;">
                             <div style="text-align: center;">
-                                <div style="font-size: 3rem; font-weight: 700; color: #3b82f6;">${recordedByCounts['محمود']}</div>
-                                <div style="color: #94a3b8; margin-top: 0.5rem;">محمود</div>
+                                <div style="font-size: 3rem; font-weight: 700; color: #3b82f6;">${recordedByCounts['user']}</div>
+                                <div style="color: #94a3b8; margin-top: 0.5rem;">user</div>
                             </div>
                             <div style="font-size: 2rem; color: #94a3b8;">vs</div>
                             <div style="text-align: center;">
@@ -10663,7 +10663,7 @@ class AdminManager {
                         <div style="margin-top: 1.5rem; text-align: center;">
                             <span style="color: #94a3b8;">الإجمالي:</span>
                             <span style="background: rgba(236, 72, 153, 0.2); padding: 0.5rem 1rem; border-radius: 20px; font-weight: 700; color: #ec4899; margin-right: 0.5rem;">
-                                ${recordedByCounts['محمود'] + recordedByCounts['شروق']}
+                                ${recordedByCounts['user'] + recordedByCounts['شروق']}
                             </span>
                         </div>
                     </div>

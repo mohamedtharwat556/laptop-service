@@ -1,8 +1,8 @@
 // Staff credentials (in production, this should be validated on the server)
 const STAFF_CREDENTIALS = {
-    'محمود': {
-        password: 'محمود123',
-        name: 'محمود'
+    'user': {
+        password: 'user123',
+        name: 'user'
     },
     'شروق': {
         password: 'شروق123',
