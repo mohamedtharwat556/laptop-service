@@ -333,7 +333,6 @@ app.get('/api/stats', async (req, res) => {
 });
 
 // Serve all frontend files as static assets from public folder
-app.use('/api/public-request', require('./routes/public-request'));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Serve main page on fallback for SPA routes
