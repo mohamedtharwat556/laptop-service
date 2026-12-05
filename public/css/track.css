@@ -1,0 +1,27 @@
+/* track page: two-field lookup, calm result cards */
+.track-card{max-width:560px;margin:0 auto}
+.track-hint{font-size:.86rem;color:var(--b-muted);margin:-.3rem 0 1rem}
+.track-submit{width:100%;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+.track-error{margin-top:.8rem;padding:.7rem .9rem;border-radius:10px;background:#FDECEC;color:#8A1C1C;border:1px solid #F3C9C9;font-size:.9rem;font-weight:600}
+.track-result{max-width:560px;margin:1.6rem auto 0}
+.track-summary{font-size:.9rem;color:var(--b-muted);margin:0 0 .7rem}
+.track-item{background:var(--b-surface);border:1px solid var(--b-border);border-radius:14px;padding:1rem 1.1rem;margin-bottom:.8rem;box-shadow:0 1px 2px rgba(4,38,77,.05)}
+.track-item-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-bottom:.7rem;margin-bottom:.7rem;border-bottom:1px solid var(--b-border)}
+.track-number{font-weight:700;color:var(--b-text);font-size:1rem;letter-spacing:.01em}
+.track-status{font-size:.8rem;font-weight:700;padding:.28rem .6rem;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.track-status-blue{background:#EAF1FA;color:#063D7D;border-color:#CBD9EC}
+.track-status-amber{background:#FBF3E2;color:#7A5A12;border-color:#EFDFB8}
+.track-status-green{background:#E9F5EC;color:#1F6B36;border-color:#C6E3CE}
+.track-status-grey{background:#F1F3F6;color:#4A5568;border-color:#DDE2E9}
+.track-status-red{background:#FDECEC;color:#8A1C1C;border-color:#F3C9C9}
+.track-row{display:flex;gap:.6rem;align-items:flex-start;padding:.28rem 0;font-size:.92rem;line-height:1.6}
+.track-row-label{color:var(--b-muted);min-width:96px;flex:0 0 auto}
+.track-row-value{color:var(--b-text);flex:1 1 auto;word-break:break-word}
+.track-empty{background:var(--b-surface);border:1px solid var(--b-border);border-radius:14px;padding:1.1rem 1.2rem;text-align:center}
+.track-empty h3{margin:0 0 .4rem;font-size:1.02rem;color:var(--b-text)}
+.track-empty p{margin:0;font-size:.9rem;color:var(--b-muted);line-height:1.7}
+@media (max-width:480px){
+  .track-row{flex-direction:column;gap:.1rem}
+  .track-row-label{min-width:0;font-size:.82rem}
+  .track-item{padding:.9rem 1rem}
+}
