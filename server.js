@@ -107,10 +107,33 @@ app.post('/api/data', async (req, res) => {
 const { authRouter, requireStaff, guardWrites } = require('./server/auth');
 app.use('/api/auth', authRouter);
 
+// Public read-only: the public pages may read the product list and the staff
+// names they show. Every other read and every write still needs a staff session.
+function publicReads(req, res, next) {
+    if (req.method === 'GET' || req.method === 'HEAD') return next();
+    return requireStaff(req, res, next);
+}
+
+app.get('/api/staff-names', async (req, res) => {
+    try {
+        const { createClient } = require('@supabase/supabase-js');
+        const supabase = createClient(
+            process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL,
+            process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY
+        );
+        const { data, error } = await supabase.from('users').select('name, username, role');
+        if (error) throw error;
+        res.json((data || []).map(u => ({ name: u.name, username: u.username, role: u.role })));
+    } catch (error) {
+        console.error('Error fetching staff names:', error);
+        res.status(500).json({ error: error.message });
+    }
+});
+
 // Use routes
 app.use('/api/users', requireStaff, usersRoutes);
 app.use('/api/requests', guardWrites, requestsRoutes);
-app.use('/api/products', requireStaff, productsRoutes);
+app.use('/api/products', publicReads, productsRoutes);
 app.use('/api/bulk-requests', guardWrites, bulkRequestsRoutes);
 app.use('/api/company-requests', guardWrites, companyRequestsRoutes);
 app.use('/api/chat', require('./routes/chat'));
