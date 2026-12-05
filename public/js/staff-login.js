@@ -1,15 +1,4 @@
-// Staff credentials (in production, this should be validated on the server)
-const STAFF_CREDENTIALS = {
-    'user': {
-        password: 'user123',
-        name: 'user'
-    },
-    'شروق': {
-        password: 'شروق123',
-        name: 'شروق'
-    }
-};
-
+// Login is validated by the server only (/api/auth/login).
 class StaffLoginManager {
     constructor() {
         this.init();
@@ -20,63 +9,76 @@ class StaffLoginManager {
         if (form) {
             form.addEventListener('submit', (e) => this.handleLogin(e));
         }
-
-        // Check if already logged in
         this.checkExistingSession();
     }
 
     checkExistingSession() {
         const loggedInStaff = localStorage.getItem('loggedInStaff');
         if (loggedInStaff) {
-            const staff = JSON.parse(loggedInStaff);
-            this.redirectToRequestPage(staff.name);
+            try {
+                const staff = JSON.parse(loggedInStaff);
+                this.redirectToRequestPage(staff.name, staff.role);
+            } catch (e) {
+                localStorage.removeItem('loggedInStaff');
+            }
         }
     }
 
-    handleLogin(e) {
+    async handleLogin(e) {
         e.preventDefault();
 
         const form = e.target;
         const username = form.querySelector('[name="username"]').value.trim();
         const password = form.querySelector('[name="password"]').value;
-
         const errorDiv = document.getElementById('loginError');
         const errorMessage = document.getElementById('errorMessage');
+        const submitBtn = form.querySelector('button[type="submit"]') || form.querySelector('button');
 
-        // Validate credentials
-        const serverSession = fetch('/api/auth/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username, password })
-        }).catch(() => null);
+        if (submitBtn) submitBtn.disabled = true;
 
-        if (STAFF_CREDENTIALS[username] && STAFF_CREDENTIALS[username].password === password) {
-            // Successful login
+        try {
+            const response = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok || !data.user) {
+                if (errorDiv) errorDiv.style.display = 'block';
+                if (errorMessage) errorMessage.textContent = data.message || 'اسم المستخدم أو كلمة المرور غير صحيحة';
+                return;
+            }
+
             const staffInfo = {
-                name: STAFF_CREDENTIALS[username].name,
-                username: username,
+                name: data.user.name,
+                username: data.user.username,
+                role: data.user.role,
                 loginTime: new Date().toISOString()
             };
 
-            // Store in localStorage
             localStorage.setItem('loggedInStaff', JSON.stringify(staffInfo));
+            sessionStorage.setItem('YAS_currentUser', JSON.stringify({ username: staffInfo.username, name: staffInfo.name }));
+            sessionStorage.setItem('YAS_userRole', staffInfo.role);
 
-            // Hide error
-            errorDiv.style.display = 'none';
+            if (errorDiv) errorDiv.style.display = 'none';
 
-            // Redirect to request page
-            serverSession.then(() => this.redirectToRequestPage(staffInfo.name));
-        } else {
-            // Failed login
-            errorDiv.style.display = 'block';
-            errorMessage.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+            this.redirectToRequestPage(staffInfo.name, staffInfo.role);
+        } catch (err) {
+            if (errorDiv) errorDiv.style.display = 'block';
+            if (errorMessage) errorMessage.textContent = 'تعذر الاتصال بالسيرفر، جرب تاني';
+        } finally {
+            if (submitBtn) submitBtn.disabled = false;
         }
     }
 
-    redirectToRequestPage(staffName) {
-        // Get the redirect target from URL parameter or default to customer.html
+    redirectToRequestPage(staffName, role) {
+        // Get the redirect target from the URL, otherwise send the admin and the
+        // section managers to the dashboard and the rest to the request form.
         const urlParams = new URLSearchParams(window.location.search);
-        const redirect = urlParams.get('redirect') || 'customer.html';
+        const dashboardRoles = ['admin', 'company', 'hikvision'];
+        const fallback = dashboardRoles.indexOf(role) !== -1 ? 'admin.html' : 'customer.html';
+        const redirect = urlParams.get('redirect') || fallback;
 
         // Add staff name as parameter
         const redirectUrl = `${redirect}?staff=${encodeURIComponent(staffName)}`;

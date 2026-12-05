@@ -52,21 +52,29 @@ class APIStorageManager {
      * Sync all data from server
      */
     async syncFromServer() {
+        // Public pages may only read the product list and the staff names.
+        // The request lists and the rest of the staff data need a session.
+        const staffPages = ['/admin.html', '/customer.html', '/company-customer.html', '/bulk-customer.html'];
+        const isStaffPage = staffPages.some(p => window.location.pathname.endsWith(p));
         try {
-            const [users, requests, products, orders, categories] = await Promise.all([
+            if (!isStaffPage) {
+                const [products, names] = await Promise.all([
+                    this.fetchAPI('/products').catch(() => null),
+                    this.fetchAPI('/staff-names').catch(() => null)
+                ]);
+                if (products) this.cache.products = products;
+                if (names) this.cache.users = names;
+                this.saveToCache();
+                return;
+            }
+            const [users, requests, products] = await Promise.all([
                 this.fetchAPI('/users'),
                 this.fetchAPI('/requests'),
-                this.fetchAPI('/products'),
-                this.fetchAPI('/orders'),
-                this.fetchAPI('/categories')
+                this.fetchAPI('/products')
             ]);
-
             this.cache.users = users || [];
             this.cache.requests = requests || [];
             this.cache.products = products || [];
-            this.cache.orders = orders || [];
-            this.cache.categories = categories || [];
-
             this.saveToCache();
             console.log('✅ Data synced from server');
         } catch (error) {

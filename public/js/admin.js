@@ -63,6 +63,31 @@ class AdminManager {
                 }
             }
 
+            // No stored user: ask the server whether a staff session is already open
+            if (!this.currentUser || !this.userRole) {
+                try {
+                    const meResponse = await fetch('/api/auth/me');
+                    if (meResponse.ok) {
+                        const meData = await meResponse.json();
+                        const me = meData.user || {};
+                        if (me.username) {
+                            this.currentUser = { username: me.username, name: me.name || me.username };
+                            this.userRole = me.role || 'staff';
+                            sessionStorage.setItem('YAS_currentUser', JSON.stringify(this.currentUser));
+                            sessionStorage.setItem('YAS_userRole', this.userRole);
+                            localStorage.setItem('loggedInStaff', JSON.stringify({
+                                name: this.currentUser.name,
+                                username: this.currentUser.username,
+                                role: this.userRole,
+                                loginTime: new Date().toISOString()
+                            }));
+                            this.updateUserUI();
+                            await this.loadData();
+                        }
+                    }
+                } catch (e) {}
+            }
+
             // If no user, show login modal
             if (!this.currentUser || !this.userRole) {
                 this.showAdminLoginModal();
@@ -354,52 +379,40 @@ class AdminManager {
         const password = form.adminPassword.value.trim();
         const errorMessage = document.getElementById('adminLoginErrorMessage');
 
-        console.log('🔐 Login attempt:', { username, password });
+        try {
+            // The server is the only place a password is checked.
+            const response = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await response.json().catch(() => ({}));
 
-        // Define users
-        const users = {
-            'Admin2026': { password: 'Admin123', role: 'admin', name: 'المسؤول الرئيسي' },
-            'company': { password: 'company123', role: 'company', name: 'مسؤول الشركات' },
-            'hikvision': { password: 'hikvision123', role: 'hikvision', name: 'مسؤول Hikvision' }
-        };
+            if (!response.ok || !data.user) {
+                if (errorMessage) errorMessage.style.display = 'block';
+                toast.error(data.message || 'اسم المستخدم أو كلمة المرور غير صحيحة');
+                return;
+            }
 
-        console.log('🔐 Users object:', users);
-        console.log('🔐 User found:', users[username]);
-        console.log('🔐 Password match:', users[username] && users[username].password === password);
+            this.currentUser = { username: data.user.username, name: data.user.name };
+            this.userRole = data.user.role || 'staff';
 
-        if (users[username] && users[username].password === password) {
-            // Login successful
-            this.currentUser = {
-                username: username,
-                name: users[username].name
-            };
-            this.userRole = users[username].role;
-
-            console.log('✅ Login successful:', this.currentUser, this.userRole);
-
-            // Save to sessionStorage
             sessionStorage.setItem('YAS_currentUser', JSON.stringify(this.currentUser));
             sessionStorage.setItem('YAS_userRole', this.userRole);
+            localStorage.setItem('loggedInStaff', JSON.stringify({
+                name: this.currentUser.name,
+                username: this.currentUser.username,
+                role: this.userRole,
+                loginTime: new Date().toISOString()
+            }));
 
-            // Open the staff session the data API requires before any data is loaded
-            try {
-                await fetch('/api/auth/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username, password })
-                });
-            } catch (e) {}
-
-            // Hide modal
             const modal = document.getElementById('adminLoginModal');
             if (modal) {
                 modal.style.display = 'none';
             }
 
-            // Update UI
             this.updateUserUI();
 
-            // Load data and switch to appropriate section
             this.loadData().then(() => {
                 if (this.userRole === 'hikvision') {
                     this.switchSection('hikvision-requests');
@@ -409,13 +422,9 @@ class AdminManager {
             });
 
             toast.success(`مرحباً ${this.currentUser.name}`);
-        } else {
-            // Login failed
-            console.log('❌ Login failed');
-            if (errorMessage) {
-                errorMessage.style.display = 'block';
-            }
-            toast.error('اسم المستخدم أو كلمة المرور غير صحيحة');
+        } catch (err) {
+            if (errorMessage) errorMessage.style.display = 'block';
+            toast.error('تعذر الاتصال بالسيرفر، جرب تاني');
         }
     }
 
