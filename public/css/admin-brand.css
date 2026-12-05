@@ -230,3 +230,9 @@ html body #requestsSection tbody td:last-child,html body #company-requestsSectio
 html body #requestsSection .table-container,html body #company-requestsSection .table-container{overflow-x:auto!important}
 html body #requestsSection table,html body #company-requestsSection table{width:100%!important}
 /* YAS fix10 end */
+
+
+/* ===== YAS fix11: tighten column padding so the whole table fits the card ===== */
+html body #requestsSection thead th,html body #company-requestsSection thead th{padding-left:.32rem!important;padding-right:.32rem!important}
+html body #requestsSection tbody td,html body #company-requestsSection tbody td{padding-left:.32rem!important;padding-right:.32rem!important}
+/* YAS fix11 end */
