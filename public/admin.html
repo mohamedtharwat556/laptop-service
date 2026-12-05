@@ -39,11 +39,11 @@
                 </a>
                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                     <div style="position: relative;">
-                        <button id="totalNotificationBtn" onclick="adminManager.toggleNotificationDropdown('all')" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.1)); border: 2px solid #3b82f6; border-radius: 12px; padding: 0.6rem 1.2rem; color: #94a3b8; cursor: pointer; position: relative; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);" title="طلبات اليوم" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(59, 130, 246, 0.4)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(59, 130, 246, 0.2)';">
-                            <i class="fas fa-bell" style="font-size: 1.2rem; color: #3b82f6;"></i>
-                            <span id="totalNotificationBadge" style="display: none; position: absolute; top: -8px; right: -8px; background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; border-radius: 50%; width: 22px; height: 22px; font-size: 0.75rem; font-weight: 700; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(59, 130, 246, 0.6); animation: pulse 2s infinite;">0</span>
+                        <button id="totalNotificationBtn" onclick="adminManager.toggleNotificationDropdown('all')" style="background: linear-gradient(135deg, rgba(6, 61, 125, 0.2), rgba(4, 38, 77, 0.1)); border: 2px solid #063D7D; border-radius: 12px; padding: 0.6rem 1.2rem; color: #94a3b8; cursor: pointer; position: relative; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(6, 61, 125, 0.2);" title="طلبات اليوم" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(6, 61, 125, 0.4)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(6, 61, 125, 0.2)';">
+                            <i class="fas fa-bell" style="font-size: 1.2rem; color: #063D7D;"></i>
+                            <span id="totalNotificationBadge" style="display: none; position: absolute; top: -8px; right: -8px; background: linear-gradient(135deg, #063D7D, #04264D); color: white; border-radius: 50%; width: 22px; height: 22px; font-size: 0.75rem; font-weight: 700; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(6, 61, 125, 0.6); animation: pulse 2s infinite;">0</span>
                         </button>
-                        <div id="totalNotificationDropdown" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 0.5rem; background: rgba(30, 41, 59, 0.98); backdrop-filter: blur(20px); border: 2px solid rgba(59, 130, 246, 0.3); border-radius: 12px; width: 320px; max-height: 400px; overflow: hidden; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4); z-index: 10000;"></div>
+                        <div id="totalNotificationDropdown" style="display: none; position: absolute; top: 100%; right: 0; margin-top: 0.5rem; background: #FFFFFF; border: 1px solid rgba(6, 61, 125, 0.14); border-radius: 12px; width: 320px; max-height: 400px; overflow: hidden; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4); z-index: 10000;"></div>
                     </div>
                 </div>
                 <button class="dark-mode-toggle" id="darkModeToggle" title="تبديل الوضع الليل">
@@ -76,10 +76,10 @@
                     </a>
                 </li>
                 <li class="sidebar-nav-item">
-                    <a href="#today-requests" class="sidebar-nav-link" data-section="today-requests" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(37, 99, 235, 0.15)); border: 2px solid #3b82f6; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); animation: pulse-border 2s infinite;">
-                        <i class="fas fa-calendar-day" style="color: #3b82f6; font-size: 1.1rem;"></i>
-                        <span style="font-weight: 700; color: #3b82f6;">طلبات اليوم</span>
-                        <span id="sidebarTodayBadge" style="background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; border-radius: 50%; width: 24px; height: 24px; font-size: 0.75rem; font-weight: 700; align-items: center; justify-content: center; margin-left: auto; display: none; box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);">0</span>
+                    <a href="#today-requests" class="sidebar-nav-link" data-section="today-requests" style="background: linear-gradient(135deg, rgba(6, 61, 125, 0.25), rgba(4, 38, 77, 0.15)); border: 2px solid #063D7D; box-shadow: 0 4px 15px rgba(6, 61, 125, 0.3); animation: pulse-border 2s infinite;">
+                        <i class="fas fa-calendar-day" style="color: #063D7D; font-size: 1.1rem;"></i>
+                        <span style="font-weight: 700; color: #063D7D;">طلبات اليوم</span>
+                        <span id="sidebarTodayBadge" style="background: linear-gradient(135deg, #063D7D, #04264D); color: white; border-radius: 50%; width: 24px; height: 24px; font-size: 0.75rem; font-weight: 700; align-items: center; justify-content: center; margin-left: auto; display: none; box-shadow: 0 0 10px rgba(6, 61, 125, 0.5);">0</span>
                     </a>
                 </li>
                 <li class="sidebar-nav-item">
@@ -101,7 +101,7 @@
                     </a>
                 </li>
                 <li class="sidebar-nav-item">
-                    <a href="#hikvision-requests" class="sidebar-nav-link" data-section="hikvision-requests" style="color: #f59e0b; font-weight: 600;">
+                    <a href="#hikvision-requests" class="sidebar-nav-link" data-section="hikvision-requests" style="color: #A57F0F; font-weight: 600;">
                         <i class="fas fa-video"></i>
                         Hikvision
                     </a>
@@ -125,14 +125,14 @@
                     </a>
                 </li>
                 <li class="sidebar-nav-item">
-                    <a href="#critical-orders" class="sidebar-nav-link" data-section="critical-orders" style="color: #ef4444; font-weight: 600;">
+                    <a href="#critical-orders" class="sidebar-nav-link" data-section="critical-orders" style="color: #B91C1C; font-weight: 600;">
                         <i class="fas fa-exclamation-circle"></i>
                         الطلبات الحرجة
-                        <span id="sidebarCriticalBadge" style="background: linear-gradient(135deg, #ef4444, #dc2626); color: white; border-radius: 50%; width: 24px; height: 24px; font-size: 0.75rem; font-weight: 700; align-items: center; justify-content: center; margin-left: auto; display: none; box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);">0</span>
+                        <span id="sidebarCriticalBadge" style="background: linear-gradient(135deg, #B91C1C, #991B1B); color: white; border-radius: 50%; width: 24px; height: 24px; font-size: 0.75rem; font-weight: 700; align-items: center; justify-content: center; margin-left: auto; display: none; box-shadow: 0 0 10px rgba(185, 28, 28, 0.5);">0</span>
                     </a>
                 </li>
                 <li class="sidebar-nav-item">
-                    <a href="#duplicate-serials" class="sidebar-nav-link" data-section="duplicate-serials" style="color: #ef4444; font-weight: 600;">
+                    <a href="#duplicate-serials" class="sidebar-nav-link" data-section="duplicate-serials" style="color: #B91C1C; font-weight: 600;">
                         <i class="fas fa-exclamation-triangle"></i>
                         الأرقام المتكررة
                     </a>
@@ -154,9 +154,9 @@
                 <!-- Global Search -->
                 <div style="flex: 1; max-width: 700px; margin-left: auto;">
                     <form id="globalSearchForm">
-                        <div style="display: flex; gap: 0.5rem; background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.1)); padding: 0.75rem; border-radius: 12px; border: 2px solid #3b82f6; box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);">
+                        <div style="display: flex; gap: 0.5rem; background: linear-gradient(135deg, rgba(6, 61, 125, 0.2), rgba(4, 38, 77, 0.1)); padding: 0.75rem; border-radius: 12px; border: 2px solid #063D7D; box-shadow: 0 0 20px rgba(6, 61, 125, 0.3);">
                             <input type="text" id="globalSearchInput" placeholder="بحث شامل - يمكنك البحث بأكثر من كلمة مفصولة بفاصلة (،) أو فاصلة منقوطة (;)..." autocomplete="off" style="flex: 1; padding: 0.75rem; border: none; background: rgba(255, 255, 255, 0.9); color: var(--text-primary, #1e293b); font-size: 1rem; border-radius: 8px; outline: none;">
-                            <button type="submit" class="btn btn-primary" style="padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);">
+                            <button type="submit" class="btn btn-primary" style="padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #063D7D, #04264D); border: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 15px rgba(6, 61, 125, 0.4);">
                                 <i class="fas fa-search"></i> بحث
                             </button>
                         </div>
@@ -180,10 +180,10 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
                         <h2 style="color: #1e293b;">نتائج البحث الشامل</h2>
                         <div style="display: flex; gap: 0.5rem; align-items: center;">
-                            <button id="downloadExcelBtn" onclick="adminManager.downloadSearchResultsToExcel()" class="btn btn-success" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #10b981, #059669); border: none; border-radius: 8px; font-weight: 600; display: none; color: white;">
+                            <button id="downloadExcelBtn" onclick="adminManager.downloadSearchResultsToExcel()" class="btn btn-success" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #15803D, #14532D); border: none; border-radius: 8px; font-weight: 600; display: none; color: white;">
                                 <i class="fas fa-file-excel"></i> تحميل Excel
                             </button>
-                            <button id="editSelectedResultBtn" onclick="adminManager.editSelectedSearchResult()" class="btn btn-primary" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; border-radius: 8px; font-weight: 600; display: none; color: white;">
+                            <button id="editSelectedResultBtn" onclick="adminManager.editSelectedSearchResult()" class="btn btn-primary" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #063D7D, #04264D); border: none; border-radius: 8px; font-weight: 600; display: none; color: white;">
                                 <i class="fas fa-edit"></i> تعديل المحدد
                             </button>
                             <button onclick="document.getElementById('globalSearchResultsModal').style.display = 'none'" style="background: none; border: none; color: #1e293b; font-size: 1.5rem; cursor: pointer;">
@@ -231,7 +231,7 @@
                     <h2>إدارة الطلبات</h2>
                     <div class="search-container">
                         <input type="text" id="requestSearch" class="form-input search-input" placeholder="البحث برقم الهاتف، الاسم، الماركة...">
-                        <button onclick="adminManager.setTodayFilter('requests')" class="btn btn-primary" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #10b981, #059669); border: none; border-radius: 8px; font-weight: 600; white-space: nowrap;">
+                        <button onclick="adminManager.setTodayFilter('requests')" class="btn btn-primary" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #15803D, #14532D); border: none; border-radius: 8px; font-weight: 600; white-space: nowrap;">
                             <i class="fas fa-calendar-day"></i> طلبات اليوم
                         </button>
                         <select id="statusFilter" class="form-select filter-select">
@@ -267,7 +267,7 @@
                             <option value="Medium">متوسطة</option>
                             <option value="Low">منخفضة</option>
                         </select>
-                        <button onclick="adminManager.exportFilteredRequests()" class="btn btn-success" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #10b981, #059669); border: none; border-radius: 8px; font-weight: 600; white-space: nowrap;">
+                        <button onclick="adminManager.exportFilteredRequests()" class="btn btn-success" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #15803D, #14532D); border: none; border-radius: 8px; font-weight: 600; white-space: nowrap;">
                             <i class="fas fa-file-excel"></i> تصدير Excel
                         </button>
                     </div>
@@ -289,41 +289,41 @@
             <div id="today-requestsSection" class="dashboard-section">
                 <div class="dashboard-header">
                     <h2>📅 طلبات اليوم - جميع الأنواع</h2>
-                    <div style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.1)); padding: 1rem; border-radius: 12px; border: 2px solid #3b82f6; margin-bottom: 1rem;">
+                    <div style="background: linear-gradient(135deg, rgba(6, 61, 125, 0.2), rgba(4, 38, 77, 0.1)); padding: 1rem; border-radius: 12px; border: 2px solid #063D7D; margin-bottom: 1rem;">
                         <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
                             <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                <i class="fas fa-laptop" style="color: #3b82f6; font-size: 1.5rem;"></i>
+                                <i class="fas fa-laptop" style="color: #063D7D; font-size: 1.5rem;"></i>
                                 <div>
                                     <div style="font-size: 0.75rem; color: #64748b;">طلبات عادية</div>
-                                    <div id="todayNormalCount" style="font-size: 1.25rem; font-weight: 700; color: #3b82f6;">0</div>
+                                    <div id="todayNormalCount" style="font-size: 1.25rem; font-weight: 700; color: #063D7D;">0</div>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                <i class="fas fa-boxes" style="color: #f59e0b; font-size: 1.5rem;"></i>
+                                <i class="fas fa-boxes" style="color: #A57F0F; font-size: 1.5rem;"></i>
                                 <div>
                                     <div style="font-size: 0.75rem; color: #64748b;">طلبات جملة</div>
-                                    <div id="todayBulkCount" style="font-size: 1.25rem; font-weight: 700; color: #f59e0b;">0</div>
+                                    <div id="todayBulkCount" style="font-size: 1.25rem; font-weight: 700; color: #A57F0F;">0</div>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                <i class="fas fa-building" style="color: #8b5cf6; font-size: 1.5rem;"></i>
+                                <i class="fas fa-building" style="color: #C9A227; font-size: 1.5rem;"></i>
                                 <div>
                                     <div style="font-size: 0.75rem; color: #64748b;">موظفي الشركة</div>
-                                    <div id="todayCompanyCount" style="font-size: 1.25rem; font-weight: 700; color: #8b5cf6;">0</div>
+                                    <div id="todayCompanyCount" style="font-size: 1.25rem; font-weight: 700; color: #C9A227;">0</div>
                                 </div>
                             </div>
                             <div style="display: flex; align-items: center; gap: 0.5rem; margin-left: auto;">
-                                <i class="fas fa-calendar-day" style="color: #10b981; font-size: 1.5rem;"></i>
+                                <i class="fas fa-calendar-day" style="color: #15803D; font-size: 1.5rem;"></i>
                                 <div>
                                     <div style="font-size: 0.75rem; color: #64748b;">الإجمالي</div>
-                                    <div id="todayTotalCount" style="font-size: 1.5rem; font-weight: 700; color: #10b981;">0</div>
+                                    <div id="todayTotalCount" style="font-size: 1.5rem; font-weight: 700; color: #15803D;">0</div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="search-container">
                         <input type="text" id="todaySearchInput" class="form-input search-input" placeholder="بحث في طلبات اليوم..." style="width: 300px;">
-                        <button onclick="adminManager.exportTodayRequests()" class="btn btn-success" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #10b981, #059669); border: none; border-radius: 8px; font-weight: 600; white-space: nowrap;">
+                        <button onclick="adminManager.exportTodayRequests()" class="btn btn-success" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #15803D, #14532D); border: none; border-radius: 8px; font-weight: 600; white-space: nowrap;">
                             <i class="fas fa-file-excel"></i> تصدير Excel
                         </button>
                     </div>
@@ -331,7 +331,7 @@
                 
                 <!-- Tabs for different request types -->
                 <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
-                    <button onclick="adminManager.showTodayTab('all')" class="btn btn-primary" id="todayTabAll" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; border-radius: 8px; font-weight: 600;">
+                    <button onclick="adminManager.showTodayTab('all')" class="btn btn-primary" id="todayTabAll" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #063D7D, #04264D); border: none; border-radius: 8px; font-weight: 600;">
                         <i class="fas fa-list"></i> الكل
                     </button>
                     <button onclick="adminManager.showTodayTab('normal')" class="btn" id="todayTabNormal" style="padding: 0.5rem 1rem; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-weight: 600;">
@@ -354,7 +354,7 @@
                     <h2>إدارة طلبات الجملة</h2>
                     <div class="search-container">
                         <input type="text" id="bulkSearchInput" class="form-input" placeholder="بحث برقم الطلب أو اسم العميل..." style="width: 300px;">
-                        <button onclick="adminManager.setTodayFilter('bulk')" class="btn btn-primary" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #f59e0b, #d97706); border: none; border-radius: 8px; font-weight: 600; white-space: nowrap;">
+                        <button onclick="adminManager.setTodayFilter('bulk')" class="btn btn-primary" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #A57F0F, #8A5A0C); border: none; border-radius: 8px; font-weight: 600; white-space: nowrap;">
                             <i class="fas fa-calendar-day"></i> طلبات اليوم
                         </button>
                         <select id="bulkStatusFilter" class="form-select" style="width: auto;">
@@ -370,7 +370,7 @@
                             <option value="Ready">جاهز</option>
                             <option value="Delivered">تم التسليم</option>
                         </select>
-                        <button onclick="adminManager.exportFilteredBulkRequests()" class="btn btn-success" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #10b981, #059669); border: none; border-radius: 8px; font-weight: 600; white-space: nowrap;">
+                        <button onclick="adminManager.exportFilteredBulkRequests()" class="btn btn-success" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #15803D, #14532D); border: none; border-radius: 8px; font-weight: 600; white-space: nowrap;">
                             <i class="fas fa-file-excel"></i> تصدير Excel
                         </button>
                         <button onclick="adminManager.deleteAllBulkRequests()" class="btn btn-danger" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
@@ -387,7 +387,7 @@
                     <h2>موظفي الشركة</h2>
                     <div class="search-container">
                         <input type="text" id="companySearchInput" class="form-input" placeholder="بحث برقم الطلب أو اسم الشركة..." style="width: 300px;">
-                        <button onclick="adminManager.setTodayFilter('company')" class="btn btn-primary" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #8b5cf6, #7c3aed); border: none; border-radius: 8px; font-weight: 600; white-space: nowrap;">
+                        <button onclick="adminManager.setTodayFilter('company')" class="btn btn-primary" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #C9A227, #A5841C); border: none; border-radius: 8px; font-weight: 600; white-space: nowrap;">
                             <i class="fas fa-calendar-day"></i> طلبات اليوم
                         </button>
                         <select id="companyStatusFilter" class="form-select" style="width: auto;">
@@ -403,7 +403,7 @@
                             <option value="Ready">جاهز</option>
                             <option value="Delivered">تم التسليم</option>
                         </select>
-                        <button onclick="adminManager.exportFilteredCompanyRequests()" class="btn btn-success" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #10b981, #059669); border: none; border-radius: 8px; font-weight: 600; white-space: nowrap;">
+                        <button onclick="adminManager.exportFilteredCompanyRequests()" class="btn btn-success" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #15803D, #14532D); border: none; border-radius: 8px; font-weight: 600; white-space: nowrap;">
                             <i class="fas fa-file-excel"></i> تصدير Excel
                         </button>
                         <button onclick="adminManager.deleteAllCompanyRequests()" class="btn btn-danger" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
@@ -430,7 +430,7 @@
             <div id="hikvision-requestsSection" class="dashboard-section">
                 <div id="hikvisionAuthContainer">
                     <div class="glass-card" style="max-width: 500px; margin: 2rem auto; padding: 2rem;">
-                        <h3 style="text-align: center; margin-bottom: 1.5rem; color: #f59e0b;">🔐 تسجيل دخول Hikvision</h3>
+                        <h3 style="text-align: center; margin-bottom: 1.5rem; color: #A57F0F;">🔐 تسجيل دخول Hikvision</h3>
                         <form id="hikvisionAuthForm">
                             <div class="form-group">
                                 <label class="form-label">اسم المستخدم</label>
@@ -445,11 +445,11 @@
                                     </button>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; background: #f59e0b; border-color: #f59e0b;">
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; background: #A57F0F; border-color: #A57F0F;">
                                 <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
                             </button>
                         </form>
-                        <div id="hikvisionAuthError" style="display: none; color: #ef4444; margin-top: 1rem; text-align: center; padding: 0.75rem; background: rgba(239, 68, 68, 0.1); border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.3);">
+                        <div id="hikvisionAuthError" style="display: none; color: #B91C1C; margin-top: 1rem; text-align: center; padding: 0.75rem; background: rgba(185, 28, 28, 0.1); border-radius: 8px; border: 1px solid rgba(185, 28, 28, 0.3);">
                             <i class="fas fa-exclamation-circle"></i>
                             <span id="hikvisionAuthErrorMessage">اسم المستخدم أو كلمة المرور غير صحيحة</span>
                         </div>
@@ -461,9 +461,9 @@
             <!-- Daily Report Section -->
             <div id="daily-reportSection" class="dashboard-section">
                 <div class="dashboard-header" style="flex-wrap:wrap; gap:1rem;">
-                    <h2><i class="fas fa-file-excel" style="color:#10b981;"></i> التقارير</h2>
+                    <h2><i class="fas fa-file-excel" style="color:#15803D;"></i> التقارير</h2>
                     <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
-                        <div style="display:flex; gap:1rem; align-items:center; background: rgba(59, 130, 246, 0.1); padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid rgba(59, 130, 246, 0.3);">
+                        <div style="display:flex; gap:1rem; align-items:center; background: rgba(6, 61, 125, 0.1); padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid rgba(6, 61, 125, 0.3);">
                             <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; color: var(--text-primary, #1e293b);">
                                 <input type="checkbox" id="reportTypeSingle" value="single" checked style="width:16px; height:16px; cursor:pointer;">
                                 <span>طلبات عادية</span>
@@ -502,7 +502,7 @@
             <!-- Critical Orders Section -->
             <div id="critical-ordersSection" class="dashboard-section">
                 <div class="dashboard-header" style="flex-wrap:wrap; gap:1rem;">
-                    <h2><i class="fas fa-exclamation-circle" style="color:#ef4444;"></i> الطلبات الحرجة</h2>
+                    <h2><i class="fas fa-exclamation-circle" style="color:#B91C1C;"></i> الطلبات الحرجة</h2>
                     <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
                         <button class="btn btn-success" onclick="adminManager.exportCriticalOrdersToExcel()" style="padding: 0.5rem 1rem;">
                             <i class="fas fa-file-excel"></i> تصدير Excel
@@ -537,7 +537,7 @@
             <!-- Duplicate Serial Numbers Section -->
             <div id="duplicate-serialsSection" class="dashboard-section">
                 <div class="dashboard-header" style="flex-wrap:wrap; gap:1rem;">
-                    <h2><i class="fas fa-exclamation-triangle" style="color:#ef4444;"></i> الأرقام التسلسلية المتكررة <span style="font-size: 0.875rem; color: #ef4444; margin-left: 0.5rem;">ارحموني يا جدعان</span></h2>
+                    <h2><i class="fas fa-exclamation-triangle" style="color:#B91C1C;"></i> الأرقام التسلسلية المتكررة <span style="font-size: 0.875rem; color: #B91C1C; margin-left: 0.5rem;">ارحموني يا جدعان</span></h2>
                     <button class="btn btn-danger" onclick="adminManager.checkDuplicateSerials()" style="display:flex;align-items:center;gap:0.5rem;">
                         <i class="fas fa-search"></i> فحص الأرقام المتكررة
                     </button>
@@ -548,7 +548,7 @@
             <!-- Trash Section -->
             <div id="trashSection" class="dashboard-section">
                 <div class="dashboard-header" style="flex-wrap:wrap; gap:1rem;">
-                    <h2><i class="fas fa-trash" style="color:#ef4444;"></i> سلة المحذوفات</h2>
+                    <h2><i class="fas fa-trash" style="color:#B91C1C;"></i> سلة المحذوفات</h2>
                 </div>
                 <div id="trashContainer"></div>
             </div>
@@ -559,7 +559,7 @@
     <!-- Admin Login Modal -->
     <div id="adminLoginModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 10000; justify-content: center; align-items: center;">
         <div class="glass-card" style="max-width: 500px; width: 90%; padding: 2rem;">
-            <h3 style="text-align: center; margin-bottom: 1.5rem; color: #3b82f6;">🔐 تسجيل دخول لوحة التحكم</h3>
+            <h3 style="text-align: center; margin-bottom: 1.5rem; color: #063D7D;">🔐 تسجيل دخول لوحة التحكم</h3>
             <form id="adminLoginForm">
                 <div class="form-group">
                     <label class="form-label">اسم المستخدم</label>
@@ -574,7 +574,7 @@
                         </button>
                     </div>
                 </div>
-                <div id="adminLoginErrorMessage" style="color: #ef4444; text-align: center; margin-bottom: 1rem; display: none;">
+                <div id="adminLoginErrorMessage" style="color: #B91C1C; text-align: center; margin-bottom: 1rem; display: none;">
                     اسم المستخدم أو كلمة المرور غير صحيحة
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem;">
