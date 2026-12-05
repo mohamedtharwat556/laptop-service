@@ -174,3 +174,9 @@ html body .btn.btn-danger:hover{background:#991B1B!important}
 #totalNotificationDropdown{max-height:72vh!important;overflow-y:auto!important;overflow-x:hidden!important}
 #requestsSection .search-container,#bulk-requestsSection .search-container,#company-requestsSection .search-container{position:relative!important;top:auto!important;background:#F5F8FC!important;z-index:1!important;border-radius:12px}
 #requestsSection .dashboard-header,#bulk-requestsSection .dashboard-header,#company-requestsSection .dashboard-header{position:relative!important;z-index:1!important;background:transparent!important}
+
+
+/* ===== YAS revert5: undo the toolbar positioning experiment ===== */
+#requestsSection .search-container,#bulk-requestsSection .search-container,#company-requestsSection .search-container{position:static!important;top:auto!important;background:transparent!important;z-index:auto!important}
+#requestsSection .dashboard-header,#bulk-requestsSection .dashboard-header,#company-requestsSection .dashboard-header{position:static!important;z-index:auto!important;background:transparent!important}
+/* YAS revert5 end */
