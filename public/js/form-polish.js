@@ -114,9 +114,9 @@
   // phone check runs before the form's own handler (capture phase)
   function checkPhones(form) {
     var bad = null;
-    form.querySelectorAll('input[type=tel]').forEach(function (t) {
+    form.querySelectorAll('input[type=tel], input[name*=phone], input[id*=phone], input[name*=Phone], input[name*=mobile], input[name*=Mobile]').forEach(function (t) {
       if (t.readOnly || t.disabled) return;
-      if (t.value && !phoneOk(t.value)) { t.setCustomValidity('x'); bad = bad || t; } else t.setCustomValidity('');
+      if (t.value && !phoneOk(t.value)) { t.setCustomValidity('رقم الهاتف غير صحيح'); bad = bad || t; } else t.setCustomValidity('');
     });
     return !bad;
   }
