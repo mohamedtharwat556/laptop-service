@@ -163,3 +163,18 @@ input[type=file].form-input{padding:.55rem .75rem;height:auto}
 input[type=file]::file-selector-button{margin-inline-end:.75rem;border:0;border-radius:8px;background:var(--navy);color:#fff;padding:.55rem 1rem;font-family:inherit;font-weight:700;cursor:pointer}
 body .footer-section a,body.light-mode .footer-section a{color:#C9D6E8!important}
 .form-container button[type=submit]{width:100%}
+
+/* ---- Arabic file picker (request forms) ---- */
+.yas-file{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;width:100%;box-sizing:border-box;border:1px solid var(--b-border);border-radius:10px;background:var(--b-surface);padding:.5rem .6rem}
+.yas-file-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.5rem .9rem;border:1px solid var(--navy);border-radius:8px;background:var(--navy);color:#fff;font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.yas-file-btn:hover{background:#04264D}
+.yas-file-name{font-size:.88rem;color:var(--b-muted);word-break:break-all;flex:1 1 auto;min-width:0}
+.yas-file.has-file .yas-file-name{color:var(--b-text);font-weight:600}
+.yas-file-input{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+
+/* ---- keep the chat bubble off form fields on phones ---- */
+@media (max-width:768px){
+  #yas-chatbot{bottom:10px!important;left:10px!important}
+  #chat-toggle{width:46px!important;height:46px!important;font-size:1.1rem!important}
+  .form-container,.request-form,.form-card{padding-bottom:86px!important}
+}
