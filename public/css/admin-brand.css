@@ -236,3 +236,9 @@ html body #requestsSection table,html body #company-requestsSection table{width:
 html body #requestsSection thead th,html body #company-requestsSection thead th{padding-left:.32rem!important;padding-right:.32rem!important}
 html body #requestsSection tbody td,html body #company-requestsSection tbody td{padding-left:.32rem!important;padding-right:.32rem!important}
 /* YAS fix11 end */
+
+
+/* ===== YAS fix12: company table actions on one line ===== */
+html body #company-requestsSection tbody td:last-child{min-width:152px!important;white-space:nowrap!important}
+html body #company-requestsSection tbody td:last-child .btn{width:25px!important;min-width:25px!important;height:25px!important;min-height:25px!important;max-height:25px!important;line-height:23px!important;margin:0 1px!important}
+/* YAS fix12 end */
