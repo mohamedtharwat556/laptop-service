@@ -6474,17 +6474,17 @@ class AdminManager {
                 <table class="table" style="min-width: 1000px;">
                     <thead>
                         <tr>
-                            <th class="table-hide-mobile">Request #</th>
-                            <th>Customer</th>
-                            <th class="table-hide-mobile">Phone</th>
+                            <th class="table-hide-mobile">رقم الطلب</th>
+                            <th>العميل</th>
+                            <th class="table-hide-mobile">الهاتف</th>
                             <th>من سجل البيانات</th>
-                            <th>Device</th>
-                            <th>Status</th>
-                            <th class="table-hide-mobile">Priority</th>
-                            <th class="table-hide-mobile">Cost</th>
-                            <th>Technician</th>
-                            <th class="table-hide-mobile">Received</th>
-                            <th>Actions</th>
+                            <th>الجهاز</th>
+                            <th>الحالة</th>
+                            <th class="table-hide-mobile">الأولوية</th>
+                            <th class="table-hide-mobile">التكلفة</th>
+                            <th>الفني</th>
+                            <th class="table-hide-mobile">تاريخ الاستلام</th>
+                            <th>الإجراءات</th>
                         </tr>
                     </thead>
                     <tbody>
