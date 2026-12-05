@@ -176,7 +176,16 @@ html body .btn.btn-danger:hover{background:#991B1B!important}
 #requestsSection .dashboard-header,#bulk-requestsSection .dashboard-header,#company-requestsSection .dashboard-header{position:relative!important;z-index:1!important;background:transparent!important}
 
 
-/* ===== YAS revert5: undo the toolbar positioning experiment ===== */
-#requestsSection .search-container,#bulk-requestsSection .search-container,#company-requestsSection .search-container{position:static!important;top:auto!important;background:transparent!important;z-index:auto!important}
-#requestsSection .dashboard-header,#bulk-requestsSection .dashboard-header,#company-requestsSection .dashboard-header{position:static!important;z-index:auto!important;background:transparent!important}
-/* YAS revert5 end */
+/* ===== YAS fix3: repair malformed section selectors + one button/heading system ===== */
+#requestsSection:not(.active),#bulk-requestsSection:not(.active){display:none!important}
+#requestsSection.active,#bulk-requestsSection.active{display:block!important;width:auto!important;height:auto!important;min-width:0!important;padding:0!important}
+#requestsSection tbody td:last-child,#bulk-requestsSection tbody td:last-child,#company-requestsSection tbody td:last-child{white-space:nowrap!important;width:1%!important;min-width:150px!important;text-align:center}
+#requestsSection tbody td:last-child .btn,#bulk-requestsSection tbody td:last-child .btn,#company-requestsSection tbody td:last-child .btn{width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;margin:0 2px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:8px!important;font-size:.78rem!important;background:#fff!important;border:1px solid rgba(6,61,125,.35)!important;color:#063D7D!important;box-shadow:none!important}
+#requestsSection tbody td:last-child .btn:hover,#bulk-requestsSection tbody td:last-child .btn:hover,#company-requestsSection tbody td:last-child .btn:hover{background:rgba(6,61,125,.07)!important;border-color:#063D7D!important}
+#requestsSection tbody td:last-child .btn-danger,#bulk-requestsSection tbody td:last-child .btn-danger,#company-requestsSection tbody td:last-child .btn-danger{background:#fff!important;border-color:rgba(185,28,28,.45)!important;color:#B91C1C!important}
+html body .btn.btn-success,html body .btn.btn-success:hover{background:#063D7D!important;border:1px solid rgba(201,162,39,.55)!important;color:#fff!important;box-shadow:none!important;transform:none!important}
+html body .btn.btn-success:hover{background:#04264D!important}
+html body .btn.btn-danger,html body .btn.btn-danger:hover{background:#B91C1C!important;border:1px solid #991B1B!important;color:#fff!important;box-shadow:none!important;transform:none!important}
+#requestsSection h2,#requestsSection h3,#bulk-requestsSection h2,#bulk-requestsSection h3,#company-requestsSection h2,#company-requestsSection h3{color:#063D7D!important}
+#totalNotificationDropdown{max-height:72vh!important;overflow-y:auto!important;overflow-x:hidden!important}
+/* YAS fix3 end */
