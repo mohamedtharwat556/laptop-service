@@ -128,3 +128,6 @@
 .yas-search-clear{position:absolute;top:50%;left:8px;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:#EEF2F7;color:#41556D;font-size:1.1rem;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .yas-search-box.has-text .yas-search-clear{display:inline-flex}
 .yas-search-clear:hover{background:#E2E9F2}
+
+/* dashboard: "طلبات العادية" card without the small blue filter control (requested) */
+#adminStats .stats-grid>.stat-card[onclick*="openStatFilter"] .stat-filter-btn{display:none!important}
