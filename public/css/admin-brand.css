@@ -162,6 +162,15 @@
 #requestsSection,#bulk-requestsSection,#company-requestsSection table td:nth-child(9),#requestsSection,#bulk-requestsSection,#company-requestsSection table td:nth-child(10){white-space:nowrap}
 
 
-/* ===== YAS pass 5: section toolbars must not float over the table rows ===== */
+/* ===== YAS final: consolidated button + heading + toolbar rules (idempotent) ===== */
+.btn-success{background:#063D7D!important;border:1px solid rgba(201,162,39,.55)!important;color:#fff!important;box-shadow:none!important}
+.btn-success:hover{background:#04264D!important}
+html body .btn.btn-success,html body .btn.btn-success:hover{background:#063D7D!important;border:1px solid rgba(201,162,39,.55)!important;color:#fff!important;box-shadow:none!important;transform:none!important}
+html body .btn.btn-success:hover{background:#04264D!important}
+.btn-danger{background:#B91C1C!important;border:1px solid #991B1B!important;color:#fff!important}
+html body .btn.btn-danger,html body .btn.btn-danger:hover{background:#B91C1C!important;border:1px solid #991B1B!important;color:#fff!important;box-shadow:none!important;transform:none!important}
+html body .btn.btn-danger:hover{background:#991B1B!important}
+#requestsSection h1,#requestsSection h2,#requestsSection h3,#bulk-requestsSection h1,#bulk-requestsSection h2,#bulk-requestsSection h3,#company-requestsSection h1,#company-requestsSection h2,#company-requestsSection h3{color:#063D7D!important}
+#totalNotificationDropdown{max-height:72vh!important;overflow-y:auto!important;overflow-x:hidden!important}
 #requestsSection .search-container,#bulk-requestsSection .search-container,#company-requestsSection .search-container{position:relative!important;top:auto!important;background:#F5F8FC!important;z-index:1!important;border-radius:12px}
 #requestsSection .dashboard-header,#bulk-requestsSection .dashboard-header,#company-requestsSection .dashboard-header{position:relative!important;z-index:1!important;background:transparent!important}
