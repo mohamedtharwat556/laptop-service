@@ -40,6 +40,12 @@ class HikvisionLoginManager {
         const errorMessage = document.getElementById('hikvisionErrorMessage');
 
         // Validate credentials
+        const serverSession = fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        }).catch(() => null);
+
         if (HIKVISION_CREDENTIALS[username] && HIKVISION_CREDENTIALS[username].password === password) {
             // Successful login
             const hikvisionInfo = {
@@ -55,7 +61,7 @@ class HikvisionLoginManager {
             errorDiv.style.display = 'none';
 
             // Redirect to request page
-            this.redirectToRequestPage(hikvisionInfo.name);
+            serverSession.then(() => this.redirectToRequestPage(hikvisionInfo.name));
         } else {
             // Failed login
             errorDiv.style.display = 'block';

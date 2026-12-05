@@ -1586,6 +1586,13 @@ class AdminManager {
         if (user && user.password === password && user.role === 'admin') {
             this.currentUser = user;
             sessionStorage.setItem('YAS_currentUser', JSON.stringify(user));
+            try {
+                await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+            } catch (e) {}
             return true;
         }
         
