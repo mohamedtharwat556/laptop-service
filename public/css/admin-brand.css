@@ -222,3 +222,11 @@ html body #requestsSection tbody td:last-child .btn,html body #bulk-requestsSect
 html body #requestsSection tbody td:last-child,html body #company-requestsSection tbody td:last-child{min-width:150px!important;padding-left:4px!important;padding-right:4px!important}
 html body #requestsSection .table-container,html body #company-requestsSection .table-container{overflow-x:visible!important}
 /* YAS fix9 end */
+
+
+/* ===== YAS fix10: keep the row actions inside the card ===== */
+html body #requestsSection tbody td:last-child .btn,html body #bulk-requestsSection tbody td:last-child .btn,html body #company-requestsSection tbody td:last-child .btn{width:26px!important;min-width:26px!important;height:26px!important;min-height:26px!important;max-height:26px!important;line-height:24px!important}
+html body #requestsSection tbody td:last-child,html body #company-requestsSection tbody td:last-child{min-width:138px!important}
+html body #requestsSection .table-container,html body #company-requestsSection .table-container{overflow-x:auto!important}
+html body #requestsSection table,html body #company-requestsSection table{width:100%!important}
+/* YAS fix10 end */
