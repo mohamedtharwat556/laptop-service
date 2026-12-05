@@ -131,13 +131,14 @@
   }
   document.addEventListener('submit', function (e) {
     var form = e.target; if (!form || form.tagName !== 'FORM') return;
+    if (form.id === 'trackForm') return; // two-field lookup: the page validates and fetches itself
     if (form.__busy) { e.preventDefault(); e.stopImmediatePropagation(); return; }
     form.querySelectorAll('.field-error').forEach(function (x) { x.remove(); });
     window.__yasShow = true;
     var ok = checkPhones(form) && form.checkValidity();
     window.__yasShow = false;
     if (!ok) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-    if (form.id === 'staffLoginForm' || form.id === 'hikvisionLoginForm' || form.id === 'trackingForm') return; // synchronous / search
+    if (form.id === 'staffLoginForm' || form.id === 'hikvisionLoginForm' || form.id === 'trackingForm' || form.id === 'trackForm') return; // synchronous / search
     busy(form, true);
     clearTimeout(form.__t); form.__t = setTimeout(function () { busy(form, false); }, 30000);
     window.__yasActiveForm = form;
