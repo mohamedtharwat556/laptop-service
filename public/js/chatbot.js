@@ -912,10 +912,41 @@
         const typing = showTyping();
         const delay = 600 + Math.random() * 800;
 
-        setTimeout(() => {
+        askServer(text).then(reply => {
             removeTyping(typing);
-            respondTo(text);
-        }, delay);
+            if (reply) addMessage(reply, 'bot');
+            else respondTo(text);
+        });
+    }
+
+    // Chat history sent to the server-side Gemini route (/api/chat).
+    const chatHistory = [];
+
+    function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function askServer(text) {
+        chatHistory.push({ role: 'user', text });
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 12000);
+        return fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages: chatHistory.slice(-10) }),
+            signal: ctrl.signal
+        })
+            .then(r => r.ok ? r.json() : null)
+            .then(d => {
+                clearTimeout(timer);
+                if (d && d.reply) {
+                    chatHistory.push({ role: 'bot', text: d.reply });
+                    // escape first (reply is untrusted), then allow **bold** and line breaks
+                    return escapeHtml(d.reply).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+                }
+                return null;
+            })
+            .catch(() => { clearTimeout(timer); return null; });
     }
 
     function addMessage(text, sender) {

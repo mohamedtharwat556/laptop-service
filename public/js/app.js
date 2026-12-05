@@ -47,7 +47,7 @@ class Utils {
      * Format currency
      */
     static formatCurrency(amount) {
-        return '$' + amount.toFixed(2);
+        return '$' + Number(amount || 0).toFixed(2);
     }
 
     /**

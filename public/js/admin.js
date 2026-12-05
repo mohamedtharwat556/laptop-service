@@ -347,7 +347,7 @@ class AdminManager {
     /**
      * Handle admin login
      */
-    handleAdminLogin(e) {
+    async handleAdminLogin(e) {
         e.preventDefault();
         const form = e.target;
         const username = form.adminUsername.value.trim();
@@ -380,6 +380,15 @@ class AdminManager {
             // Save to sessionStorage
             sessionStorage.setItem('YAS_currentUser', JSON.stringify(this.currentUser));
             sessionStorage.setItem('YAS_userRole', this.userRole);
+
+            // Open the staff session the data API requires before any data is loaded
+            try {
+                await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+            } catch (e) {}
 
             // Hide modal
             const modal = document.getElementById('adminLoginModal');
@@ -2796,9 +2805,9 @@ class AdminManager {
                 ${this.users.map(user => `
                     <div class="glass-card user-card">
                         <div class="user-card-header">
-                            <div class="user-avatar">${user.name.charAt(0).toUpperCase()}</div>
+                            <div class="user-avatar">${(user.name || user.username || '؟').charAt(0).toUpperCase()}</div>
                             <div class="user-info">
-                                <h4>${user.name}</h4>
+                                <h4>${user.name || user.username || ''}</h4>
                                 <p>${user.email || user.username}</p>
                             </div>
                             <span class="user-role user-role-${user.role}">
@@ -2809,7 +2818,7 @@ class AdminManager {
                             <button class="btn btn-primary" onclick="adminManager.editUser(${user.id})">
                                 <i class="fas fa-edit"></i> تعديل
                             </button>
-                            ${user.id !== this.currentUser.id && user.role !== 'super_admin' ? `
+                            ${user.id !== (this.currentUser && this.currentUser.id) && user.role !== 'super_admin' ? `
                                 <button class="btn btn-danger" onclick="adminManager.deleteUser(${user.id})">
                                     <i class="fas fa-trash"></i> حذف
                                 </button>
@@ -3025,13 +3034,13 @@ class AdminManager {
                             <tr>
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                        <img src="${product.image}" alt="${product.name}" 
-                                             style="width: 40px; height: 40px; border-radius: 4px; object-fit: cover;">
+                                        <img src="${product.image || 'assets/images/yas-logo-clean.png'}" alt="${product.name || ''}" onerror="this.onerror=null;this.src='assets/images/yas-logo-clean.png';"
+                                             style="width: 40px; height: 40px; border-radius: 4px; object-fit: cover; background:#F1F5F9;">
                                         <span>${product.name}</span>
                                     </div>
                                 </td>
                                 <td>${product.category}</td>
-                                <td>${Utils.formatCurrency(product.price)}</td>
+                                <td>${Number(product.price || 0).toFixed(2)} ج.م</td>
                                 <td>${product.stock}</td>
                                 <td>
                                     <span class="status-badge ${product.stock > 0 ? 'status-active' : 'status-inactive'}">
@@ -9310,6 +9319,17 @@ class AdminManager {
     /**
      * Check for duplicate serial numbers across all request types
      */
+    /**
+     * Render the duplicate serials section using the existing check
+     */
+    renderDuplicateSerials() {
+        const container = document.getElementById('duplicateSerialsContainer');
+        if (container) {
+            container.innerHTML = '<div style="text-align:center; padding:2rem;"><i class="fas fa-spinner fa-spin" style="font-size:2rem; color:#3b82f6;"></i><p style="margin-top:1rem;">جاري فحص الأرقام التسلسلية...</p></div>';
+        }
+        this.checkDuplicateSerials();
+    }
+
     async checkDuplicateSerials() {
         try {
             const container = document.getElementById('duplicateSerialsContainer');
@@ -9458,7 +9478,7 @@ class AdminManager {
                                     <div style="padding:0.5rem; background:rgba(255,255,255,0.9); border:1px solid rgba(0,0,0,0.1); border-radius:4px; margin-bottom:0.5rem; font-size:0.875rem;">
                                         <div style="color:#000000;"><strong>النوع:</strong> ${item.type}</div>
                                         <div style="color:#000000;"><strong>رقم الطلب:</strong> ${item.requestNumber}</div>
-                                        <div style="color:#000000;"><strong>العميل:</strong> ${item.customerName}</div>
+                                        <div style="color:#000000;"><strong>العميل:</strong> ${item.customerName || '—'}</div>
                                         <div style="color:#000000;"><strong>الماركة:</strong> ${item.laptopBrand} ${item.laptopModel}</div>
                                         <div style="color:#000000;"><strong>الرقم التسلسلي:</strong> <span style="color:#ef4444; font-weight:600; font-family:monospace;">${item.serial}</span></div>
                                         <div style="color:#000000;"><strong>الحالة:</strong> ${this.translateStatus(item.status)}</div>
@@ -9607,7 +9627,7 @@ class AdminManager {
                             <span style="font-size:0.875rem; color:#000000;">${Utils.formatDate(item.createdAt)}</span>
                         </div>
                         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem; margin-bottom:1rem;">
-                            <div style="color:#000000;"><strong>العميل:</strong> ${item.customerName}</div>
+                            <div style="color:#000000;"><strong>العميل:</strong> ${item.customerName || '—'}</div>
                             <div style="color:#000000;"><strong>الهاتف:</strong> ${item.phone}</div>
                             <div style="color:#000000;"><strong>الماركة:</strong> ${item.laptopBrand}</div>
                             <div style="color:#000000;"><strong>الموديل:</strong> ${item.laptopModel}</div>
