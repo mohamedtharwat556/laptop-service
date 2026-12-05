@@ -30,9 +30,11 @@
   .sidebar.active{transform:translateX(0)!important;box-shadow:0 0 0 100vmax rgba(4,38,77,.55)!important}
   .sidebar-toggle{display:inline-flex!important}
   .dashboard-main{margin:0!important;width:100%}
-  .navbar{height:64px!important;min-height:64px!important;padding:0!important}
-  .nav-container{padding:0 8px!important;gap:4px!important;height:64px!important;flex-wrap:nowrap!important}
-  .navbar .logo-img{height:32px!important;width:auto!important}
+  .navbar{height:60px!important;min-height:60px!important;padding:0!important}
+  .nav-container{padding:0 12px!important;gap:8px!important;height:60px!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important}
+  .navbar .logo{flex:0 0 auto!important;max-width:104px!important;height:40px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:4px 6px!important;box-sizing:border-box!important}
+  .navbar .logo-img{height:100%!important;width:100%!important;max-width:100%!important;object-fit:contain!important;display:block!important}
+  .navbar .sidebar-toggle,.navbar #totalNotificationBtn,.navbar #darkModeToggle,.navbar #logoutBtn{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;margin:0!important}
   .navbar .nav-links{position:static!important;top:auto!important;right:auto!important;left:auto!important;bottom:auto!important;transform:none!important;background:transparent!important;border:0!important;box-shadow:none!important;flex-wrap:nowrap!important;flex-shrink:0}
   .navbar .nav-links>div,.navbar .nav-links>button{flex-shrink:0}
   .navbar .nav-links>*{width:auto!important;flex:0 0 auto!important}
@@ -87,7 +89,8 @@
   .filter-select,.form-select,.form-input{width:100%!important;min-height:46px}
   .date-range-container input[type=date]{min-width:0}
   /* tables become cards (labels added by admin-mobile.js) */
-  table.yas-cards,table.yas-cards thead,table.yas-cards tbody,table.yas-cards tr,table.yas-cards td{display:block!important;width:100%}
+  table.yas-cards,table.yas-cards thead,table.yas-cards tbody,table.yas-cards tr,table.yas-cards td{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+  table.yas-cards{table-layout:fixed!important;float:none!important}
   table.yas-cards thead{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
   table.yas-cards{overflow:visible!important;border:0!important}
   table.yas-cards tr{background:var(--b-surface);border:1px solid var(--b-border);border-radius:12px;margin:0 0 .75rem;padding:.35rem .75rem;box-shadow:var(--shadow-lg)}
@@ -96,7 +99,9 @@
   table.yas-cards td::before{content:attr(data-label);font-weight:700;color:var(--b-muted);font-size:.85rem;flex:0 0 36%;max-width:36%}
   table.yas-cards td:empty{display:none!important}
   table.yas-cards td[data-label=""]::before,table.yas-cards td:not([data-label])::before{display:none}
-  table.yas-cards td:last-child .btn{flex:1 1 auto;min-height:44px}
+  table.yas-cards td:last-child{flex-wrap:wrap!important;gap:.4rem!important;padding-top:.6rem!important}
+  table.yas-cards td:last-child .btn,table.yas-cards td:last-child button{flex:0 0 52px!important;width:52px!important;min-width:52px!important;height:44px!important;min-height:44px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+  table.yas-cards td:last-child .btn i,table.yas-cards td:last-child button i{font-size:1rem!important}
   .table-container{border:0!important;background:transparent!important;overflow:visible!important}
   /* small tables scroll inside their own box */
   table:not(.yas-cards){display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
