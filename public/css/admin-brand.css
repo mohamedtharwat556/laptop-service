@@ -253,3 +253,14 @@ html body #requestsSection div[style*="justify-content: space-between"]>*,html b
   html body #bulk-requestsSection div[style*="justify-content: space-between"]>div[style*="display: flex"]{flex-wrap:wrap!important}
 }
 /* YAS fix13 end */
+
+
+/* ===== YAS fix14: undo the too-wide fix13 rule inside bulk cards ===== */
+@media (max-width:480px){
+  html body #bulk-requestsSection div[style*="justify-content: space-between"]{align-items:center!important}
+  html body #bulk-requestsSection div[style*="justify-content: space-between"]>div{width:auto!important;max-width:100%!important}
+  html body #bulk-requestsSection div[style*="justify-content: space-between"]>div[style*="display: flex"]{flex-wrap:wrap!important}
+  html body #bulk-requestsSection div[style*="justify-content: space-between"]{flex-wrap:wrap!important}
+}
+html body #bulk-requestsSection .bulk-card .btn,html body #bulk-requestsSection .bulk-card button{width:auto!important;max-width:100%!important}
+/* YAS fix14 end */
