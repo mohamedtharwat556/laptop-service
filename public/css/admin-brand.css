@@ -71,7 +71,8 @@
   .chart-card,#distributionDetails{overflow:hidden}
   .navbar>.nav-container>.dark-mode-toggle{display:none!important}
   #globalSearchInput{min-width:0!important;width:100%!important;font-size:.92rem!important}
-  .dashboard-header form>div{gap:.4rem!important;padding:.5rem!important;flex-wrap:nowrap!important;max-width:100%!important;display:flex!important;flex-direction:row!important;align-items:center!important}
+  #globalSearchForm{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;display:block!important}
+  .dashboard-header form>div{gap:.4rem!important;padding:.5rem!important;flex-wrap:nowrap!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;display:flex!important;flex-direction:row!important;align-items:center!important;overflow:hidden!important}
   .dashboard-header form>div>div{flex-direction:column!important;align-items:flex-start!important;gap:.35rem!important;width:100%!important}
   .dashboard-header form>div>div>label{width:100%!important;justify-content:flex-start!important;flex-wrap:nowrap!important}
   .dashboard-header form>div>div>div{width:100%!important;line-height:1.5!important}
