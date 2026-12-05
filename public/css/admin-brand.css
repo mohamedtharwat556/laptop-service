@@ -131,3 +131,22 @@
 
 /* dashboard: "طلبات العادية" card without the small blue filter control (requested) */
 #adminStats .stats-grid>.stat-card[onclick*="openStatFilter"] .stat-filter-btn{display:none!important}
+
+
+/* ===== YAS unified palette (one system for the dashboard and the public pages) ===== */
+:root{--yas-navy:#063D7D;--yas-navy-deep:#04264D;--yas-gold:#C9A227;--yas-gold-soft:#E9CD6A;--yas-surface:#F5F8FC;--yas-ink:#0B2545;--yas-muted:#5A6B85;--yas-line:rgba(6,61,125,0.12);--st-received:#063D7D;--st-inspection:#A57F0F;--st-maintenance:#0B5F6E;--st-parts:#8A4B12;--st-ready:#15803D;--st-delivered:#14532D;--st-critical:#B91C1C;}
+.status-badge{padding:.3rem .8rem;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid transparent;display:inline-block}
+.status-received{background:rgba(6,61,125,.10);color:var(--st-received);border-color:rgba(6,61,125,.25)}
+.status-waiting-inspection{background:rgba(165,127,15,.12);color:var(--st-inspection);border-color:rgba(165,127,15,.30)}
+.status-under-maintenance{background:rgba(11,95,110,.12);color:var(--st-maintenance);border-color:rgba(11,95,110,.30)}
+.status-waiting-parts{background:rgba(138,75,18,.12);color:var(--st-parts);border-color:rgba(138,75,18,.30)}
+.status-ready{background:rgba(21,128,61,.12);color:var(--st-ready);border-color:rgba(21,128,61,.30)}
+.status-delivered{background:rgba(20,83,45,.12);color:var(--st-delivered);border-color:rgba(20,83,45,.30)}
+#requestsSection table,#bulk-requestsSection table,#company-requestsSection table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--yas-line);border-radius:14px;overflow:hidden}
+#requestsSection thead th,#bulk-requestsSection thead th,#company-requestsSection thead th{background:var(--yas-surface);color:var(--yas-navy);font-weight:700;font-size:.82rem;padding:.85rem .75rem;border-bottom:1px solid var(--yas-line);text-align:right}
+#requestsSection tbody td,#bulk-requestsSection tbody td,#company-requestsSection tbody td{padding:.8rem .75rem;border-bottom:1px solid rgba(6,61,125,.07);color:var(--yas-ink);font-size:.86rem}
+#requestsSection tbody tr:hover,#bulk-requestsSection tbody tr:hover,#company-requestsSection tbody tr:hover{background:rgba(6,61,125,.03)}
+#requestsSection .dashboard-header h2,#bulk-requestsSection .dashboard-header h2,#company-requestsSection .dashboard-header h2{color:var(--yas-navy);font-size:1.15rem;font-weight:800;border-right:4px solid var(--yas-gold);padding-right:.6rem}
+#requestsSection .pagination button,#bulk-requestsSection .pagination button,#company-requestsSection .pagination button,.pagination button{border:1px solid var(--yas-line);background:#fff;color:var(--yas-navy);border-radius:10px;font-weight:600}
+.pagination button.active,.pagination .active{background:var(--yas-navy);color:#fff;border-color:var(--yas-navy)}
+#requestsSection .btn-primary,#bulk-requestsSection .btn-primary,#company-requestsSection .btn-primary{background:linear-gradient(135deg,var(--yas-navy),var(--yas-navy-deep));border:1px solid rgba(201,162,39,.45);color:#fff}
