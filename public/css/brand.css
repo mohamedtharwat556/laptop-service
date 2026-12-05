@@ -178,3 +178,8 @@ body .footer-section a,body.light-mode .footer-section a{color:#C9D6E8!important
   #chat-toggle{width:46px!important;height:46px!important;font-size:1.1rem!important}
   .form-container,.request-form,.form-card{padding-bottom:86px!important}
 }
+
+/* ---- footer contact line with tappable numbers ---- */
+.footer-phones{font-size:.85rem;opacity:.9;margin-bottom:.35rem}
+.footer-phones a{color:inherit!important;text-decoration:none!important;border-bottom:1px dotted rgba(255,255,255,.45);padding-bottom:1px;white-space:nowrap}
+.footer-phones a:hover{border-bottom-style:solid}
