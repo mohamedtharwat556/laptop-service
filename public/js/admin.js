@@ -1241,6 +1241,12 @@ class AdminManager {
         console.log(`🔔 Dropdown element found: ${dropdown !== null}`);
         console.log(`🔔 Current display style: ${dropdown ? dropdown.style.display : 'N/A'}`);
 
+        // Already open: the same button closes it
+        if (dropdown && dropdown.style.display === 'block') {
+            dropdown.style.display = 'none';
+            return;
+        }
+
         // Close all dropdowns first
         ['request', 'bulk', 'company', 'total'].forEach(t => {
             const d = document.getElementById(`${t}NotificationDropdown`);
@@ -1713,9 +1719,7 @@ class AdminManager {
             <div class="stats-grid">
                 <!-- Today's Laptop Orders Counter - Separate from search -->
                 <div class="glass-card stat-card stat-card-clickable" onclick="adminManager.switchSection('today-requests')" style="position: relative; background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(37, 99, 235, 0.1)); border: 2px solid #3b82f6; cursor: pointer;">
-                    <div class="stat-icon" style="background: rgba(59, 130, 246, 0.2);">
-                        <i class="fas fa-laptop" style="color: #3b82f6;"></i>
-                    </div>
+                    <div class="stat-icon" style="width:48px;height:48px;min-width:48px;border-radius:50%;background:linear-gradient(135deg,#063D7D,#04264D);border:1px solid rgba(201,162,39,0.45);display:flex;align-items:center;justify-content:center;color:#E9CD6A;box-shadow:0 2px 6px rgba(4,38,77,0.18);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="10.5" rx="2"/><path d="M2 18.5h20"/></svg></div>
                     <div class="stat-info">
                         <h3 style="color: #3b82f6; font-size: 2.5rem; font-weight: 700;">${stats.todayLaptopOrders}</h3>
                         <p style="color: #1e293b; font-weight: 600;">طلبات اليوم</p>
@@ -1726,9 +1730,7 @@ class AdminManager {
                     <i class="fas fa-arrow-left stat-arrow" style="color: #3b82f6;"></i>
                 </div>
                 <div class="glass-card stat-card stat-card-clickable" onclick="adminManager.openStatFilter('requests','All')" style="position: relative;">
-                    <div class="stat-icon">
-                        <i class="fas fa-clipboard-list"></i>
-                    </div>
+                    <div class="stat-icon" style="width:48px;height:48px;min-width:48px;border-radius:50%;background:linear-gradient(135deg,#063D7D,#04264D);border:1px solid rgba(201,162,39,0.45);display:flex;align-items:center;justify-content:center;color:#E9CD6A;box-shadow:0 2px 6px rgba(4,38,77,0.18);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5h6v2.5H9z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div>
                     <div class="stat-info">
                         <h3>${stats.totalRequests}</h3>
                         <p>طلبات العادية</p>
@@ -1761,9 +1763,7 @@ class AdminManager {
                     </div>
                 </div>
                 <div class="glass-card stat-card stat-card-clickable" onclick="adminManager.switchSection('bulk-requests')" title="عرض طلبات الجملة">
-                    <div class="stat-icon" style="background: rgba(245, 158, 11, 0.2);">
-                        <i class="fas fa-boxes" style="color: #f59e0b;"></i>
-                    </div>
+                    <div class="stat-icon" style="width:48px;height:48px;min-width:48px;border-radius:50%;background:linear-gradient(135deg,#063D7D,#04264D);border:1px solid rgba(201,162,39,0.45);display:flex;align-items:center;justify-content:center;color:#E9CD6A;box-shadow:0 2px 6px rgba(4,38,77,0.18);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l8.5 4v9l-8.5 4-8.5-4v-9z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5v9"/></svg></div>
                     <div class="stat-info">
                         <h3>${stats.bulkTotalRequests}</h3>
                         <p>طلبات الجملة</p>
@@ -1771,9 +1771,7 @@ class AdminManager {
                     <i class="fas fa-arrow-left stat-arrow"></i>
                 </div>
                 <div class="glass-card stat-card stat-card-clickable" onclick="adminManager.switchSection('company-requests')" title="عرض موظفي الشركة">
-                    <div class="stat-icon" style="background: rgba(16, 185, 129, 0.2);">
-                        <i class="fas fa-building" style="color: #10b981;"></i>
-                    </div>
+                    <div class="stat-icon" style="width:48px;height:48px;min-width:48px;border-radius:50%;background:linear-gradient(135deg,#063D7D,#04264D);border:1px solid rgba(201,162,39,0.45);display:flex;align-items:center;justify-content:center;color:#E9CD6A;box-shadow:0 2px 6px rgba(4,38,77,0.18);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.6"/><path d="M9 7.5h2M13 7.5h2M9 11h2M13 11h2M9 14.5h2M13 14.5h2"/><path d="M10 20.5v-2.6h4v2.6"/></svg></div>
                     <div class="stat-info">
                         <h3>${stats.companyTotalRequests}</h3>
                         <p>موظفي الشركة</p>
