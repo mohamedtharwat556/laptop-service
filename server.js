@@ -110,6 +110,7 @@ app.use('/api/products', productsRoutes);
 app.use('/api/bulk-requests', bulkRequestsRoutes);
 app.use('/api/company-requests', companyRequestsRoutes);
 app.use('/api/chat', require('./routes/chat'));
+app.use('/api/track', require('./routes/track'));
 
 // ============ GLOBAL SEARCH API ============
 // Enhanced global search endpoint with server-side filtering
