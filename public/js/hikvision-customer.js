@@ -89,6 +89,13 @@ class HikvisionCustomerManager {
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (form.__submitting) return;
+            form.__submitting = true;
+            try {
+                await this.submitForm();
+            } finally {
+                form.__submitting = false;
+            }
         });
     }
 
