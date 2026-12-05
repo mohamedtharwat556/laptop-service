@@ -17,6 +17,12 @@
 .table td .btn,.table td .form-select,.table td select{min-height:40px}
 .modal-content{max-width:min(96vw,720px)!important;max-height:92vh;overflow:auto}
 .status-badge{border-radius:6px}
+.nav-container>.dark-mode-toggle:not(#darkModeToggle){display:none!important}
+.sidebar-nav-link[href="#today-requests"]{background:rgba(201,162,39,.16)!important;border:1px solid rgba(201,162,39,.5)!important;box-shadow:none!important;animation:none!important}
+.sidebar-nav-link[href="#today-requests"] span{color:#F6E7B4!important}
+.sidebar-nav-link[href="#today-requests"] i{color:#C9A227!important}
+.sidebar-nav-link[href="#today-requests"] #sidebarTodayBadge{background:#C9A227!important;color:#04264D!important;box-shadow:none!important}
+#logoutBtn{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.3)!important;color:#fff!important;box-shadow:none!important}
 .sidebar-toggle{min-width:44px;min-height:44px;color:#fff!important;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:8px!important;align-items:center;justify-content:center}
 
 @media (max-width:1024px){
