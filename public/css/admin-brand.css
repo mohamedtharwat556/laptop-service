@@ -242,3 +242,14 @@ html body #requestsSection tbody td,html body #company-requestsSection tbody td{
 html body #company-requestsSection tbody td:last-child{min-width:152px!important;white-space:nowrap!important}
 html body #company-requestsSection tbody td:last-child .btn{width:25px!important;min-width:25px!important;height:25px!important;min-height:25px!important;max-height:25px!important;line-height:23px!important;margin:0 1px!important}
 /* YAS fix12 end */
+
+
+/* ===== YAS fix13: section toolbars wrap at 390 instead of overlapping the list title ===== */
+html body #requestsSection div[style*="justify-content: space-between"],html body #bulk-requestsSection div[style*="justify-content: space-between"],html body #company-requestsSection div[style*="justify-content: space-between"]{flex-wrap:wrap!important;gap:.6rem!important;row-gap:.6rem!important}
+html body #requestsSection div[style*="justify-content: space-between"]>*,html body #bulk-requestsSection div[style*="justify-content: space-between"]>*,html body #company-requestsSection div[style*="justify-content: space-between"]>*{min-width:0!important}
+@media (max-width:480px){
+  html body #bulk-requestsSection div[style*="justify-content: space-between"]{align-items:flex-start!important}
+  html body #bulk-requestsSection div[style*="justify-content: space-between"]>div{width:100%!important}
+  html body #bulk-requestsSection div[style*="justify-content: space-between"]>div[style*="display: flex"]{flex-wrap:wrap!important}
+}
+/* YAS fix13 end */
