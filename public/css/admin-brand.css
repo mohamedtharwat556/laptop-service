@@ -201,3 +201,11 @@ html body #requestsSection tbody select.form-select,html body #bulk-requestsSect
 html body #requestsSection tbody td:last-child,html body #bulk-requestsSection tbody td:last-child,html body #company-requestsSection tbody td:last-child{min-width:200px!important;white-space:nowrap!important}
 html body #requestsSection tbody td:last-child .btn,html body #bulk-requestsSection tbody td:last-child .btn,html body #company-requestsSection tbody td:last-child .btn{height:32px!important;min-height:32px!important;max-height:32px!important;line-height:30px!important;margin:0 1px!important}
 /* YAS fix6 end */
+
+
+/* ===== YAS fix7: fit the requests table to the panel instead of clipping the actions ===== */
+html body #requestsSection table,html body #company-requestsSection table{min-width:0!important;width:100%!important;table-layout:auto!important}
+html body #requestsSection tbody td:last-child,html body #company-requestsSection tbody td:last-child{min-width:172px!important}
+html body #requestsSection thead th,html body #company-requestsSection thead th{padding:.7rem .5rem!important;font-size:.78rem!important;white-space:nowrap}
+html body #requestsSection tbody td,html body #company-requestsSection tbody td{padding:.7rem .5rem!important;font-size:.82rem!important}
+/* YAS fix7 end */
