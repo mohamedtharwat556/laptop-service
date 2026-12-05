@@ -2796,9 +2796,9 @@ class AdminManager {
                 ${this.users.map(user => `
                     <div class="glass-card user-card">
                         <div class="user-card-header">
-                            <div class="user-avatar">${user.name.charAt(0).toUpperCase()}</div>
+                            <div class="user-avatar">${(user.name || user.username || '؟').charAt(0).toUpperCase()}</div>
                             <div class="user-info">
-                                <h4>${user.name}</h4>
+                                <h4>${user.name || user.username || ''}</h4>
                                 <p>${user.email || user.username}</p>
                             </div>
                             <span class="user-role user-role-${user.role}">
@@ -2809,7 +2809,7 @@ class AdminManager {
                             <button class="btn btn-primary" onclick="adminManager.editUser(${user.id})">
                                 <i class="fas fa-edit"></i> تعديل
                             </button>
-                            ${user.id !== this.currentUser.id && user.role !== 'super_admin' ? `
+                            ${user.id !== (this.currentUser && this.currentUser.id) && user.role !== 'super_admin' ? `
                                 <button class="btn btn-danger" onclick="adminManager.deleteUser(${user.id})">
                                     <i class="fas fa-trash"></i> حذف
                                 </button>
@@ -9310,6 +9310,17 @@ class AdminManager {
     /**
      * Check for duplicate serial numbers across all request types
      */
+    /**
+     * Render the duplicate serials section using the existing check
+     */
+    renderDuplicateSerials() {
+        const container = document.getElementById('duplicateSerialsContainer');
+        if (container) {
+            container.innerHTML = '<div style="text-align:center; padding:2rem;"><i class="fas fa-spinner fa-spin" style="font-size:2rem; color:#3b82f6;"></i><p style="margin-top:1rem;">جاري فحص الأرقام التسلسلية...</p></div>';
+        }
+        this.checkDuplicateSerials();
+    }
+
     async checkDuplicateSerials() {
         try {
             const container = document.getElementById('duplicateSerialsContainer');
