@@ -215,3 +215,10 @@ html body #requestsSection tbody td,html body #company-requestsSection tbody td{
 html body #requestsSection tbody td:last-child .btn,html body #bulk-requestsSection tbody td:last-child .btn,html body #company-requestsSection tbody td:last-child .btn{width:29px!important;min-width:29px!important;height:29px!important;min-height:29px!important;max-height:29px!important;line-height:27px!important;margin:0 1px!important;font-size:.72rem!important}
 html body #requestsSection tbody td:last-child,html body #company-requestsSection tbody td:last-child{min-width:165px!important}
 /* YAS fix8 end */
+
+
+/* ===== YAS fix9: five compact actions inside the card edge ===== */
+html body #requestsSection tbody td:last-child .btn,html body #bulk-requestsSection tbody td:last-child .btn,html body #company-requestsSection tbody td:last-child .btn{width:27px!important;min-width:27px!important;height:27px!important;min-height:27px!important;max-height:27px!important;line-height:25px!important;margin:0!important;font-size:.7rem!important;border-radius:7px!important}
+html body #requestsSection tbody td:last-child,html body #company-requestsSection tbody td:last-child{min-width:150px!important;padding-left:4px!important;padding-right:4px!important}
+html body #requestsSection .table-container,html body #company-requestsSection .table-container{overflow-x:visible!important}
+/* YAS fix9 end */
