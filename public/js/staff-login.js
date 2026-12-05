@@ -44,6 +44,12 @@ class StaffLoginManager {
         const errorMessage = document.getElementById('errorMessage');
 
         // Validate credentials
+        const serverSession = fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+        }).catch(() => null);
+
         if (STAFF_CREDENTIALS[username] && STAFF_CREDENTIALS[username].password === password) {
             // Successful login
             const staffInfo = {
@@ -59,7 +65,7 @@ class StaffLoginManager {
             errorDiv.style.display = 'none';
 
             // Redirect to request page
-            this.redirectToRequestPage(staffInfo.name);
+            serverSession.then(() => this.redirectToRequestPage(staffInfo.name));
         } else {
             // Failed login
             errorDiv.style.display = 'block';
