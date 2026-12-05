@@ -347,7 +347,7 @@ class AdminManager {
     /**
      * Handle admin login
      */
-    handleAdminLogin(e) {
+    async handleAdminLogin(e) {
         e.preventDefault();
         const form = e.target;
         const username = form.adminUsername.value.trim();
@@ -380,6 +380,15 @@ class AdminManager {
             // Save to sessionStorage
             sessionStorage.setItem('YAS_currentUser', JSON.stringify(this.currentUser));
             sessionStorage.setItem('YAS_userRole', this.userRole);
+
+            // Open the staff session the data API requires before any data is loaded
+            try {
+                await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+            } catch (e) {}
 
             // Hide modal
             const modal = document.getElementById('adminLoginModal');
@@ -1586,13 +1595,6 @@ class AdminManager {
         if (user && user.password === password && user.role === 'admin') {
             this.currentUser = user;
             sessionStorage.setItem('YAS_currentUser', JSON.stringify(user));
-            try {
-                await fetch('/api/auth/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username, password })
-                });
-            } catch (e) {}
             return true;
         }
         
