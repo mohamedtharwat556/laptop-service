@@ -150,3 +150,16 @@
 #requestsSection .pagination button,#bulk-requestsSection .pagination button,#company-requestsSection .pagination button,.pagination button{border:1px solid var(--yas-line);background:#fff;color:var(--yas-navy);border-radius:10px;font-weight:600}
 .pagination button.active,.pagination .active{background:var(--yas-navy);color:#fff;border-color:var(--yas-navy)}
 #requestsSection .btn-primary,#bulk-requestsSection .btn-primary,#company-requestsSection .btn-primary{background:linear-gradient(135deg,var(--yas-navy),var(--yas-navy-deep));border:1px solid rgba(201,162,39,.45);color:#fff}
+
+
+/* ===== YAS pass 2: one button system, one heading color, bell fit ===== */
+.btn-success{background:#063D7D!important;border:1px solid rgba(201,162,39,.55)!important;color:#fff!important;box-shadow:none!important}
+.btn-success:hover{background:#04264D!important}
+.btn-danger{background:#B91C1C!important;border:1px solid #991B1B!important;color:#fff!important}
+.btn-danger:hover{background:#991B1B!important}
+#requestsSection h1,#requestsSection h2,#requestsSection h3,#bulk-requestsSection h1,#bulk-requestsSection h2,#bulk-requestsSection h3,#company-requestsSection h1,#company-requestsSection h2,#company-requestsSection h3{color:#063D7D!important}
+#requestsSection .dashboard-header h1,#bulk-requestsSection .dashboard-header h1,#company-requestsSection .dashboard-header h1{border-right:4px solid #C9A227;padding-right:.6rem}
+#requestsSection .btn-group,#bulk-requestsSection .btn-group,#company-requestsSection .btn-group{gap:.6rem}
+#totalNotificationDropdown{max-height:72vh!important;overflow-y:auto!important;overflow-x:hidden!important}
+#totalNotificationDropdown::-webkit-scrollbar{width:6px}
+#totalNotificationDropdown::-webkit-scrollbar-thumb{background:rgba(6,61,125,.25);border-radius:999px}
