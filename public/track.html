@@ -10,14 +10,12 @@
     <link rel="stylesheet" href="css/advanced-animations.css">
     <link rel="stylesheet" href="css/rtl.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="css/brand.css">
+    <link rel="stylesheet" href="css/track.css">
+    <link rel="icon" type="image/png" href="assets/images/yas-logo-clean.png">
 </head>
 <body>
-    <!-- Video Background -->
-    <div class="video-background">
-        <video autoplay muted loop playsinline>
-            <source src="assets/videos/People_executing_laptop_warehouse_202608191227.mp4" type="video/mp4">
-        </video>
-        <div class="video-overlay"></div>
+
     </div>
 
     <div class="glow-orb-1"></div>
@@ -26,7 +24,7 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo">
-                <img src="assets/images/yas-logo.svg" alt="YAS Logo" class="logo-img">
+                <img src="assets/images/yas-logo-white.png" alt="YAS Logo" class="logo-img">
                 <span class="logo-text">
                     <span class="logo-name">YAS</span>
                     <span class="logo-sub">LAPTOP SERVICE</span>
@@ -49,40 +47,27 @@
     <!-- Main Content -->
     <section class="section animate__animated animate__fadeInUp" style="padding-top: 120px;">
         <h2 class="section-title">تتبع حالة الطلب</h2>
-        <div class="form-container glass-card">
-            <form id="trackingForm">
+        <div class="form-container glass-card track-card">
+            <form id="trackForm" novalidate>
                 <div class="form-group">
-                    <label class="form-label">نوع الطلب</label>
-                    <select class="form-select" name="requestType">
-                        <option value="single">طلب عادي</option>
-                        <option value="bulk">طلب جملة</option>
-                        <option value="company">موظفي الشركة</option>
-                    </select>
+                    <label class="form-label" for="trackName">الاسم</label>
+                    <input type="text" class="form-input" id="trackName" name="customerName" required
+                           placeholder="اكتب اسمك زي ما هو في الطلب" autocomplete="name">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">طريقة البحث</label>
-                    <select class="form-select" name="searchType">
-                        <option value="phone">رقم الهاتف</option>
-                        <option value="name">الاسم</option>
-                        <option value="number">رقم الطلب</option>
-                    </select>
+                    <label class="form-label" for="trackDevice">نوع اللابتوب</label>
+                    <input type="text" class="form-input" id="trackDevice" name="deviceType" required
+                           placeholder="مثال: HP أو Lenovo أو Dell" autocomplete="off">
                 </div>
-                <div class="form-group">
-                    <label class="form-label">كلمة البحث</label>
-                    <input type="text" class="form-input" name="searchTerm" required placeholder="أدخل رقم الهاتف أو الاسم أو رقم الطلب" id="searchInput" autocomplete="off">
-                    <div id="searchSuggestions" class="search-suggestions" style="display: none;"></div>
-                </div>
-                <div class="form-group" id="recentSearches" style="display: none;">
-                    <label class="form-label">عمليات البحث الأخيرة</label>
-                    <div id="recentSearchesList" style="display: flex; flex-wrap: wrap; gap: 0.5rem;"></div>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">
-                    <i class="fas fa-search"></i> بحث
+                <p class="track-hint">اكتب الاسم ونوع اللابتوب اللي جابه مع الطلب.</p>
+                <button type="submit" class="btn btn-primary track-submit" id="trackSubmit">
+                    <i class="fas fa-search"></i> <span>اعرض حالة الطلب</span>
                 </button>
+                <p class="track-error" id="trackError" role="alert" hidden></p>
             </form>
         </div>
 
-        <div id="trackingResult" style="max-width: 800px; margin: 2rem auto;"></div>
+        <div id="trackResult" class="track-result" aria-live="polite"></div>
     </section>
 
     <!-- Footer -->
@@ -100,17 +85,19 @@
             </div>
         </div>
         <div class="footer-bottom">
+                <p class="footer-phones">اتصل بنا: <a href="tel:+201069143785" dir="ltr">01069143785</a> · <a href="tel:+20113488920" dir="ltr">01113488920</a></p>
             <p>جميع الحقوق محفوظة &copy; 2026 لمركز ياس لصيانة اللابتوب</p>
         </div>
     </footer>
 
     <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
     <script src="js/storage-api.js"></script>
     <script src="js/app.js"></script>
     <script src="js/customer.js"></script>
     <script src="js/chatbot.js"></script>
     <script src="js/darkmode.js"></script>
     <script src="js/mobile-menu.js"></script>
+    <script src="js/form-polish.js"></script>
+    <script src="js/track-page.js"></script>
 </body>
 </html>
