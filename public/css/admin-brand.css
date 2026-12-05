@@ -114,3 +114,17 @@
   .pagination button,.pagination a{min-width:44px;min-height:44px}
   .modal-content{width:96vw!important;margin:2vh auto!important;padding:1rem!important}
 }
+
+/* ---- dashboard search: icon inside the field, no button ---- */
+.dashboard-header .yas-search-box>div,.dashboard-header form>div:not(.yas-search-box){border:0!important;background:transparent!important;padding:0!important;box-shadow:none!important;gap:0!important;overflow:visible!important}
+.dashboard-header .yas-search-box{position:relative;width:100%;display:block!important;padding:0!important;gap:0!important;border:1px solid #D7E0EC;border-radius:10px;background:#fff;box-sizing:border-box}
+.yas-search-box:focus-within{border-color:#063D7D;box-shadow:0 0 0 3px rgba(6,61,125,.12)}
+.yas-search-btn-hidden{display:none!important}
+#globalSearchInput{height:44px!important;width:100%!important;box-sizing:border-box!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#12263F!important;padding:0 40px!important;font-size:.95rem!important;box-shadow:none!important}
+#globalSearchInput:focus{outline:none!important;border:0!important;box-shadow:none!important}
+#globalSearchInput::placeholder{color:#8496ab!important;opacity:1!important}
+.yas-search-icon{position:absolute;top:50%;right:14px;transform:translateY(-50%);font-size:.95rem;color:#7b8ca3;pointer-events:none;transition:color .15s}
+.yas-search-box:focus-within .yas-search-icon{color:#063D7D}
+.yas-search-clear{position:absolute;top:50%;left:8px;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:#EEF2F7;color:#41556D;font-size:1.1rem;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.yas-search-box.has-text .yas-search-clear{display:inline-flex}
+.yas-search-clear:hover{background:#E2E9F2}
