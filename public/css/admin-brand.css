@@ -189,3 +189,8 @@ html body .btn.btn-danger,html body .btn.btn-danger:hover{background:#B91C1C!imp
 #requestsSection h2,#requestsSection h3,#bulk-requestsSection h2,#bulk-requestsSection h3,#company-requestsSection h2,#company-requestsSection h3{color:#063D7D!important}
 #totalNotificationDropdown{max-height:72vh!important;overflow-y:auto!important;overflow-x:hidden!important}
 /* YAS fix3 end */
+
+
+/* ===== YAS fix4: no tinted container behind the three sections ===== */
+#requestsSection.active,#bulk-requestsSection.active,#company-requestsSection.active{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;padding:0!important}
+/* YAS fix4 end */
