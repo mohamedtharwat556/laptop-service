@@ -55,6 +55,27 @@
       else if (el.type === 'password') { el.setAttribute('autocomplete', 'current-password'); }
       else if (n === 'searchTerm') { el.setAttribute('enterkeyhint', 'search'); }
       if (el.tagName === 'TEXTAREA') el.setAttribute('enterkeyhint', 'enter');
+      if (el.type === 'file') styleFile(el);
+    });
+  }
+
+  // ---- Arabic file picker (same input name, same change behaviour)
+  function styleFile(input) {
+    if (input.dataset.yasFile || input.closest('.yas-file')) return;
+    input.dataset.yasFile = '1';
+    var wrap = document.createElement('div'); wrap.className = 'yas-file';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'yas-file-btn';
+    var ic = document.createElement('i'); ic.className = 'fas fa-image'; ic.setAttribute('aria-hidden', 'true');
+    var lbl = document.createElement('span'); lbl.textContent = 'اختر صورة';
+    btn.appendChild(ic); btn.appendChild(lbl);
+    var nm = document.createElement('span'); nm.className = 'yas-file-name'; nm.textContent = 'لم يتم اختيار ملف';
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(btn); wrap.appendChild(nm); wrap.appendChild(input);
+    input.classList.add('yas-file-input');
+    btn.addEventListener('click', function () { input.click(); });
+    input.addEventListener('change', function () {
+      nm.textContent = (input.files && input.files[0]) ? input.files[0].name : 'لم يتم اختيار ملف';
+      wrap.classList.toggle('has-file', !!(input.files && input.files[0]));
     });
   }
 
