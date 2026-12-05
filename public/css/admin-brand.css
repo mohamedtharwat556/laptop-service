@@ -264,3 +264,19 @@ html body #requestsSection div[style*="justify-content: space-between"]>*,html b
 }
 html body #bulk-requestsSection .bulk-card .btn,html body #bulk-requestsSection .bulk-card button{width:auto!important;max-width:100%!important}
 /* YAS fix14 end */
+
+
+/* ===== YAS fix15: bulk request cards - readable header on phones, untouched on desktop ===== */
+html body #bulk-requestsSection .bulk-request-header{flex-wrap:nowrap!important;align-items:center!important}
+html body #bulk-requestsSection .bulk-request-header>div{width:auto!important;max-width:none!important}
+html body #bulk-requestsSection .bulk-request-header>div[style*="display: flex"]{flex-wrap:nowrap!important}
+html body #bulk-requestsSection .bulk-request-header .btn{width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;line-height:normal!important;padding:.375rem .75rem!important}
+html body #bulk-requestsSection .bulk-request-header span{white-space:normal!important}
+@media (max-width:480px){
+  html body #bulk-requestsSection .bulk-request-header{flex-direction:column!important;align-items:flex-start!important;gap:.75rem!important;padding:1rem!important}
+  html body #bulk-requestsSection .bulk-request-header>div{width:100%!important;max-width:100%!important;flex-wrap:wrap!important;row-gap:.4rem!important}
+  html body #bulk-requestsSection .bulk-request-header>div[style*="display: flex"]{flex-wrap:wrap!important;gap:.4rem .75rem!important;justify-content:flex-start!important}
+  html body #bulk-requestsSection .bulk-request-header .btn{width:auto!important;min-width:40px!important;max-width:none!important;height:34px!important;padding:0 .6rem!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+  html body #bulk-requestsSection .bulk-request-header span{overflow-wrap:anywhere!important}
+}
+/* YAS fix15 end */
