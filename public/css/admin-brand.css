@@ -54,6 +54,10 @@
   .chart-container{height:260px!important}
 }
 @media (max-width:768px){
+  .stat-card>div[style*="position: absolute"]{position:static!important;background:transparent!important;border:0!important;padding:0!important;font-size:.72rem!important;color:#64748b!important;order:9;margin-top:.15rem!important}
+  .dashboard-header form>div{border:1px solid #d7e0ec!important;box-shadow:none!important;background:#fff!important}
+  .dashboard-header form>div:focus-within{border-color:#063D7D!important;box-shadow:0 0 0 3px rgba(6,61,125,.12)!important}
+  #globalSearchInput:focus{outline:none!important;box-shadow:none!important}
   .stat-filter-btn{top:auto!important;bottom:.5rem!important;left:.5rem!important;right:auto!important;transform:none!important;width:34px!important;height:34px!important}
   .chart-card [style*="#94a3b8"],.chart-card [style*="#e2e8f0"],.chart-card [style*="#cbd5e1"],.chart-card [style*="#94a3b8"],.chart-card label{color:#334155!important}
   .chart-card select{background:#fff!important;border:1px solid #d7e0ec!important;color:#0f2744!important}
