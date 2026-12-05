@@ -3500,7 +3500,7 @@ class AdminManager {
                                         <div style="display: flex; align-items: center; gap: 1rem;">
                                             <span style="font-weight: 600; font-size: 1rem;">${bulkRequest.customerName}</span>
                                             <span style="color: #94a3b8; font-size: 0.875rem;" dir="ltr">${bulkRequest.customerPhone}</span>
-                                            <span style="font-weight: 600; color: #063D7D; font-size: 0.875rem;">سجل: ${bulkRequest.recordedBy || bulkRequest.recorded_by || '—'}</span>
+                                            <span style="font-weight: 600; color: #15803D; font-size: 0.875rem;">سجل: ${bulkRequest.recordedBy || bulkRequest.recorded_by || '—'}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -4693,7 +4693,7 @@ class AdminManager {
                                 <td style="padding: 0.5rem; font-weight: 600; color: #063D7D;">${companyRequest.request_number || companyRequest.requestNumber}</td>
                                 <td style="padding: 0.5rem; font-weight: 600;">${companyRequest.full_name || companyRequest.fullName}</td>
                                 <td style="padding: 0.5rem;" dir="ltr">${companyRequest.phone}</td>
-                                <td style="padding: 0.5rem; font-weight: 600; color: #063D7D;">${companyRequest.recorded_by || companyRequest.recordedBy || '—'}</td>
+                                <td style="padding: 0.5rem; font-weight: 600; color: #15803D;">${companyRequest.recorded_by || companyRequest.recordedBy || '—'}</td>
                                 <td style="padding: 0.5rem; font-weight: 600; color: #C9A227;">${companyRequest.employee_name || companyRequest.employeeName || '—'}</td>
                                 <td style="padding: 0.5rem;">${companyRequest.laptop_brand || companyRequest.laptopBrand} ${companyRequest.laptop_model || companyRequest.laptopModel || ''}</td>
                                 <td style="padding: 0.5rem; font-size: 0.8rem; color: #94a3b8;" dir="ltr">${companyRequest.serial_number || companyRequest.serialNumber || '—'}</td>
@@ -5212,7 +5212,7 @@ class AdminManager {
                                 </button>
                             </div>
                         </div>
-                        <div class="request-detail-item"><span class="request-detail-label">من سجل البيانات</span><span class="request-detail-value" style="font-weight: 600; color: #063D7D;">${companyRequest.recorded_by || companyRequest.recordedBy || '—'}</span></div>
+                        <div class="request-detail-item"><span class="request-detail-label">من سجل البيانات</span><span class="request-detail-value" style="font-weight: 600; color: #15803D;">${companyRequest.recorded_by || companyRequest.recordedBy || '—'}</span></div>
                         <div class="request-detail-item"><span class="request-detail-label">اسم الموظف</span><span class="request-detail-value">${companyRequest.employee_name || companyRequest.employeeName || '—'}</span></div>
                         <div class="request-detail-item"><span class="request-detail-label">الجهاز</span><span class="request-detail-value">${companyRequest.laptop_brand || companyRequest.laptopBrand || ''} ${companyRequest.laptop_model || companyRequest.laptopModel || ''}</span></div>
                         <div class="request-detail-item"><span class="request-detail-label">الرقم التسلسلي</span><span class="request-detail-value" dir="ltr">${companyRequest.serial_number || companyRequest.serialNumber || '—'}</span></div>
@@ -5663,7 +5663,7 @@ class AdminManager {
                                 </button>
                             </div>
                         </div>
-                        <div class="request-detail-item"><span class="request-detail-label">من سجل البيانات</span><span class="request-detail-value" style="font-weight: 600; color: #063D7D;">${bulkRequest.recordedBy || bulkRequest.recorded_by || '—'}</span></div>
+                        <div class="request-detail-item"><span class="request-detail-label">من سجل البيانات</span><span class="request-detail-value" style="font-weight: 600; color: #15803D;">${bulkRequest.recordedBy || bulkRequest.recorded_by || '—'}</span></div>
                         <div class="request-detail-item"><span class="request-detail-label">عدد الأجهزة</span><span class="request-detail-value">${bulkRequest.deviceCount}</span></div>
                     </div>
 
@@ -6474,17 +6474,17 @@ class AdminManager {
                 <table class="table" style="min-width: 1000px;">
                     <thead>
                         <tr>
-                            <th class="table-hide-mobile">Request #</th>
-                            <th>Customer</th>
-                            <th class="table-hide-mobile">Phone</th>
+                            <th class="table-hide-mobile">رقم الطلب</th>
+                            <th>العميل</th>
+                            <th class="table-hide-mobile">الهاتف</th>
                             <th>من سجل البيانات</th>
-                            <th>Device</th>
-                            <th>Status</th>
-                            <th class="table-hide-mobile">Priority</th>
-                            <th class="table-hide-mobile">Cost</th>
-                            <th>Technician</th>
-                            <th class="table-hide-mobile">Received</th>
-                            <th>Actions</th>
+                            <th>الجهاز</th>
+                            <th>الحالة</th>
+                            <th class="table-hide-mobile">الأولوية</th>
+                            <th class="table-hide-mobile">التكلفة</th>
+                            <th>الفني</th>
+                            <th class="table-hide-mobile">تاريخ الاستلام</th>
+                            <th>الإجراءات</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -6493,7 +6493,7 @@ class AdminManager {
                                 <td class="table-hide-mobile"><strong>${request.requestNumber}</strong></td>
                                 <td>${request.fullName}</td>
                                 <td class="table-hide-mobile" dir="ltr">${request.phone}</td>
-                                <td style="font-weight: 600; color: #063D7D;">${request.recordedBy || request.recorded_by || '—'}</td>
+                                <td style="font-weight: 600; color: #15803D;">${request.recordedBy || request.recorded_by || '—'}</td>
                                 <td>
                                     <div>${request.laptopBrand} ${request.laptopModel || ''}</div>
                                     ${request.serialNumber && request.serialNumber !== 'N/A' ? `<div style="font-size: 0.875rem; color: #94a3b8;" dir="ltr">SN: ${request.serialNumber}</div>` : ''}
@@ -7522,7 +7522,7 @@ class AdminManager {
                             </button>
                         </div>
                     </div>
-                    <div class="request-detail-item"><span class="request-detail-label">من سجل البيانات</span><span class="request-detail-value" style="font-weight: 600; color: #063D7D;">${request.recordedBy || request.recorded_by || '—'}</span></div>
+                    <div class="request-detail-item"><span class="request-detail-label">من سجل البيانات</span><span class="request-detail-value" style="font-weight: 600; color: #15803D;">${request.recordedBy || request.recorded_by || '—'}</span></div>
                     <div class="request-detail-item"><span class="request-detail-label">الجهاز</span><span class="request-detail-value">${request.laptopBrand} ${request.laptopModel || ''}</span></div>
                     <div class="request-detail-item"><span class="request-detail-label">الرقم التسلسلي</span><span class="request-detail-value" dir="ltr">${request.serialNumber || '—'}</span></div>
                     <div class="request-detail-item"><span class="request-detail-label">تاريخ الاستلام</span><span class="request-detail-value">${request.receivedDate || '—'}</span></div>
@@ -10795,16 +10795,16 @@ class AdminManager {
                 <table class="table" style="min-width: 1300px;">
                     <thead>
                         <tr>
-                            <th class="table-hide-mobile">Request #</th>
-                            <th>Customer</th>
-                            <th class="table-hide-mobile">Phone</th>
-                            <th>Device</th>
-                            <th>Problem</th>
-                            <th>Status</th>
-                            <th class="table-hide-mobile">Expected Date</th>
-                            <th>Severity</th>
-                            <th>Image</th>
-                            <th>Actions</th>
+                            <th class="table-hide-mobile">رقم الطلب</th>
+                            <th>العميل</th>
+                            <th class="table-hide-mobile">الهاتف</th>
+                            <th>الجهاز</th>
+                            <th>المشكلة</th>
+                            <th>الحالة</th>
+                            <th class="table-hide-mobile">التاريخ المتوقع</th>
+                            <th>الخطورة</th>
+                            <th>الصورة</th>
+                            <th>الإجراءات</th>
                         </tr>
                     </thead>
                     <tbody id="hikvisionRequestsTableBody">
