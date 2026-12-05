@@ -3025,13 +3025,13 @@ class AdminManager {
                             <tr>
                                 <td>
                                     <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                        <img src="${product.image}" alt="${product.name}" 
-                                             style="width: 40px; height: 40px; border-radius: 4px; object-fit: cover;">
+                                        <img src="${product.image || 'assets/images/yas-logo-clean.png'}" alt="${product.name || ''}" onerror="this.onerror=null;this.src='assets/images/yas-logo-clean.png';"
+                                             style="width: 40px; height: 40px; border-radius: 4px; object-fit: cover; background:#F1F5F9;">
                                         <span>${product.name}</span>
                                     </div>
                                 </td>
                                 <td>${product.category}</td>
-                                <td>${Utils.formatCurrency(product.price)}</td>
+                                <td>${Number(product.price || 0).toFixed(2)} ج.م</td>
                                 <td>${product.stock}</td>
                                 <td>
                                     <span class="status-badge ${product.stock > 0 ? 'status-active' : 'status-inactive'}">
@@ -9469,7 +9469,7 @@ class AdminManager {
                                     <div style="padding:0.5rem; background:rgba(255,255,255,0.9); border:1px solid rgba(0,0,0,0.1); border-radius:4px; margin-bottom:0.5rem; font-size:0.875rem;">
                                         <div style="color:#000000;"><strong>النوع:</strong> ${item.type}</div>
                                         <div style="color:#000000;"><strong>رقم الطلب:</strong> ${item.requestNumber}</div>
-                                        <div style="color:#000000;"><strong>العميل:</strong> ${item.customerName}</div>
+                                        <div style="color:#000000;"><strong>العميل:</strong> ${item.customerName || '—'}</div>
                                         <div style="color:#000000;"><strong>الماركة:</strong> ${item.laptopBrand} ${item.laptopModel}</div>
                                         <div style="color:#000000;"><strong>الرقم التسلسلي:</strong> <span style="color:#ef4444; font-weight:600; font-family:monospace;">${item.serial}</span></div>
                                         <div style="color:#000000;"><strong>الحالة:</strong> ${this.translateStatus(item.status)}</div>
@@ -9618,7 +9618,7 @@ class AdminManager {
                             <span style="font-size:0.875rem; color:#000000;">${Utils.formatDate(item.createdAt)}</span>
                         </div>
                         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem; margin-bottom:1rem;">
-                            <div style="color:#000000;"><strong>العميل:</strong> ${item.customerName}</div>
+                            <div style="color:#000000;"><strong>العميل:</strong> ${item.customerName || '—'}</div>
                             <div style="color:#000000;"><strong>الهاتف:</strong> ${item.phone}</div>
                             <div style="color:#000000;"><strong>الماركة:</strong> ${item.laptopBrand}</div>
                             <div style="color:#000000;"><strong>الموديل:</strong> ${item.laptopModel}</div>
