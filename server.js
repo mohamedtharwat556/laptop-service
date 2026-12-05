@@ -103,18 +103,22 @@ app.post('/api/data', async (req, res) => {
     }
 });
 
+// Staff sessions: the data endpoints require one, the public pages do not.
+const { authRouter, requireStaff, guardWrites } = require('./server/auth');
+app.use('/api/auth', authRouter);
+
 // Use routes
-app.use('/api/users', usersRoutes);
-app.use('/api/requests', requestsRoutes);
-app.use('/api/products', productsRoutes);
-app.use('/api/bulk-requests', bulkRequestsRoutes);
-app.use('/api/company-requests', companyRequestsRoutes);
+app.use('/api/users', requireStaff, usersRoutes);
+app.use('/api/requests', guardWrites, requestsRoutes);
+app.use('/api/products', requireStaff, productsRoutes);
+app.use('/api/bulk-requests', guardWrites, bulkRequestsRoutes);
+app.use('/api/company-requests', guardWrites, companyRequestsRoutes);
 app.use('/api/chat', require('./routes/chat'));
 app.use('/api/track', require('./routes/track'));
 
 // ============ GLOBAL SEARCH API ============
 // Enhanced global search endpoint with server-side filtering
-app.get('/api/search', async (req, res) => {
+app.get('/api/search', requireStaff, async (req, res) => {
     try {
         const { q } = req.query;
         if (!q || q.trim().length < 2) {
