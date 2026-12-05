@@ -10,6 +10,7 @@
     // 1. PARTICLES BACKGROUND
     // ==============================
     function initParticles() {
+        return; // disabled: static clean background (design refresh)
         const canvas = document.createElement('canvas');
         canvas.id = 'particles-canvas';
         document.body.insertBefore(canvas, document.body.firstChild);
@@ -78,6 +79,7 @@
     // 2. TYPING EFFECT
     // ==============================
     function initTyping() {
+        return; // disabled: headline stays static (design refresh)
         const el = document.getElementById('typing-text');
         if (!el) return;
 
