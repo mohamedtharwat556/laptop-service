@@ -466,20 +466,19 @@ router.post('/:id/convert-to-single', async (req, res) => {
 
         const { data: existingRequests } = await supabase
             .from('requests')
-            .select('request_number')
-            .order('created_at', { ascending: false })
-            .limit(1);
+            .select('request_number');
 
-        let nextNumber = 1;
-        if (existingRequests?.length > 0) {
-            const match = existingRequests[0].request_number?.match(/REQ (\d+)/);
-            if (match) nextNumber = parseInt(match[1]) + 1;
-        }
+        let maxNumber = 0;
+        (existingRequests || []).forEach(row => {
+            const match = row.request_number && row.request_number.match(/YAS (\d+)/);
+            if (match) maxNumber = Math.max(maxNumber, parseInt(match[1]));
+        });
+        const nextNumber = maxNumber + 1;
 
         const { data: request } = await supabase
             .from('requests')
             .insert([{
-                request_number: `REQ ${nextNumber}`,
+                request_number: `YAS ${nextNumber}`,
                 full_name: originalRequest.full_name,
                 phone: originalRequest.phone,
                 laptop_brand: originalRequest.laptop_brand,
