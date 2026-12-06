@@ -467,7 +467,7 @@ class AdminManager {
             const roleNames = {
                 'admin': 'مسؤول رئيسي',
                 'company': 'مسؤول شركات',
-                'hikvision': 'مسؤول Hikvision'
+                'staff': 'موظف'
             };
             userRole.textContent = `(${roleNames[this.userRole] || this.userRole})`;
         }
