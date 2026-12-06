@@ -43,8 +43,8 @@ function account(envName, role, name) {
 // Three accounts: شروق, the main admin, and the company manager.
 // The company password is the fixed one the owner asked for (company123).
 const ACCOUNTS = {
-    'شروق': account('SHAROUK', 'staff', 'شروق'),
-    'Admin2026': account('ADMIN', 'admin', 'المسؤول الرئيسي'),
+    'شروق': { password: 'شروق123', role: 'staff', name: 'شروق' },
+    'Admin2026': { password: 'Admin123', role: 'admin', name: 'المسؤول الرئيسي' },
     'company': { password: 'company123', role: 'company', name: 'مسؤول الشركات' }
 };
 
