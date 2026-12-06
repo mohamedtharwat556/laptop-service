@@ -40,13 +40,10 @@ function account(envName, role, name) {
     return { password: process.env['STAFF_PASS_' + envName], role: role, name: name };
 }
 
+// Two accounts only: شروق and the main admin.
 const ACCOUNTS = {
-    'user': account('USER', 'staff', 'user'),
     'شروق': account('SHAROUK', 'staff', 'شروق'),
-    'فاروق': account('FAROUK', 'hikvision', 'فاروق'),
-    'Admin2026': account('ADMIN', 'admin', 'المسؤول الرئيسي'),
-    'company': account('COMPANY', 'company', 'مسؤول الشركات'),
-    'hikvision': account('HIKVISION', 'hikvision', 'مسؤول Hikvision')
+    'Admin2026': account('ADMIN', 'admin', 'المسؤول الرئيسي')
 };
 
 function b64url(input) {

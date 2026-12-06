@@ -138,7 +138,7 @@
     var ok = checkPhones(form) && form.checkValidity();
     window.__yasShow = false;
     if (!ok) { e.preventDefault(); e.stopImmediatePropagation(); return; }
-    if (form.id === 'staffLoginForm' || form.id === 'hikvisionLoginForm' || form.id === 'trackingForm' || form.id === 'trackForm') return; // synchronous / search
+    if (form.id === 'staffLoginForm' || form.id === 'trackingForm' || form.id === 'trackForm') return; // synchronous / search
     busy(form, true);
     clearTimeout(form.__t); form.__t = setTimeout(function () { busy(form, false); }, 30000);
     window.__yasActiveForm = form;
