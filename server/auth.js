@@ -40,10 +40,12 @@ function account(envName, role, name) {
     return { password: process.env['STAFF_PASS_' + envName], role: role, name: name };
 }
 
-// Two accounts only: شروق and the main admin.
+// Three accounts: شروق, the main admin, and the company manager.
+// The company password is the fixed one the owner asked for (company123).
 const ACCOUNTS = {
     'شروق': account('SHAROUK', 'staff', 'شروق'),
-    'Admin2026': account('ADMIN', 'admin', 'المسؤول الرئيسي')
+    'Admin2026': account('ADMIN', 'admin', 'المسؤول الرئيسي'),
+    'company': { password: 'company123', role: 'company', name: 'مسؤول الشركات' }
 };
 
 function b64url(input) {

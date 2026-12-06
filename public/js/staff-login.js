@@ -76,7 +76,7 @@ class StaffLoginManager {
         // Get the redirect target from the URL, otherwise send the admin and the
         // section managers to the dashboard and the rest to the request form.
         const urlParams = new URLSearchParams(window.location.search);
-        const dashboardRoles = ['admin'];
+        const dashboardRoles = ['admin', 'company'];
         const fallback = dashboardRoles.indexOf(role) !== -1 ? 'admin.html' : 'customer.html';
         const redirect = urlParams.get('redirect') || fallback;
 
