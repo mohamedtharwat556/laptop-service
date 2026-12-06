@@ -99,10 +99,33 @@ function currentSession(req) {
     return verify(readToken(req));
 }
 
-function requireStaff(req, res, next) {
+/**
+ * A session is only good while the account behind it still exists: a deleted
+ * built-in account, or a staff account removed from the table, stops working on
+ * its very next request instead of running on a valid token.
+ */
+async function sessionAccountIsAlive(session) {
+    if (!session || !session.username) return false;
+    try {
+        if (await staffAccounts.isDeleted(session.username)) return false;
+        if (session.src === 'db') {
+            const account = await staffAccounts.findByUsername(session.username);
+            return !!account && account.status === 'active';
+        }
+        return true;
+    } catch (error) {
+        console.error('Error checking session account:', error);
+        return false;
+    }
+}
+
+async function requireStaff(req, res, next) {
     const session = currentSession(req);
     if (!session) {
         return res.status(401).json({ error: 'unauthorized', message: 'لازم تسجيل الدخول الأول' });
+    }
+    if (!(await sessionAccountIsAlive(session))) {
+        return res.status(401).json({ error: 'session_ended', message: 'الحساب ده مش موجود، سجل الدخول تاني' });
     }
     req.staff = session;
     next();
@@ -117,8 +140,8 @@ function guardWrites(req, res, next) {
 
 const authRouter = express.Router();
 
-function startSession(res, username, name, role) {
-    const token = sign({ username, name, role, exp: Date.now() + TTL_MS });
+function startSession(res, username, name, role, source) {
+    const token = sign({ username, name, role, src: source || 'builtin', exp: Date.now() + TTL_MS });
     res.cookie(COOKIE, token, {
         httpOnly: true,
         sameSite: 'lax',
@@ -140,7 +163,16 @@ authRouter.post('/login', async (req, res) => {
         if (account.password !== password) {
             return res.status(401).json({ error: 'invalid_credentials', message: 'اسم المستخدم أو كلمة المرور غير صحيحة' });
         }
-        return startSession(res, username, account.name, account.role);
+        // A deleted account is refused exactly like a wrong password.
+        try {
+            if (await staffAccounts.isDeleted(username)) {
+                return res.status(401).json({ error: 'invalid_credentials', message: 'اسم المستخدم أو كلمة المرور غير صحيحة' });
+            }
+        } catch (error) {
+            console.error('Error checking deleted accounts:', error);
+            return res.status(500).json({ error: 'server_error', message: 'حصلت مشكلة، جرب تاني' });
+        }
+        return startSession(res, username, account.name, account.role, 'builtin');
     }
 
     // Staff who registered themselves and were approved by the owner.
@@ -172,12 +204,13 @@ authRouter.post('/login', async (req, res) => {
     }
 
     staffAccounts.touchLogin(staff.id);
-    return startSession(res, staff.username, staff.name, staff.role);
+    return startSession(res, staff.username, staff.name, staff.role, 'db');
 });
 
-authRouter.get('/me', (req, res) => {
+authRouter.get('/me', async (req, res) => {
     const session = currentSession(req);
     if (!session) return res.status(401).json({ error: 'unauthorized' });
+    if (!(await sessionAccountIsAlive(session))) return res.status(401).json({ error: 'session_ended' });
     res.json({
         ok: true,
         user: {
@@ -210,8 +243,12 @@ const BUILT_IN_ROLES = ['admin', 'company', 'staff'];
  * guardWrites, so the public request form (POST without a session) still works.
  */
 function allowData(resource) {
-    return function (req, res, next) {
+    return async function (req, res, next) {
         const session = currentSession(req);
+
+        if (session && !(await sessionAccountIsAlive(session))) {
+            return res.status(401).json({ error: 'session_ended', message: 'الحساب ده مش موجود، سجل الدخول تاني' });
+        }
 
         if (!session) {
             if (req.method === 'POST') return next(); // public request form
@@ -262,6 +299,13 @@ function requireApprover(req, res, next) {
     next();
 }
 
+// The three built-in accounts, without their passwords.
+function listBuiltInAccounts() {
+    return Object.keys(ACCOUNTS).map(function (username) {
+        return { username: username, name: ACCOUNTS[username].name, role: ACCOUNTS[username].role };
+    });
+}
+
 function accountExists(username) {
     return Object.prototype.hasOwnProperty.call(ACCOUNTS, String(username || '').trim());
 }
@@ -275,7 +319,9 @@ module.exports = {
     isApprover,
     requireApprover,
     accountExists,
+    listBuiltInAccounts,
     allowData,
     DATA_SCOPES,
+    sessionAccountIsAlive,
     APPROVER_USERNAME
 };

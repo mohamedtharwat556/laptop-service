@@ -12,6 +12,7 @@ const crypto = require('crypto');
 const { createClient } = require('@supabase/supabase-js');
 
 const TABLE = 'staff_accounts';
+const DELETIONS = 'staff_account_deletions';
 
 // scrypt parameters. Stored with each hash so an older hash keeps verifying.
 const SCRYPT_N = 16384;
@@ -148,6 +149,51 @@ async function touchLogin(id) {
     }
 }
 
+
+/** A built-in account the owner deleted: kept as a tombstone so it can never sign in again. */
+async function isDeleted(username) {
+    const { data, error } = await db()
+        .from(DELETIONS)
+        .select('username')
+        .ilike('username', String(username))
+        .limit(1);
+    if (error) {
+        if (isSetupError(error)) return false; // table not created yet
+        throw error;
+    }
+    return (data || []).length > 0;
+}
+
+async function markDeleted(username, by) {
+    const { error } = await db()
+        .from(DELETIONS)
+        .upsert([{ username: String(username), deleted_at: new Date().toISOString(), deleted_by: by }], { onConflict: 'username' });
+    if (error) throw error;
+}
+
+async function listDeleted() {
+    const { data, error } = await db().from(DELETIONS).select('username, deleted_at, deleted_by');
+    if (error) {
+        if (isSetupError(error)) return [];
+        throw error;
+    }
+    return data || [];
+}
+
+async function deleteById(id) {
+    const { error } = await db().from(TABLE).delete().eq('id', id);
+    if (error) throw error;
+}
+
+async function countActiveAdmins() {
+    const { data, error } = await db().from(TABLE).select('id').eq('status', 'active').eq('role', 'admin');
+    if (error) {
+        if (isSetupError(error)) return 0;
+        throw error;
+    }
+    return (data || []).length;
+}
+
 module.exports = {
     hashPassword,
     verifyPassword,
@@ -159,5 +205,10 @@ module.exports = {
     getById,
     approve,
     reject,
-    touchLogin
+    touchLogin,
+    isDeleted,
+    markDeleted,
+    listDeleted,
+    deleteById,
+    countActiveAdmins
 };
