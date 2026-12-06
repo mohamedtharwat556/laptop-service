@@ -75,11 +75,12 @@ router.post('/register', async (req, res) => {
 // the server so hiding the buttons is not the protection.
 router.get('/requests', requireApprover, async (req, res) => {
     try {
-        const [pending, reviewed] = await Promise.all([
+        const [pending, rejected, active] = await Promise.all([
             staffAccounts.listByStatus('pending'),
-            staffAccounts.listByStatus('rejected')
+            staffAccounts.listByStatus('rejected'),
+            staffAccounts.listByStatus('active')
         ]);
-        res.json({ pending, rejected: reviewed });
+        res.json({ pending, rejected, active });
     } catch (error) {
         if (staffAccounts.isSetupError(error)) {
             return res.status(503).json({ error: 'setup_needed', message: SETUP });

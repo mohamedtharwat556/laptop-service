@@ -33,7 +33,7 @@ class AdminManager {
         this.selectedSearchResults = new Set(); // Track selected search results for editing
         this.openBulkAccordions = new Set(); // Track which bulk accordions are open
         this.currentTodayTab = 'all'; // Track current tab in today's requests
-        this.staffRequests = { pending: [], rejected: [], error: '' }; // Self-registrations waiting for the owner
+        this.staffRequests = { pending: [], rejected: [], active: [], error: '' }; // Self-registrations waiting for the owner
     }
 
     /**
@@ -2835,7 +2835,7 @@ class AdminManager {
      * allowed to see them, and the server refuses anyone else.
      */
     async loadStaffRequests() {
-        this.staffRequests = { pending: [], rejected: [], error: '' };
+        this.staffRequests = { pending: [], rejected: [], active: [], error: '' };
         if (!this.isApprover()) return;
         try {
             const response = await fetch('/api/staff/requests');
@@ -2847,6 +2847,7 @@ class AdminManager {
             this.staffRequests = {
                 pending: data.pending || [],
                 rejected: data.rejected || [],
+                active: data.active || [],
                 error: ''
             };
         } catch (error) {
@@ -2860,7 +2861,7 @@ class AdminManager {
     renderStaffRequests() {
         if (!this.isApprover()) return '';
 
-        const requests = this.staffRequests || { pending: [], rejected: [], error: '' };
+        const requests = this.staffRequests || { pending: [], rejected: [], active: [], error: '' };
 
         if (requests.error) {
             return `
@@ -2887,12 +2888,11 @@ class AdminManager {
                         ${request.phone ? `<span style="margin:0 0.5rem; color:#CBD5E1;">|</span><i class="fas fa-phone" style="color:#94a3b8;"></i> ${this.escapeHtml(request.phone)}` : ''}
                     </div>
                     <div style="color:#64748b; font-size:0.8rem; margin-top:0.35rem;">
-                        <i class="fas fa-clock" style="color:#94a3b8;"></i>
                         طلب في ${this.formatRequestDate(request.requestedAt)}
                     </div>
                 </div>
-                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; width:100%; max-width:100%;">
-                    <select id="staffRole-${request.id}" class="form-select" aria-label="صلاحية الحساب" style="flex:1 1 130px; min-width:130px; min-height:44px;">
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; justify-content:space-between; flex:1 1 auto;">
+                    <select id="staffRole-${request.id}" class="form-select" aria-label="صلاحية الحساب" style="flex:1 1 150px; min-width:150px; max-width:220px; min-height:44px;">
                         ${roleOptions.map(option => `<option value="${option.value}">${option.label}</option>`).join('')}
                     </select>
                     <button class="btn btn-success" style="min-height:44px; padding:0.6rem 1rem; white-space:nowrap;" onclick="adminManager.approveStaff(${request.id})">
@@ -2903,6 +2903,16 @@ class AdminManager {
                     </button>
                 </div>
             </article>
+        `).join('');
+
+        const activeCards = requests.active.map(account => `
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:space-between; align-items:center; border:1px solid #E2E8F0; border-radius:10px; padding:0.75rem 1rem; background:#FFFFFF;">
+                <div style="min-width:0; word-break:break-word;">
+                    <span style="font-weight:600; color:#04264D;">${this.escapeHtml(account.name)}</span>
+                    <span style="color:#64748b; font-size:0.85rem;"> — ${this.escapeHtml(account.username)}</span>
+                </div>
+                <span style="background:#EAF1FA; color:#0B3D77; border-radius:999px; padding:0.2rem 0.7rem; font-size:0.8rem; font-weight:600;">${this.roleLabel(account.role)}</span>
+            </div>
         `).join('');
 
         const rejectedCards = requests.rejected.map(request => `
@@ -2919,7 +2929,7 @@ class AdminManager {
             <div style="border:1px solid #CBD5E1; border-radius:14px; padding:1rem; margin-bottom:1.75rem; background:#F5F8FC;">
                 <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; justify-content:space-between; margin-bottom:1rem;">
                     <h3 style="margin:0; color:#063D7D; font-size:1.05rem;">
-                        <i class="fas fa-user-clock" style="color:#C9A227;"></i>
+                        <i class="fas fa-users" style="color:#063D7D;"></i>
                         طلبات حسابات جديدة
                         ${requests.pending.length ? `<span style="background:#C9A227; color:#04264D; border-radius:999px; padding:0.1rem 0.6rem; font-size:0.8rem; font-weight:700; margin-inline-start:0.35rem;">${requests.pending.length}</span>` : ''}
                     </h3>
@@ -2931,6 +2941,12 @@ class AdminManager {
                     <div style="margin-top:1.25rem;">
                         <div style="color:#64748b; font-size:0.85rem; font-weight:600; margin-bottom:0.5rem;">طلبات مرفوضة</div>
                         <div style="display:grid; gap:0.5rem;">${rejectedCards}</div>
+                    </div>
+                ` : ''}
+                ${activeCards ? `
+                    <div style="margin-top:1.5rem;">
+                        <div style="color:#64748b; font-size:0.85rem; font-weight:600; margin-bottom:0.5rem;">حسابات موظفين مفعّلة</div>
+                        <div style="display:grid; gap:0.5rem;">${activeCards}</div>
                     </div>
                 ` : ''}
             </div>
