@@ -2638,6 +2638,9 @@ class AdminManager {
         // Update distribution details panel
         this.updateDistributionDetails(combinedStatusCounts, detailedCounts, total, calculationMode);
 
+        // On a phone the legend cannot sit beside the doughnut - it would be clipped at the edge.
+        const narrowChart = window.innerWidth <= 480;
+
         this.charts.allRequestsOverview = new Chart(ctx, {
             type: 'doughnut',
             data: {
@@ -2657,16 +2660,17 @@ class AdminManager {
                 cutout: '50%',
                 plugins: {
                     legend: {
-                        position: 'right',
+                        position: narrowChart ? 'bottom' : 'right',
                         labels: {
                             color: '#e2e8f0',
-                            padding: 20,
+                            padding: narrowChart ? 10 : 20,
                             font: {
-                                size: 13,
+                                size: narrowChart ? 11 : 13,
                                 family: 'Tajawal, sans-serif',
                                 weight: '600'
                             },
                             usePointStyle: true,
+                            boxWidth: narrowChart ? 8 : 12,
                             pointStyle: 'circle',
                             generateLabels: function(chart) {
                                 const data = chart.data;
