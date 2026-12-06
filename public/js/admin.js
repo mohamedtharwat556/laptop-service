@@ -3054,7 +3054,7 @@ class AdminManager {
                     <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
                         <span style="background:#EAF1FA; color:#0B3D77; border-radius:999px; padding:0.2rem 0.7rem; font-size:0.8rem; font-weight:600;">${this.roleLabel(account.role)}</span>
                         ${account.deletable ? `
-                            <button class="btn btn-danger staff-delete-btn" data-username="${this.escapeHtml(account.username)}" data-name="${this.escapeHtml(account.name || account.username)}" style="min-height:44px; padding:0.5rem 0.9rem; white-space:nowrap;">
+                            <button class="btn btn-danger staff-delete-btn" data-username="${this.escapeHtml(account.username)}" data-name="${this.escapeHtml(account.name || account.username)}" onclick="adminManager.confirmDeleteStaff(this)" style="min-height:44px; padding:0.5rem 0.9rem; white-space:nowrap;">
                                 <i class="fas fa-trash"></i> حذف
                             </button>
                         ` : `
@@ -3074,6 +3074,19 @@ class AdminManager {
                 <div style="display:grid; gap:0.5rem;">${rows || '<p style="margin:0; color:#64748b;">مفيش حسابات.</p>'}</div>
             </div>
         `;
+    }
+
+    /**
+     * The delete button asks first, and the question names the account. Called
+     * from the button's onclick so it survives every re-render of the list.
+     */
+    confirmDeleteStaff(button) {
+        if (!button || button.disabled) return;
+        const username = button.dataset.username;
+        const name = button.dataset.name;
+        if (!confirm(`هتحذف حساب "${name}" (${username}) نهائي؟ مش هيعرف يدخل تاني.`)) return;
+        button.disabled = true;
+        this.deleteStaffAccount(username);
     }
 
     async deleteStaffAccount(username) {
@@ -3116,16 +3129,8 @@ class AdminManager {
 
         const requestsBlock = this.renderStaffRequests() + this.renderStaffAccounts();
 
-        // The delete button asks first, and the question names the account.
-        container.querySelectorAll('.staff-delete-btn').forEach(button => {
-            button.addEventListener('click', async () => {
-                const username = button.dataset.username;
-                const name = button.dataset.name;
-                if (!confirm(`هتحذف حساب "${name}" (${username}) نهائي؟ مش هيعرف يدخل تاني.`)) return;
-                button.disabled = true;
-                await this.deleteStaffAccount(username);
-            });
-        });
+        // The delete button carries its own onclick (see renderStaffAccounts), so a
+        // list re-rendered after an approval keeps working without a page reload.
 
         if (this.users.length === 0) {
             container.innerHTML = `
