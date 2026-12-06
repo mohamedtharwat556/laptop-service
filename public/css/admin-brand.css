@@ -342,6 +342,7 @@ html body .status-badge.status-status-received,html body .status-badge.status-st
 .bulk-actions-row .bulk-act-delete{margin-right:auto}
 @media (max-width:560px){
  .bulk-actions-row{gap:8px}
- .bulk-actions-row .btn{flex:1 1 calc(50% - 4px);min-height:44px;padding:10px 12px}
+ .bulk-actions-row .btn{flex:1 1 calc(50% - 4px);min-width:0;min-height:44px;padding:10px 6px;font-size:13px;line-height:1.2;letter-spacing:normal}
+ .bulk-actions-row .btn i{font-size:13px}
  .bulk-actions-row .bulk-act-delete{flex:1 1 100%;margin-right:0;background:#9B2C24;border-color:#9B2C24;color:#fff;font-weight:700}
 }
