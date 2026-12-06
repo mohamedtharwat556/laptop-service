@@ -328,3 +328,10 @@ html body .status-badge.status-status-received,html body .status-badge.status-st
  .bdev-pill{order:-1}
  .bdev-btn{flex:1;justify-content:center}
 }
+
+/* dd/mm/yyyy date fields with a calendar picker */
+.bdev-datewrap{position:relative;display:flex;align-items:center;gap:6px}
+.bdev-datewrap .bdev-date{flex:1;min-width:0;letter-spacing:.04em}
+.bdev-cal{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #D8E0EC;border-radius:9px;background:#F3F7FC;color:#063D7D;cursor:pointer}
+.bdev-cal:hover{background:#E7EEF8;border-color:#B9C9DF}
+.bdev-date-native{position:absolute;bottom:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
