@@ -617,11 +617,14 @@ router.post('/:id/convert-to-single', async (req, res) => {
             .select('*')
             .eq('bulk_request_id', req.params.id)
             .is('deleted_at', null)
-            .order('device_number', { ascending: true })
-            .limit(1);
+            .order('device_number', { ascending: true });
 
         if (!devices || devices.length === 0) {
             return res.status(400).json({ error: 'لا يمكن تحويل طلب جملة بدون أجهزة. أضف أجهزة أولاً.' });
+        }
+
+        if (devices.length > 1) {
+            return res.status(400).json({ error: 'الطلب فيه ' + devices.length + ' أجهزة. الطلب العادي بياخد جهاز واحد بس، فمش هنحوّل ونضيّع الباقي. استخدم «تحويل لشركة» عشان كل الأجهزة تتنقل، أو احذف الأجهزة الزيادة الأول.' });
         }
 
         const firstDevice = devices[0];
@@ -693,49 +696,49 @@ router.post('/:id/convert-to-company', async (req, res) => {
             .select('*')
             .eq('bulk_request_id', req.params.id)
             .is('deleted_at', null)
-            .order('device_number', { ascending: true })
-            .limit(1);
+            .order('device_number', { ascending: true });
 
         if (!devices || devices.length === 0) {
             return res.status(400).json({ error: 'لا يمكن تحويل طلب جملة بدون أجهزة. أضف أجهزة أولاً.' });
         }
 
-        const firstDevice = devices[0];
-
+        // Continue the company series (YAS-COMP n), highest existing number first
         const { data: existingCompanyRequests } = await supabase
             .from('company_requests')
-            .select('request_number')
-            .order('created_at', { ascending: false })
-            .limit(1);
+            .select('request_number');
 
-        let nextNumber = 1;
-        if (existingCompanyRequests && existingCompanyRequests.length > 0) {
-            const match = existingCompanyRequests[0].request_number?.match(/COMP (\d+)/);
-            if (match) nextNumber = parseInt(match[1]) + 1;
-        }
+        let maxNumber = 0;
+        (existingCompanyRequests || []).forEach(row => {
+            const match = row.request_number && row.request_number.match(/YAS-COMP (\d+)/);
+            if (match) maxNumber = Math.max(maxNumber, parseInt(match[1]));
+        });
 
-        const { data: companyRequest } = await supabase
+        const rows = devices.map((device, index) => ({
+            request_number: `YAS-COMP ${maxNumber + 1 + index}`,
+            full_name: bulkRequest.customer_name,
+            phone: bulkRequest.customer_phone,
+            laptop_brand: device.laptop_brand,
+            laptop_model: device.laptop_model,
+            serial_number: device.serial_number,
+            received_date: device.received_date,
+            problem_description: device.problem_description,
+            priority: device.priority,
+            status: device.status,
+            cost: device.cost || 0,
+            created_at: bulkRequest.created_at
+        }));
+
+        const { data: companyRequests, error: insertError } = await supabase
             .from('company_requests')
-            .insert([{
-                request_number: `COMP ${nextNumber}`,
-                full_name: bulkRequest.customer_name,
-                phone: bulkRequest.customer_phone,
-                laptop_brand: firstDevice.laptop_brand,
-                laptop_model: firstDevice.laptop_model,
-                serial_number: firstDevice.serial_number,
-                received_date: firstDevice.received_date,
-                problem_description: firstDevice.problem_description,
-                priority: firstDevice.priority,
-                status: firstDevice.status,
-                cost: firstDevice.cost || 0,
-                created_at: bulkRequest.created_at
-            }])
+            .insert(rows)
             .select();
+
+        if (insertError) throw insertError;
 
         await supabase.from('bulk_request_devices').update({ deleted_at: new Date().toISOString() }).eq('bulk_request_id', req.params.id);
         await supabase.from('bulk_requests').update({ deleted_at: new Date().toISOString() }).eq('id', req.params.id);
 
-        res.json({ companyRequest: companyRequest[0] });
+        res.json({ companyRequests: companyRequests, companyRequest: companyRequests[0], count: companyRequests.length });
     } catch (error) {
         console.error('Error converting bulk request to company:', error);
         res.status(500).json({ error: error.message });
