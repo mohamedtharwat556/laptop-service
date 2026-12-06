@@ -197,7 +197,7 @@ html body .btn.btn-danger,html body .btn.btn-danger:hover{background:#B91C1C!imp
 
 
 /* ===== YAS fix6: keep the status select and row actions readable ===== */
-html body #requestsSection tbody select.form-select,html body #bulk-requestsSection tbody select.form-select,html body #company-requestsSection tbody select.form-select{min-width:118px!important;width:118px!important}
+html body #requestsSection tbody select.form-select,html body #bulk-requestsSection tbody select.form-select,html body #company-requestsSection tbody select.form-select{min-width:160px!important;width:160px!important}
 html body #requestsSection tbody td:last-child,html body #bulk-requestsSection tbody td:last-child,html body #company-requestsSection tbody td:last-child{min-width:200px!important;white-space:nowrap!important}
 html body #requestsSection tbody td:last-child .btn,html body #bulk-requestsSection tbody td:last-child .btn,html body #company-requestsSection tbody td:last-child .btn{height:32px!important;min-height:32px!important;max-height:32px!important;line-height:30px!important;margin:0 1px!important}
 /* YAS fix6 end */

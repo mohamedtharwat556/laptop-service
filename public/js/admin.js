@@ -4785,7 +4785,7 @@ class AdminManager {
                                 <td style="padding: 0.5rem;">${companyRequest.laptop_brand || companyRequest.laptopBrand} ${companyRequest.laptop_model || companyRequest.laptopModel || ''}</td>
                                 <td style="padding: 0.5rem; font-size: 0.8rem; color: #94a3b8;" dir="ltr">${companyRequest.serial_number || companyRequest.serialNumber || '—'}</td>
                                 <td style="padding: 0.5rem;">
-                                    <select class="form-select" style="padding: 0.2rem; font-size: 0.75rem; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(0, 0, 0, 0.1); min-width: 100px;" onchange="adminManager.updateCompanyRequestStatus(${companyRequest.id}, this.value)">
+                                    <select class="form-select" style="padding: 0.2rem; font-size: 0.75rem; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(0, 0, 0, 0.1); min-width: 160px;" onchange="adminManager.updateCompanyRequestStatus(${companyRequest.id}, this.value)">
                                         <option value="Received" ${companyRequest.status === 'Received' ? 'selected' : ''} style="background-color:#EAF1FA; color:#0B3D77;">تم الاستلام</option>
                                         <option value="Waiting Inspection" ${companyRequest.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color:#FBF3ED; color:#7A4A0A;">بانتظار الفحص</option>
                                         <option value="Under Maintenance" ${companyRequest.status === 'Under Maintenance' ? 'selected' : ''} style="background-color:#E7F4F6; color:#0B5F6E;">قيد الصيانة</option>
@@ -6719,7 +6719,7 @@ class AdminManager {
                                     ${request.serialNumber && request.serialNumber !== 'N/A' ? `<div style="font-size: 0.875rem; color: #94a3b8;" dir="ltr">SN: ${request.serialNumber}</div>` : ''}
                                 </td>
                                 <td>
-                                    <select class="form-select" style="padding: 0.25rem; font-size: 0.8rem; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(0, 0, 0, 0.1);" onchange="adminManager.updateRequestStatus(${request.id}, this.value)">
+                                    <select class="form-select" style="padding: 0.25rem; font-size: 0.8rem; min-width: 160px; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(0, 0, 0, 0.1);" onchange="adminManager.updateRequestStatus(${request.id}, this.value)">
                                         <option value="Received" ${request.status === 'Received' ? 'selected' : ''} style="background-color:#EAF1FA; color:#0B3D77;">تم الاستلام</option>
                                         <option value="Waiting Inspection" ${request.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color:#FBF3ED; color:#7A4A0A;">بانتظار الفحص</option>
                                         <option value="Under Maintenance" ${request.status === 'Under Maintenance' ? 'selected' : ''} style="background-color:#E7F4F6; color:#0B5F6E;">قيد الصيانة</option>
