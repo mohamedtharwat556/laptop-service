@@ -7614,7 +7614,7 @@ class AdminManager {
                     'الموديل': result.laptopModel,
                     'الرقم التسلسلي': result.serialNumber || '',
                     'الحالة': this.translateStatus(result.status),
-                    'تاريخ استلام اللابتوب': result.receivedDate ? Utils.formatDate(result.receivedDate) : '',
+                    'تاريخ استلام اللابتوب': result.receivedDate ? this.formatDMY(result.receivedDate) : '',
                     'الأولوية': result.priority || 'متوسط',
                     'تاريخ الاستلام المتوقع': result.estimatedCompletionDate ? new Date(result.estimatedCompletionDate).toLocaleDateString('ar-EG') : '',
                     'التاريخ': new Date(result.createdAt).toLocaleDateString('ar-EG'),
