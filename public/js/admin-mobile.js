@@ -15,7 +15,7 @@
     'Employee': 'الموظف', 'Quantity': 'الكمية', 'Delivery': 'التسليم',
     'Delivered': 'تم التسليم', 'Created': 'تاريخ الإنشاء', 'Updated': 'آخر تحديث',
     'Description': 'الوصف', 'Category': 'التصنيف', 'Item': 'الصنف', 'Value': 'القيمة',
-    'Staff': 'الموظف', 'By': 'بواسطة', 'Status ': 'الحالة', 'Hikvision': 'Hikvision',
+    'Staff': 'الموظف', 'By': 'بواسطة', 'Status ': 'الحالة',
     'Distribution': 'التوزيع', 'Total Requests': 'إجمالي الطلبات', 'Devices': 'الأجهزة'
   };
   function ar(n) { var k = (n || '').replace(/^#\s*/, '').trim(); return AR[n] || AR[k] || n; }
