@@ -5511,10 +5511,21 @@ class AdminManager {
     }
 
     /**
+     * Read the server's Arabic error message from a failed response
+     */
+    async readServerError(response, fallback) {
+        try {
+            const data = await response.json();
+            if (data && data.error) return data.error;
+        } catch (e) { /* not json */ }
+        return fallback || 'فشل في تحويل الطلب';
+    }
+
+    /**
      * Convert company request to single request
      */
     async convertCompanyRequestToSingle(companyRequestId) {
-        if (!confirm('هل أنت متأكد من تحويل هذا الطلب إلى طلب عادي؟')) {
+        if (!confirm('هل أنت متأكد من تحويل هذا الطلب إلى طلب عادي؟ الطلب هيتنقل من قسم موظفي الشركة لقسم الطلبات العادية برقم من سلسلة YAS.')) {
             return;
         }
 
@@ -5529,10 +5540,10 @@ class AdminManager {
                 await this.loadData();
                 this.renderCompanyRequests();
             } else {
-                throw new Error('Failed');
+                throw new Error(await this.readServerError(response, 'فشل في تحويل الطلب'));
             }
         } catch (error) {
-            toast.error('فشل في تحويل الطلب');
+            toast.error(error.message || 'فشل في تحويل الطلب');
         } finally {
             loading.hide();
         }
@@ -5542,7 +5553,13 @@ class AdminManager {
      * Convert bulk request to single request
      */
     async convertBulkRequestToSingle(bulkRequestId) {
-        if (!confirm('هل أنت متأكد من تحويل هذا الطلب إلى طلب عادي؟')) {
+        const bulk = (this.bulkRequests || []).find(r => r.id === bulkRequestId);
+        const deviceCount = bulk && bulk.devices ? bulk.devices.length : 1;
+        if (deviceCount > 1) {
+            toast.error('الطلب فيه ' + deviceCount + ' أجهزة. الطلب العادي بياخد جهاز واحد بس — استخدم «تحويل لشركة» عشان كل الأجهزة تتنقل، أو احذف الأجهزة الزيادة الأول.');
+            return;
+        }
+        if (!confirm('هل أنت متأكد من تحويل هذا الطلب إلى طلب عادي؟ الطلب هيتنقل من قسم طلبات الجملة لقسم الطلبات العادية برقم من سلسلة YAS، وجهاز واحد هيتنقل معاه.')) {
             return;
         }
 
@@ -5557,10 +5574,10 @@ class AdminManager {
                 await this.loadData();
                 this.renderBulkRequests();
             } else {
-                throw new Error('Failed');
+                throw new Error(await this.readServerError(response, 'فشل في تحويل الطلب'));
             }
         } catch (error) {
-            toast.error('فشل في تحويل الطلب');
+            toast.error(error.message || 'فشل في تحويل الطلب');
         } finally {
             loading.hide();
         }
@@ -5570,7 +5587,9 @@ class AdminManager {
      * Convert bulk request to company request
      */
     async convertBulkRequestToCompany(bulkRequestId) {
-        if (!confirm('هل أنت متأكد من تحويل هذا الطلب إلى طلب موظفي شركة؟ سيتم نقله من قسم طلبات الجملة إلى قسم طلبات موظفي الشركة. سيتم تحويل أول جهاز فقط.')) {
+        const bulk = (this.bulkRequests || []).find(r => r.id === bulkRequestId);
+        const deviceCount = bulk && bulk.devices ? bulk.devices.length : 0;
+        if (!confirm('هل أنت متأكد من تحويل هذا الطلب إلى طلب موظفي شركة؟ كل الأجهزة (' + deviceCount + ' جهاز) هتتنقل من قسم طلبات الجملة لقسم طلبات موظفي الشركة، وكل جهاز هيتحول لطلب مستقل برقم من سلسلة YAS-COMP. مفيش جهاز هيتشال.')) {
             return;
         }
 
@@ -5582,15 +5601,16 @@ class AdminManager {
 
             if (response.ok) {
                 const result = await response.json();
-                toast.success('تم تحويل الطلب إلى طلب موظفي شركة بنجاح');
+                const n = result && result.count ? result.count : deviceCount;
+                toast.success('تم تحويل الطلب إلى ' + n + ' طلب موظفي شركة بنجاح');
                 await this.loadData();
                 this.renderBulkRequests();
             } else {
-                throw new Error('Failed to convert request');
+                throw new Error(await this.readServerError(response, 'فشل في تحويل الطلب'));
             }
         } catch (error) {
             console.error('Error converting bulk request to company:', error);
-            toast.error('فشل في تحويل الطلب');
+            toast.error(error.message || 'فشل في تحويل الطلب');
         } finally {
             loading.hide();
         }
