@@ -194,6 +194,54 @@ authRouter.post('/logout', (req, res) => {
     res.json({ ok: true });
 });
 
+// What an approved staff role may reach on the data API. The three built-in
+// accounts (admin, company, staff) keep exactly the access they have today and
+// are not listed here on purpose.
+const DATA_SCOPES = {
+    receiver: ['requests', 'bulk-requests', 'company-requests', 'products', 'stats', 'search'],
+    technician: ['requests', 'bulk-requests', 'company-requests', 'products', 'stats', 'search'],
+    delivery: ['requests', 'bulk-requests', 'company-requests', 'products', 'stats', 'search']
+};
+
+const BUILT_IN_ROLES = ['admin', 'company', 'staff'];
+
+/**
+ * Refuse a data route the session's role does not cover. Mounted after
+ * guardWrites, so the public request form (POST without a session) still works.
+ */
+function allowData(resource) {
+    return function (req, res, next) {
+        const session = currentSession(req);
+
+        if (!session) {
+            if (req.method === 'POST') return next(); // public request form
+            return res.status(401).json({ error: 'unauthorized', message: 'لازم تسجيل الدخول الأول' });
+        }
+
+        const role = session.role;
+
+        // Built-in accounts: unchanged.
+        if (BUILT_IN_ROLES.indexOf(role) !== -1) {
+            req.staff = session;
+            return next();
+        }
+
+        const allowed = DATA_SCOPES[role];
+        if (!allowed) {
+            return res.status(403).json({ error: 'forbidden', message: 'حسابك مش مسموح له بالوصول ده' });
+        }
+        if (req.method === 'DELETE') {
+            return res.status(403).json({ error: 'forbidden', message: 'حسابك مش مسموح له بالحذف' });
+        }
+        if (allowed.indexOf(resource) === -1) {
+            return res.status(403).json({ error: 'forbidden', message: 'حسابك مش مسموح له بالوصول ده' });
+        }
+
+        req.staff = session;
+        next();
+    };
+}
+
 // The one account that may approve registrations. Nothing else grants it, not
 // even another admin, and it is checked on the server on every call.
 const APPROVER_USERNAME = 'Admin2026';
@@ -227,5 +275,7 @@ module.exports = {
     isApprover,
     requireApprover,
     accountExists,
+    allowData,
+    DATA_SCOPES,
     APPROVER_USERNAME
 };

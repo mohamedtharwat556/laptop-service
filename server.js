@@ -104,7 +104,7 @@ app.post('/api/data', async (req, res) => {
 });
 
 // Staff sessions: the data endpoints require one, the public pages do not.
-const { authRouter, requireStaff, guardWrites } = require('./server/auth');
+const { authRouter, requireStaff, guardWrites, allowData } = require('./server/auth');
 app.use('/api/auth', authRouter);
 
 // Public read-only: the public pages may read the product list and the staff
@@ -135,17 +135,17 @@ app.get('/api/staff-names', async (req, res) => {
 // its own routes: register is public, everything else is Admin2026 only.
 app.use('/api/staff', require('./routes/staff-accounts'));
 
-app.use('/api/users', requireStaff, usersRoutes);
-app.use('/api/requests', guardWrites, requestsRoutes);
+app.use('/api/users', requireStaff, allowData('users'), usersRoutes);
+app.use('/api/requests', guardWrites, allowData('requests'), requestsRoutes);
 app.use('/api/products', publicReads, productsRoutes);
-app.use('/api/bulk-requests', guardWrites, bulkRequestsRoutes);
-app.use('/api/company-requests', guardWrites, companyRequestsRoutes);
+app.use('/api/bulk-requests', guardWrites, allowData('bulk-requests'), bulkRequestsRoutes);
+app.use('/api/company-requests', guardWrites, allowData('company-requests'), companyRequestsRoutes);
 app.use('/api/chat', require('./routes/chat'));
 app.use('/api/track', require('./routes/track'));
 
 // ============ GLOBAL SEARCH API ============
 // Enhanced global search endpoint with server-side filtering
-app.get('/api/search', requireStaff, async (req, res) => {
+app.get('/api/search', requireStaff, allowData('search'), async (req, res) => {
     try {
         const { q } = req.query;
         if (!q || q.trim().length < 2) {
