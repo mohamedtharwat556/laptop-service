@@ -26,6 +26,7 @@ try {
 
 
 const express = require('express');
+const staffAccounts = require('./staff-accounts');
 
 const SECRET = process.env.JWT_SECRET;
 if (!SECRET) {
@@ -116,17 +117,8 @@ function guardWrites(req, res, next) {
 
 const authRouter = express.Router();
 
-authRouter.post('/login', (req, res) => {
-    const body = req.body || {};
-    const username = String(body.username || '').trim();
-    const password = String(body.password || '');
-    const account = ACCOUNTS[username];
-
-    if (!account || account.password !== password) {
-        return res.status(401).json({ error: 'invalid_credentials', message: 'اسم المستخدم أو كلمة المرور غير صحيحة' });
-    }
-
-    const token = sign({ username, name: account.name, role: account.role, exp: Date.now() + TTL_MS });
+function startSession(res, username, name, role) {
+    const token = sign({ username, name, role, exp: Date.now() + TTL_MS });
     res.cookie(COOKIE, token, {
         httpOnly: true,
         sameSite: 'lax',
@@ -134,13 +126,67 @@ authRouter.post('/login', (req, res) => {
         maxAge: TTL_MS,
         path: '/'
     });
-    res.json({ ok: true, token, user: { username, name: account.name, role: account.role } });
+    res.json({ ok: true, token, user: { username, name, role, approver: username === APPROVER_USERNAME } });
+}
+
+authRouter.post('/login', async (req, res) => {
+    const body = req.body || {};
+    const username = String(body.username || '').trim();
+    const password = String(body.password || '');
+    const account = ACCOUNTS[username];
+
+    // The three built-in accounts behave exactly as they always have.
+    if (account) {
+        if (account.password !== password) {
+            return res.status(401).json({ error: 'invalid_credentials', message: 'اسم المستخدم أو كلمة المرور غير صحيحة' });
+        }
+        return startSession(res, username, account.name, account.role);
+    }
+
+    // Staff who registered themselves and were approved by the owner.
+    let staff = null;
+    try {
+        staff = await staffAccounts.findByUsername(username);
+    } catch (error) {
+        if (staffAccounts.isSetupError(error)) {
+            console.error('staff_accounts table is missing - run supabase/migrations/create_staff_accounts.sql');
+            return res.status(503).json({ error: 'setup_needed', message: 'خدمة الحسابات لسه محتاجة خطوة إعداد من المسؤول' });
+        }
+        console.error('Error looking up staff account:', error);
+        return res.status(500).json({ error: 'server_error', message: 'حصلت مشكلة، جرب تاني' });
+    }
+
+    // The password is checked before anything about the account's state is
+    // revealed, so an unapproved account cannot be probed without it.
+    if (!staff || !staffAccounts.verifyPassword(password, staff.password_hash)) {
+        return res.status(401).json({ error: 'invalid_credentials', message: 'اسم المستخدم أو كلمة المرور غير صحيحة' });
+    }
+    if (staff.status === 'pending') {
+        return res.status(403).json({ error: 'pending_approval', message: 'حسابك لسه مستني موافقة المسؤول' });
+    }
+    if (staff.status === 'rejected') {
+        return res.status(403).json({ error: 'rejected', message: 'طلب حسابك اترفض، كلم المسؤول' });
+    }
+    if (staff.status !== 'active' || !staff.role) {
+        return res.status(403).json({ error: 'inactive', message: 'حسابك مش مفعل، كلم المسؤول' });
+    }
+
+    staffAccounts.touchLogin(staff.id);
+    return startSession(res, staff.username, staff.name, staff.role);
 });
 
 authRouter.get('/me', (req, res) => {
     const session = currentSession(req);
     if (!session) return res.status(401).json({ error: 'unauthorized' });
-    res.json({ ok: true, user: { username: session.username, name: session.name, role: session.role } });
+    res.json({
+        ok: true,
+        user: {
+            username: session.username,
+            name: session.name,
+            role: session.role,
+            approver: session.username === APPROVER_USERNAME
+        }
+    });
 });
 
 authRouter.post('/logout', (req, res) => {
@@ -148,4 +194,38 @@ authRouter.post('/logout', (req, res) => {
     res.json({ ok: true });
 });
 
-module.exports = { authRouter, requireStaff, guardWrites, currentSession, verify };
+// The one account that may approve registrations. Nothing else grants it, not
+// even another admin, and it is checked on the server on every call.
+const APPROVER_USERNAME = 'Admin2026';
+
+function isApprover(session) {
+    return !!session && session.username === APPROVER_USERNAME;
+}
+
+function requireApprover(req, res, next) {
+    const session = currentSession(req);
+    if (!session) {
+        return res.status(401).json({ error: 'unauthorized', message: 'لازم تسجيل الدخول الأول' });
+    }
+    if (!isApprover(session)) {
+        return res.status(403).json({ error: 'not_approver', message: 'الموافقة على الحسابات للمسؤول الرئيسي فقط' });
+    }
+    req.staff = session;
+    next();
+}
+
+function accountExists(username) {
+    return Object.prototype.hasOwnProperty.call(ACCOUNTS, String(username || '').trim());
+}
+
+module.exports = {
+    authRouter,
+    requireStaff,
+    guardWrites,
+    currentSession,
+    verify,
+    isApprover,
+    requireApprover,
+    accountExists,
+    APPROVER_USERNAME
+};
