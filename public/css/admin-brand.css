@@ -291,3 +291,40 @@ html body .status-badge.status-status-ready{background:rgba(21,128,61,.12)!impor
 html body .status-badge.status-status-delivered{background:rgba(20,83,45,.12)!important;color:#14532D!important;border:1px solid rgba(20,83,45,.30)!important}
 html body .status-badge.status-status-received,html body .status-badge.status-status-waiting-inspection,html body .status-badge.status-status-under-maintenance,html body .status-badge.status-status-waiting-parts,html body .status-badge.status-status-ready,html body .status-badge.status-status-delivered{display:inline-block;padding:.25rem .7rem;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
 /* YAS fix16 end */
+
+/* ================= Bulk device cards (labeled fields) ================= */
+.bdev{background:#fff;border:1px solid #E1E7F0;border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(6,61,125,.04)}
+.bdev-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #EDF1F7}
+.bdev-title{display:flex;align-items:center;gap:10px;min-width:0}
+.bdev-num{background:#063D7D;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.bdev-name{font-weight:700;color:#04264D;font-size:15px}
+.bdev-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bdev-pill{font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.bdev-pill-received{background:#E8EFF8;color:#063D7D;border-color:#CFDDEF}
+.bdev-pill-inspection{background:#FBF3D8;color:#8A6D0B;border-color:#F0E2AE}
+.bdev-pill-maintenance{background:#E9F1F0;color:#0F5F5A;border-color:#CFE3E1}
+.bdev-pill-parts{background:#FBEAE8;color:#9B2C24;border-color:#F2D2CE}
+.bdev-pill-ready{background:#E8F3EB;color:#1E6B36;border-color:#CFE6D6}
+.bdev-pill-delivered{background:#EDF1F6;color:#4B5A6B;border-color:#DCE3EC}
+.bdev-btn{display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:9px;border:1px solid #D8E0EC;background:#fff;color:#063D7D;cursor:pointer;transition:background .15s,border-color .15s;min-height:34px}
+.bdev-btn:hover{background:#F3F7FC;border-color:#B9C9DF}
+.bdev-btn-save{background:#C9A227;border-color:#C9A227;color:#04264D}
+.bdev-btn-save:hover{background:#B8931F;border-color:#B8931F}
+.bdev-btn-danger{color:#9B2C24;border-color:#EBD3D0}
+.bdev-btn-danger:hover{background:#FBEFEE;border-color:#DDB6B1}
+.bdev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:12px}
+.bdev-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.bdev-label{font-size:12px;font-weight:600;color:#6B7C93}
+.bdev-value{font-size:14px;color:#04264D;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bdev-field-wide .bdev-value{white-space:normal}
+.bdev-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;letter-spacing:.02em}
+.bdev-input{font-family:inherit;font-size:14px;padding:8px 10px;border:1px solid #D8E0EC;border-radius:9px;background:#FBFCFE;color:#04264D;min-height:38px;width:100%}
+.bdev-input:focus{outline:none;border-color:#063D7D;background:#fff;box-shadow:0 0 0 3px rgba(6,61,125,.08)}
+@media (max-width:900px){.bdev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+ .bdev{padding:12px}
+ .bdev-grid{grid-template-columns:1fr}
+ .bdev-actions{width:100%}
+ .bdev-pill{order:-1}
+ .bdev-btn{flex:1;justify-content:center}
+}
