@@ -34,6 +34,7 @@ class AdminManager {
         this.openBulkAccordions = new Set(); // Track which bulk accordions are open
         this.currentTodayTab = 'all'; // Track current tab in today's requests
         this.staffRequests = { pending: [], rejected: [], active: [], error: '' }; // Self-registrations waiting for the owner
+        this.staffAccounts = { builtin: [], staff: [], error: '' }; // Every account that can sign in
     }
 
     /**
@@ -3012,6 +3013,84 @@ class AdminManager {
         }
     }
 
+    async loadStaffAccounts() {
+        this.staffAccounts = { builtin: [], staff: [], error: '' };
+        if (!this.isApprover()) return;
+        try {
+            const response = await fetch('/api/staff/accounts');
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                this.staffAccounts.error = data.message || 'تعذر تحميل الحسابات';
+                return;
+            }
+            this.staffAccounts = { builtin: data.builtin || [], staff: data.staff || [], error: '' };
+        } catch (error) {
+            this.staffAccounts.error = 'تعذر الاتصال بالسيرفر';
+        }
+    }
+
+    renderStaffAccounts() {
+        if (!this.isApprover()) return '';
+
+        const accounts = this.staffAccounts || { builtin: [], staff: [], error: '' };
+
+        if (accounts.error) {
+            return `
+                <div style="border:1px solid #FECACA; background:#FEF2F2; color:#B91C1C; border-radius:12px; padding:1rem; margin-bottom:1.5rem;">
+                    <i class="fas fa-exclamation-circle"></i> ${this.escapeHtml(accounts.error)}
+                </div>
+            `;
+        }
+
+        const rows = accounts.builtin.concat(accounts.staff).map(account => {
+            const badge = account.kind === 'builtin' ? 'حساب أساسي' : 'موظف';
+            return `
+                <div class="staff-account-row" style="display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:space-between; align-items:center; border:1px solid #E2E8F0; border-radius:10px; padding:0.75rem 1rem; background:#FFFFFF;">
+                    <div style="min-width:0; word-break:break-word;">
+                        <span style="font-weight:600; color:#04264D;">${this.escapeHtml(account.name || account.username)}</span>
+                        <span style="color:#64748b; font-size:0.85rem;"> — ${this.escapeHtml(account.username)}</span>
+                        <span style="background:#F1F5F9; color:#475569; border-radius:999px; padding:0.1rem 0.6rem; font-size:0.75rem; font-weight:600; margin-inline-start:0.4rem;">${badge}</span>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                        <span style="background:#EAF1FA; color:#0B3D77; border-radius:999px; padding:0.2rem 0.7rem; font-size:0.8rem; font-weight:600;">${this.roleLabel(account.role)}</span>
+                        ${account.deletable ? `
+                            <button class="btn btn-danger staff-delete-btn" data-username="${this.escapeHtml(account.username)}" data-name="${this.escapeHtml(account.name || account.username)}" style="min-height:44px; padding:0.5rem 0.9rem; white-space:nowrap;">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        ` : `
+                            <span style="color:#94a3b8; font-size:0.8rem;">محمي</span>
+                        `}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        return `
+            <div style="border:1px solid #CBD5E1; border-radius:14px; padding:1rem; margin-bottom:1.75rem; background:#F5F8FC;">
+                <h3 style="margin:0 0 1rem 0; color:#063D7D; font-size:1.05rem;">
+                    <i class="fas fa-user-shield" style="color:#063D7D;"></i>
+                    الحسابات اللي بتدخل النظام
+                </h3>
+                <div style="display:grid; gap:0.5rem;">${rows || '<p style="margin:0; color:#64748b;">مفيش حسابات.</p>'}</div>
+            </div>
+        `;
+    }
+
+    async deleteStaffAccount(username) {
+        const response = await fetch('/api/staff/accounts/delete', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: username })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            toast.error(data.message || 'تعذر حذف الحساب');
+            return;
+        }
+        toast.success('تم حذف الحساب');
+        await this.renderUsers();
+    }
+
     /**
      * Render users management
      */
@@ -3033,8 +3112,20 @@ class AdminManager {
 
         container.innerHTML = `<div style="color:#64748b; padding:1rem;">جاري تحميل الحسابات...</div>`;
         await this.loadStaffRequests();
+        await this.loadStaffAccounts();
 
-        const requestsBlock = this.renderStaffRequests();
+        const requestsBlock = this.renderStaffRequests() + this.renderStaffAccounts();
+
+        // The delete button asks first, and the question names the account.
+        container.querySelectorAll('.staff-delete-btn').forEach(button => {
+            button.addEventListener('click', async () => {
+                const username = button.dataset.username;
+                const name = button.dataset.name;
+                if (!confirm(`هتحذف حساب "${name}" (${username}) نهائي؟ مش هيعرف يدخل تاني.`)) return;
+                button.disabled = true;
+                await this.deleteStaffAccount(username);
+            });
+        });
 
         if (this.users.length === 0) {
             container.innerHTML = `

@@ -9,7 +9,7 @@
 const express = require('express');
 const router = express.Router();
 const staffAccounts = require('../server/staff-accounts');
-const { requireApprover, accountExists } = require('../server/auth');
+const { requireApprover, accountExists, listBuiltInAccounts, APPROVER_USERNAME } = require('../server/auth');
 
 // Roles a new account can be given when it is approved.
 // Each one is scoped to a job in the workshop.
@@ -122,6 +122,85 @@ router.post('/requests/:id/reject', requireApprover, async (req, res) => {
             return res.status(503).json({ error: 'setup_needed', message: SETUP });
         }
         console.error('Error rejecting staff request:', error);
+        res.status(500).json({ error: 'server_error', message: 'حصلت مشكلة، جرب تاني' });
+    }
+});
+
+// The accounts the owner can delete: the built-in ones plus the approved staff.
+router.get('/accounts', requireApprover, async (req, res) => {
+    try {
+        const deleted = await staffAccounts.listDeleted();
+        const gone = {};
+        deleted.forEach(function (row) { gone[String(row.username).toLowerCase()] = true; });
+
+        const builtins = listBuiltInAccounts()
+            .filter(function (account) { return !gone[account.username.toLowerCase()]; })
+            .map(function (account) {
+                return {
+                    username: account.username,
+                    name: account.name,
+                    role: account.role,
+                    kind: 'builtin',
+                    deletable: account.username !== APPROVER_USERNAME
+                };
+            });
+
+        const staff = (await staffAccounts.listByStatus('active')).map(function (account) {
+            return {
+                id: account.id,
+                username: account.username,
+                name: account.name,
+                phone: account.phone,
+                role: account.role,
+                kind: 'staff',
+                deletable: account.username !== APPROVER_USERNAME
+            };
+        });
+
+        res.json({ builtin: builtins, staff: staff });
+    } catch (error) {
+        if (staffAccounts.isSetupError(error)) {
+            return res.status(503).json({ error: 'setup_needed', message: SETUP });
+        }
+        console.error('Error listing accounts:', error);
+        res.status(500).json({ error: 'server_error', message: 'حصلت مشكلة في تحميل الحسابات' });
+    }
+});
+
+// Delete an account. Admin2026 only, and never Admin2026 itself.
+router.post('/accounts/delete', requireApprover, async (req, res) => {
+    const username = clean((req.body || {}).username, 64);
+    if (!username) {
+        return res.status(400).json({ error: 'invalid_username', message: 'اسم المستخدم مطلوب' });
+    }
+    if (username === APPROVER_USERNAME) {
+        return res.status(403).json({ error: 'protected', message: 'حساب المسؤول الرئيسي مش ممكن يتحذف' });
+    }
+
+    try {
+        const builtin = listBuiltInAccounts().filter(function (account) { return account.username === username; })[0];
+        if (builtin) {
+            await staffAccounts.markDeleted(username, req.staff.username);
+            return res.json({ ok: true, username: username, kind: 'builtin' });
+        }
+
+        const account = await staffAccounts.findByUsername(username);
+        if (!account) {
+            return res.status(404).json({ error: 'not_found', message: 'الحساب مش موجود' });
+        }
+        if (account.role === 'admin' && account.status === 'active') {
+            const admins = await staffAccounts.countActiveAdmins();
+            if (admins <= 1) {
+                return res.status(403).json({ error: 'last_admin', message: 'ده آخر مدير موجود، مش ممكن يتحذف' });
+            }
+        }
+        await staffAccounts.deleteById(account.id);
+        res.json({ ok: true, username: username, kind: 'staff' });
+    } catch (error) {
+        if (staffAccounts.isSetupError(error)) {
+            return res.status(503).json({ error: 'setup_needed', message: SETUP });
+        }
+        console.error('Error deleting account:', error);
         res.status(500).json({ error: 'server_error', message: 'حصلت مشكلة، جرب تاني' });
     }
 });
