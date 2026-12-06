@@ -3639,19 +3639,19 @@ class AdminManager {
                                             onclick="adminManager.downloadBulkRequestDevicesToExcel(${bulkRequest.id})" title="تحميل Excel للأجهزة">
                                         <i class="fas fa-file-excel"></i> تحميل Excel
                                     </button>
-                                    <button class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem;"
+                                    <button class="btn btn-secondary"
                                             onclick="adminManager.addDeviceToBulkRequest(${bulkRequest.id})" title="إضافة جهاز جديد">
                                         <i class="fas fa-plus"></i> إضافة جهاز
                                     </button>
-                                    <button class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem;"
+                                    <button class="btn btn-secondary"
                                             onclick="adminManager.convertBulkRequestToSingle(${bulkRequest.id})" title="تحويل لطلب عادي">
                                         <i class="fas fa-laptop"></i> تحويل لعادي
                                     </button>
-                                    <button class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem;"
+                                    <button class="btn btn-secondary"
                                             onclick="adminManager.convertBulkRequestToCompany(${bulkRequest.id})" title="تحويل لطلب موظفي شركة">
                                         <i class="fas fa-building"></i> تحويل لشركة
                                     </button>
-                                    <button class="btn btn-danger bulk-act-delete" style="padding: 0.5rem 1rem; font-size: 0.875rem;"
+                                    <button class="btn btn-danger bulk-act-delete"
                                             onclick="adminManager.deleteBulkRequest(${bulkRequest.id})">
                                         <i class="fas fa-trash"></i> حذف الطلب
                                     </button>
