@@ -7,19 +7,46 @@
  * They belong in environment variables - the repository is public.
  */
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+
+// Local development only: Vercel injects environment variables itself, so this
+// no-ops there. Never commit real values - .env is gitignored.
+try {
+    const envPath = path.join(__dirname, '..', '.env');
+    if (fs.existsSync(envPath)) {
+        for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+            const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+            if (!m || line.trim().startsWith('#')) continue;
+            let v = m[2].replace(/^['"]|['"]$/g, '');
+            if (process.env[m[1]] === undefined) process.env[m[1]] = v;
+        }
+    }
+} catch (e) { /* ignore */ }
+
+
 const express = require('express');
 
-const SECRET = process.env.JWT_SECRET || 'yas-dev-secret-change-me';
+const SECRET = process.env.JWT_SECRET;
+if (!SECRET) {
+    throw new Error('JWT_SECRET is not set. Add it to the environment (Vercel env vars, or a local .env).');
+}
 const TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const COOKIE = 'yas_session';
 
+// Credentials live in environment variables only - never in this file.
+// One per staff account: STAFF_PASS_<ROLE>. Usernames stay as the keys below.
+function account(envName, role, name) {
+    return { password: process.env['STAFF_PASS_' + envName], role: role, name: name };
+}
+
 const ACCOUNTS = {
-    'user': { password: 'user123', role: 'staff', name: 'user' },
-    'شروق': { password: 'شروق123', role: 'staff', name: 'شروق' },
-    'فاروق': { password: 'فاروق123', role: 'hikvision', name: 'فاروق' },
-    'Admin2026': { password: 'Admin123', role: 'admin', name: 'المسؤول الرئيسي' },
-    'company': { password: 'company123', role: 'company', name: 'مسؤول الشركات' },
-    'hikvision': { password: 'hikvision123', role: 'hikvision', name: 'مسؤول Hikvision' }
+    'user': account('USER', 'staff', 'user'),
+    'شروق': account('SHAROUK', 'staff', 'شروق'),
+    'فاروق': account('FAROUK', 'hikvision', 'فاروق'),
+    'Admin2026': account('ADMIN', 'admin', 'المسؤول الرئيسي'),
+    'company': account('COMPANY', 'company', 'مسؤول الشركات'),
+    'hikvision': account('HIKVISION', 'hikvision', 'مسؤول Hikvision')
 };
 
 function b64url(input) {
