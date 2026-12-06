@@ -132,6 +132,166 @@
 /* dashboard: "طلبات العادية" card without the small blue filter control (requested) */
 #adminStats .stats-grid>.stat-card[onclick*="openStatFilter"] .stat-filter-btn{display:none!important}
 
+
+/* ===== YAS unified palette (one system for the dashboard and the public pages) ===== */
+:root{--yas-navy:#063D7D;--yas-navy-deep:#04264D;--yas-gold:#C9A227;--yas-gold-soft:#E9CD6A;--yas-surface:#F5F8FC;--yas-ink:#0B2545;--yas-muted:#5A6B85;--yas-line:rgba(6,61,125,0.12);--st-received:#063D7D;--st-inspection:#A57F0F;--st-maintenance:#0B5F6E;--st-parts:#8A4B12;--st-ready:#15803D;--st-delivered:#14532D;--st-critical:#B91C1C;}
+.status-badge{padding:.3rem .8rem;border-radius:999px;font-size:.8rem;font-weight:600;border:1px solid transparent;display:inline-block}
+.status-received{background:rgba(6,61,125,.10);color:var(--st-received);border-color:rgba(6,61,125,.25)}
+.status-waiting-inspection{background:rgba(165,127,15,.12);color:var(--st-inspection);border-color:rgba(165,127,15,.30)}
+.status-under-maintenance{background:rgba(11,95,110,.12);color:var(--st-maintenance);border-color:rgba(11,95,110,.30)}
+.status-waiting-parts{background:rgba(138,75,18,.12);color:var(--st-parts);border-color:rgba(138,75,18,.30)}
+.status-ready{background:rgba(21,128,61,.12);color:var(--st-ready);border-color:rgba(21,128,61,.30)}
+.status-delivered{background:rgba(20,83,45,.12);color:var(--st-delivered);border-color:rgba(20,83,45,.30)}
+#requestsSection table,#bulk-requestsSection table,#company-requestsSection table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--yas-line);border-radius:14px;overflow:hidden}
+#requestsSection thead th,#bulk-requestsSection thead th,#company-requestsSection thead th{background:var(--yas-surface);color:var(--yas-navy);font-weight:700;font-size:.82rem;padding:.85rem .75rem;border-bottom:1px solid var(--yas-line);text-align:right}
+#requestsSection tbody td,#bulk-requestsSection tbody td,#company-requestsSection tbody td{padding:.8rem .75rem;border-bottom:1px solid rgba(6,61,125,.07);color:var(--yas-ink);font-size:.86rem}
+#requestsSection tbody tr:hover,#bulk-requestsSection tbody tr:hover,#company-requestsSection tbody tr:hover{background:rgba(6,61,125,.03)}
+#requestsSection .dashboard-header h2,#bulk-requestsSection .dashboard-header h2,#company-requestsSection .dashboard-header h2{color:var(--yas-navy);font-size:1.15rem;font-weight:800;border-right:4px solid var(--yas-gold);padding-right:.6rem}
+#requestsSection .pagination button,#bulk-requestsSection .pagination button,#company-requestsSection .pagination button,.pagination button{border:1px solid var(--yas-line);background:#fff;color:var(--yas-navy);border-radius:10px;font-weight:600}
+.pagination button.active,.pagination .active{background:var(--yas-navy);color:#fff;border-color:var(--yas-navy)}
+#requestsSection .btn-primary,#bulk-requestsSection .btn-primary,#company-requestsSection .btn-primary{background:linear-gradient(135deg,var(--yas-navy),var(--yas-navy-deep));border:1px solid rgba(201,162,39,.45);color:#fff}
+
+
+/* ===== YAS pass 3: one action-button system in the three request sections ===== */
+#requestsSection,#bulk-requestsSection,#company-requestsSection tbody td:last-child{white-space:nowrap!important;width:1%!important;min-width:150px!important;text-align:center}
+#requestsSection,#bulk-requestsSection,#company-requestsSection tbody td:last-child .btn{width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;margin:0 2px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:8px!important;font-size:.78rem!important;background:#fff!important;border:1px solid rgba(6,61,125,.35)!important;color:#063D7D!important;box-shadow:none!important}
+#requestsSection,#bulk-requestsSection,#company-requestsSection tbody td:last-child .btn:hover{background:rgba(6,61,125,.07)!important;border-color:#063D7D!important}
+#requestsSection,#bulk-requestsSection,#company-requestsSection tbody td:last-child .btn-danger,#requestsSection,#bulk-requestsSection,#company-requestsSection tbody td:last-child .btn.btn-danger{background:#fff!important;border-color:rgba(185,28,28,.45)!important;color:#B91C1C!important}
+#requestsSection,#bulk-requestsSection,#company-requestsSection tbody td:last-child .btn-danger:hover{background:rgba(185,28,28,.08)!important;border-color:#B91C1C!important}
+#requestsSection,#bulk-requestsSection,#company-requestsSection tbody td{vertical-align:middle}
+#requestsSection,#bulk-requestsSection,#company-requestsSection table td:nth-child(9),#requestsSection,#bulk-requestsSection,#company-requestsSection table td:nth-child(10){white-space:nowrap}
+
+
+/* ===== YAS final: consolidated button + heading + toolbar rules (idempotent) ===== */
+.btn-success{background:#063D7D!important;border:1px solid rgba(201,162,39,.55)!important;color:#fff!important;box-shadow:none!important}
+.btn-success:hover{background:#04264D!important}
+html body .btn.btn-success,html body .btn.btn-success:hover{background:#063D7D!important;border:1px solid rgba(201,162,39,.55)!important;color:#fff!important;box-shadow:none!important;transform:none!important}
+html body .btn.btn-success:hover{background:#04264D!important}
+.btn-danger{background:#B91C1C!important;border:1px solid #991B1B!important;color:#fff!important}
+html body .btn.btn-danger,html body .btn.btn-danger:hover{background:#B91C1C!important;border:1px solid #991B1B!important;color:#fff!important;box-shadow:none!important;transform:none!important}
+html body .btn.btn-danger:hover{background:#991B1B!important}
+#requestsSection h1,#requestsSection h2,#requestsSection h3,#bulk-requestsSection h1,#bulk-requestsSection h2,#bulk-requestsSection h3,#company-requestsSection h1,#company-requestsSection h2,#company-requestsSection h3{color:#063D7D!important}
+#totalNotificationDropdown{max-height:72vh!important;overflow-y:auto!important;overflow-x:hidden!important}
+#requestsSection .search-container,#bulk-requestsSection .search-container,#company-requestsSection .search-container{position:relative!important;top:auto!important;background:#F5F8FC!important;z-index:1!important;border-radius:12px}
+#requestsSection .dashboard-header,#bulk-requestsSection .dashboard-header,#company-requestsSection .dashboard-header{position:relative!important;z-index:1!important;background:transparent!important}
+
+
+/* ===== YAS fix3: repair malformed section selectors + one button/heading system ===== */
+#requestsSection:not(.active),#bulk-requestsSection:not(.active){display:none!important}
+#requestsSection.active,#bulk-requestsSection.active{display:block!important;width:auto!important;height:auto!important;min-width:0!important;padding:0!important}
+#requestsSection tbody td:last-child,#bulk-requestsSection tbody td:last-child,#company-requestsSection tbody td:last-child{white-space:nowrap!important;width:1%!important;min-width:150px!important;text-align:center}
+#requestsSection tbody td:last-child .btn,#bulk-requestsSection tbody td:last-child .btn,#company-requestsSection tbody td:last-child .btn{width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;margin:0 2px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border-radius:8px!important;font-size:.78rem!important;background:#fff!important;border:1px solid rgba(6,61,125,.35)!important;color:#063D7D!important;box-shadow:none!important}
+#requestsSection tbody td:last-child .btn:hover,#bulk-requestsSection tbody td:last-child .btn:hover,#company-requestsSection tbody td:last-child .btn:hover{background:rgba(6,61,125,.07)!important;border-color:#063D7D!important}
+#requestsSection tbody td:last-child .btn-danger,#bulk-requestsSection tbody td:last-child .btn-danger,#company-requestsSection tbody td:last-child .btn-danger{background:#fff!important;border-color:rgba(185,28,28,.45)!important;color:#B91C1C!important}
+html body .btn.btn-success,html body .btn.btn-success:hover{background:#063D7D!important;border:1px solid rgba(201,162,39,.55)!important;color:#fff!important;box-shadow:none!important;transform:none!important}
+html body .btn.btn-success:hover{background:#04264D!important}
+html body .btn.btn-danger,html body .btn.btn-danger:hover{background:#B91C1C!important;border:1px solid #991B1B!important;color:#fff!important;box-shadow:none!important;transform:none!important}
+#requestsSection h2,#requestsSection h3,#bulk-requestsSection h2,#bulk-requestsSection h3,#company-requestsSection h2,#company-requestsSection h3{color:#063D7D!important}
+#totalNotificationDropdown{max-height:72vh!important;overflow-y:auto!important;overflow-x:hidden!important}
+/* YAS fix3 end */
+
+
+/* ===== YAS fix4: no tinted container behind the three sections ===== */
+#requestsSection.active,#bulk-requestsSection.active,#company-requestsSection.active{background:transparent!important;border:0!important;box-shadow:none!important;outline:0!important;padding:0!important}
+/* YAS fix4 end */
+
+
+/* ===== YAS fix6: keep the status select and row actions readable ===== */
+html body #requestsSection tbody select.form-select,html body #bulk-requestsSection tbody select.form-select,html body #company-requestsSection tbody select.form-select{min-width:118px!important;width:118px!important}
+html body #requestsSection tbody td:last-child,html body #bulk-requestsSection tbody td:last-child,html body #company-requestsSection tbody td:last-child{min-width:200px!important;white-space:nowrap!important}
+html body #requestsSection tbody td:last-child .btn,html body #bulk-requestsSection tbody td:last-child .btn,html body #company-requestsSection tbody td:last-child .btn{height:32px!important;min-height:32px!important;max-height:32px!important;line-height:30px!important;margin:0 1px!important}
+/* YAS fix6 end */
+
+
+/* ===== YAS fix7: fit the requests table to the panel instead of clipping the actions ===== */
+html body #requestsSection table,html body #company-requestsSection table{min-width:0!important;width:100%!important;table-layout:auto!important}
+html body #requestsSection tbody td:last-child,html body #company-requestsSection tbody td:last-child{min-width:172px!important}
+html body #requestsSection thead th,html body #company-requestsSection thead th{padding:.7rem .5rem!important;font-size:.78rem!important;white-space:nowrap}
+html body #requestsSection tbody td,html body #company-requestsSection tbody td{padding:.7rem .5rem!important;font-size:.82rem!important}
+/* YAS fix7 end */
+
+
+/* ===== YAS fix8: all five row actions fit on one line ===== */
+html body #requestsSection tbody td:last-child .btn,html body #bulk-requestsSection tbody td:last-child .btn,html body #company-requestsSection tbody td:last-child .btn{width:29px!important;min-width:29px!important;height:29px!important;min-height:29px!important;max-height:29px!important;line-height:27px!important;margin:0 1px!important;font-size:.72rem!important}
+html body #requestsSection tbody td:last-child,html body #company-requestsSection tbody td:last-child{min-width:165px!important}
+/* YAS fix8 end */
+
+
+/* ===== YAS fix9: five compact actions inside the card edge ===== */
+html body #requestsSection tbody td:last-child .btn,html body #bulk-requestsSection tbody td:last-child .btn,html body #company-requestsSection tbody td:last-child .btn{width:27px!important;min-width:27px!important;height:27px!important;min-height:27px!important;max-height:27px!important;line-height:25px!important;margin:0!important;font-size:.7rem!important;border-radius:7px!important}
+html body #requestsSection tbody td:last-child,html body #company-requestsSection tbody td:last-child{min-width:150px!important;padding-left:4px!important;padding-right:4px!important}
+html body #requestsSection .table-container,html body #company-requestsSection .table-container{overflow-x:visible!important}
+/* YAS fix9 end */
+
+
+/* ===== YAS fix10: keep the row actions inside the card ===== */
+html body #requestsSection tbody td:last-child .btn,html body #bulk-requestsSection tbody td:last-child .btn,html body #company-requestsSection tbody td:last-child .btn{width:26px!important;min-width:26px!important;height:26px!important;min-height:26px!important;max-height:26px!important;line-height:24px!important}
+html body #requestsSection tbody td:last-child,html body #company-requestsSection tbody td:last-child{min-width:138px!important}
+html body #requestsSection .table-container,html body #company-requestsSection .table-container{overflow-x:auto!important}
+html body #requestsSection table,html body #company-requestsSection table{width:100%!important}
+/* YAS fix10 end */
+
+
+/* ===== YAS fix11: tighten column padding so the whole table fits the card ===== */
+html body #requestsSection thead th,html body #company-requestsSection thead th{padding-left:.32rem!important;padding-right:.32rem!important}
+html body #requestsSection tbody td,html body #company-requestsSection tbody td{padding-left:.32rem!important;padding-right:.32rem!important}
+/* YAS fix11 end */
+
+
+/* ===== YAS fix12: company table actions on one line ===== */
+html body #company-requestsSection tbody td:last-child{min-width:152px!important;white-space:nowrap!important}
+html body #company-requestsSection tbody td:last-child .btn{width:25px!important;min-width:25px!important;height:25px!important;min-height:25px!important;max-height:25px!important;line-height:23px!important;margin:0 1px!important}
+/* YAS fix12 end */
+
+
+/* ===== YAS fix13: section toolbars wrap at 390 instead of overlapping the list title ===== */
+html body #requestsSection div[style*="justify-content: space-between"],html body #bulk-requestsSection div[style*="justify-content: space-between"],html body #company-requestsSection div[style*="justify-content: space-between"]{flex-wrap:wrap!important;gap:.6rem!important;row-gap:.6rem!important}
+html body #requestsSection div[style*="justify-content: space-between"]>*,html body #bulk-requestsSection div[style*="justify-content: space-between"]>*,html body #company-requestsSection div[style*="justify-content: space-between"]>*{min-width:0!important}
+@media (max-width:480px){
+  html body #bulk-requestsSection div[style*="justify-content: space-between"]{align-items:flex-start!important}
+  html body #bulk-requestsSection div[style*="justify-content: space-between"]>div{width:100%!important}
+  html body #bulk-requestsSection div[style*="justify-content: space-between"]>div[style*="display: flex"]{flex-wrap:wrap!important}
+}
+/* YAS fix13 end */
+
+
+/* ===== YAS fix14: undo the too-wide fix13 rule inside bulk cards ===== */
+@media (max-width:480px){
+  html body #bulk-requestsSection div[style*="justify-content: space-between"]{align-items:center!important}
+  html body #bulk-requestsSection div[style*="justify-content: space-between"]>div{width:auto!important;max-width:100%!important}
+  html body #bulk-requestsSection div[style*="justify-content: space-between"]>div[style*="display: flex"]{flex-wrap:wrap!important}
+  html body #bulk-requestsSection div[style*="justify-content: space-between"]{flex-wrap:wrap!important}
+}
+html body #bulk-requestsSection .bulk-card .btn,html body #bulk-requestsSection .bulk-card button{width:auto!important;max-width:100%!important}
+/* YAS fix14 end */
+
+
+/* ===== YAS fix15: bulk request cards - readable header on phones, untouched on desktop ===== */
+html body #bulk-requestsSection .bulk-request-header{flex-wrap:nowrap!important;align-items:center!important}
+html body #bulk-requestsSection .bulk-request-header>div{width:auto!important;max-width:none!important}
+html body #bulk-requestsSection .bulk-request-header>div[style*="display: flex"]{flex-wrap:nowrap!important}
+html body #bulk-requestsSection .bulk-request-header .btn{width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;line-height:normal!important;padding:.375rem .75rem!important}
+html body #bulk-requestsSection .bulk-request-header span{white-space:normal!important}
+@media (max-width:480px){
+  html body #bulk-requestsSection .bulk-request-header{flex-direction:column!important;align-items:flex-start!important;gap:.75rem!important;padding:1rem!important}
+  html body #bulk-requestsSection .bulk-request-header>div{width:100%!important;max-width:100%!important;flex-wrap:wrap!important;row-gap:.4rem!important}
+  html body #bulk-requestsSection .bulk-request-header>div[style*="display: flex"]{flex-wrap:wrap!important;gap:.4rem .75rem!important;justify-content:flex-start!important}
+  html body #bulk-requestsSection .bulk-request-header .btn{width:auto!important;min-width:40px!important;max-width:none!important;height:34px!important;padding:0 .6rem!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+  html body #bulk-requestsSection .bulk-request-header span{overflow-wrap:anywhere!important}
+}
+/* YAS fix15 end */
+
+
+/* ===== YAS fix16: status pills in cards use the doubled class the JS emits ===== */
+html body .status-badge.status-status-received{background:rgba(6,61,125,.10)!important;color:#063D7D!important;border:1px solid rgba(6,61,125,.25)!important}
+html body .status-badge.status-status-waiting-inspection{background:rgba(165,127,15,.12)!important;color:#A57F0F!important;border:1px solid rgba(165,127,15,.30)!important}
+html body .status-badge.status-status-under-maintenance{background:rgba(11,95,110,.12)!important;color:#0B5F6E!important;border:1px solid rgba(11,95,110,.30)!important}
+html body .status-badge.status-status-waiting-parts{background:rgba(138,75,18,.12)!important;color:#8A4B12!important;border:1px solid rgba(138,75,18,.30)!important}
+html body .status-badge.status-status-ready{background:rgba(21,128,61,.12)!important;color:#15803D!important;border:1px solid rgba(21,128,61,.30)!important}
+html body .status-badge.status-status-delivered{background:rgba(20,83,45,.12)!important;color:#14532D!important;border:1px solid rgba(20,83,45,.30)!important}
+html body .status-badge.status-status-received,html body .status-badge.status-status-waiting-inspection,html body .status-badge.status-status-under-maintenance,html body .status-badge.status-status-waiting-parts,html body .status-badge.status-status-ready,html body .status-badge.status-status-delivered{display:inline-block;padding:.25rem .7rem;border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap}
+/* YAS fix16 end */
+
 /* ================= Bulk device cards (labeled fields) ================= */
 .bdev{background:#fff;border:1px solid #E1E7F0;border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(6,61,125,.04)}
 .bdev-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid #EDF1F7}
@@ -168,3 +328,10 @@
  .bdev-pill{order:-1}
  .bdev-btn{flex:1;justify-content:center}
 }
+
+/* dd/mm/yyyy date fields with a calendar picker */
+.bdev-datewrap{position:relative;display:flex;align-items:center;gap:6px}
+.bdev-datewrap .bdev-date{flex:1;min-width:0;letter-spacing:.04em}
+.bdev-cal{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #D8E0EC;border-radius:9px;background:#F3F7FC;color:#063D7D;cursor:pointer}
+.bdev-cal:hover{background:#E7EEF8;border-color:#B9C9DF}
+.bdev-date-native{position:absolute;bottom:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
