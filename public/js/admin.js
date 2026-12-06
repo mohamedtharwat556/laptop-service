@@ -893,11 +893,11 @@ class AdminManager {
             position: fixed;
             top: 20px;
             right: 20px;
-            background: linear-gradient(135deg, #063D7D 0%, #04264D 100%);
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
             color: white;
             padding: 0.75rem 1rem;
             border-radius: 10px;
-            box-shadow: 0 6px 20px rgba(6, 61, 125, 0.3);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
             z-index: 10000;
             max-width: 320px;
             animation: slideIn 0.3s ease-out;
@@ -944,11 +944,11 @@ class AdminManager {
             position: fixed;
             top: 20px;
             right: 20px;
-            background: linear-gradient(135deg, #15803D 0%, #14532D 100%);
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             color: white;
             padding: 0.75rem 1rem;
             border-radius: 10px;
-            box-shadow: 0 6px 20px rgba(21, 128, 61, 0.3);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
             z-index: 10000;
             max-width: 320px;
             animation: slideIn 0.3s ease-out;
@@ -997,11 +997,11 @@ class AdminManager {
             position: fixed;
             top: 20px;
             right: 20px;
-            background: linear-gradient(135deg, #A57F0F 0%, #8A5A0C 100%);
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
             color: white;
             padding: 0.75rem 1rem;
             border-radius: 10px;
-            box-shadow: 0 6px 20px rgba(165, 127, 15, 0.3);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
             z-index: 10000;
             max-width: 320px;
             animation: slideIn 0.3s ease-out;
@@ -1050,11 +1050,11 @@ class AdminManager {
             position: fixed;
             top: 20px;
             right: 20px;
-            background: linear-gradient(135deg, #C9A227 0%, #A5841C 100%);
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
             color: white;
             padding: 0.75rem 1rem;
             border-radius: 10px;
-            box-shadow: 0 6px 20px rgba(201, 162, 39, 0.3);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
             z-index: 10000;
             max-width: 320px;
             animation: slideIn 0.3s ease-out;
@@ -1241,12 +1241,6 @@ class AdminManager {
         console.log(`🔔 Dropdown element found: ${dropdown !== null}`);
         console.log(`🔔 Current display style: ${dropdown ? dropdown.style.display : 'N/A'}`);
 
-        // Already open: the same button closes it
-        if (dropdown && dropdown.style.display === 'block') {
-            dropdown.style.display = 'none';
-            return;
-        }
-
         // Close all dropdowns first
         ['request', 'bulk', 'company', 'total'].forEach(t => {
             const d = document.getElementById(`${t}NotificationDropdown`);
@@ -1309,19 +1303,19 @@ class AdminManager {
                     let icon, iconColor, bgColor, borderColor;
                     if (notification.type === 'bulk_request') {
                         icon = 'fa-boxes';
-                        iconColor = '#A57F0F';
-                        bgColor = 'rgba(165, 127, 15, 0.1)';
-                        borderColor = 'rgba(165, 127, 15, 0.2)';
+                        iconColor = '#f59e0b';
+                        bgColor = 'rgba(245, 158, 11, 0.1)';
+                        borderColor = 'rgba(245, 158, 11, 0.2)';
                     } else if (notification.type === 'company_request') {
                         icon = 'fa-building';
-                        iconColor = '#C9A227';
-                        bgColor = 'rgba(201, 162, 39, 0.1)';
-                        borderColor = 'rgba(201, 162, 39, 0.2)';
+                        iconColor = '#8b5cf6';
+                        bgColor = 'rgba(139, 92, 246, 0.1)';
+                        borderColor = 'rgba(139, 92, 246, 0.2)';
                     } else {
                         icon = 'fa-laptop';
-                        iconColor = '#15803D';
-                        bgColor = 'rgba(21, 128, 61, 0.1)';
-                        borderColor = 'rgba(21, 128, 61, 0.2)';
+                        iconColor = '#10b981';
+                        bgColor = 'rgba(16, 185, 129, 0.1)';
+                        borderColor = 'rgba(16, 185, 129, 0.2)';
                     }
                     return `
                     <div class="notification-item" style="padding: 0.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer; transition: all 0.2s ease; animation: slideInUp 0.2s ease-out;"
@@ -1341,10 +1335,10 @@ class AdminManager {
                 `}).join('')}
             </div>
             <div style="padding: 0.75rem; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.02);">
-                <button onclick="adminManager.markAllAsRead('${type}')" style="background: linear-gradient(135deg, #063D7D, #04264D); border: none; color: white; cursor: pointer; font-size: 0.75rem; margin-right: 0.5rem; padding: 0.4rem 0.8rem; border-radius: 6px; font-weight: 600; transition: all 0.2s ease;">
+                <button onclick="adminManager.markAllAsRead('${type}')" style="background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; color: white; cursor: pointer; font-size: 0.75rem; margin-right: 0.5rem; padding: 0.4rem 0.8rem; border-radius: 6px; font-weight: 600; transition: all 0.2s ease;">
                     <i class="fas fa-check-double"></i> تعليم الكل كمقروء
                 </button>
-                <button onclick="adminManager.clearAllNotifications('${type}')" style="background: linear-gradient(135deg, #B91C1C, #991B1B); border: none; color: white; cursor: pointer; font-size: 0.75rem; padding: 0.4rem 0.8rem; border-radius: 6px; font-weight: 600; transition: all 0.2s ease;">
+                <button onclick="adminManager.clearAllNotifications('${type}')" style="background: linear-gradient(135deg, #ef4444, #dc2626); border: none; color: white; cursor: pointer; font-size: 0.75rem; padding: 0.4rem 0.8rem; border-radius: 6px; font-weight: 600; transition: all 0.2s ease;">
                     <i class="fas fa-trash"></i> مسح الإشعارات
                 </button>
             </div>
@@ -1420,51 +1414,97 @@ class AdminManager {
      * Render total notification dropdown (shows today's requests summary)
      */
     renderTotalNotificationDropdown(dropdown) {
+        console.log(`🔔 renderTotalNotificationDropdown called`);
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
+        // Count today's requests from all types (excluding Hikvision)
         const todayNormal = this.requests.filter(r => {
-            const d = new Date(r.createdAt);
-            return d >= today && (r.requestType !== 'hikvision' && r.request_type !== 'hikvision');
+            const requestDate = new Date(r.createdAt);
+            return requestDate >= today && (r.requestType !== 'hikvision' && r.request_type !== 'hikvision');
         });
-        const todayBulk = this.bulkRequests.filter(r => new Date(r.createdAt) >= today);
-        const todayCompany = this.companyRequests.filter(r => new Date(r.createdAt) >= today);
+
+        const todayBulk = this.bulkRequests.filter(r => {
+            const requestDate = new Date(r.createdAt);
+            return requestDate >= today;
+        });
+
+        const todayCompany = this.companyRequests.filter(r => {
+            const requestDate = new Date(r.createdAt);
+            return requestDate >= today;
+        });
 
         const totalToday = todayNormal.length + todayBulk.length + todayCompany.length;
         const unreadTodayCount = this.todayNotifications.filter(n => !n.read).length;
-
-        const iconLaptop = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="10.5" rx="2"/><path d="M2 18.5h20"/></svg>';
-        const iconBoxes = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l8.5 4v9l-8.5 4-8.5-4v-9z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5v9"/></svg>';
-        const iconBuilding = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.6"/><path d="M9 7.5h2M13 7.5h2M9 11h2M13 11h2M9 14.5h2M13 14.5h2"/><path d="M10 20.5v-2.6h4v2.6"/></svg>';
-
-        const row = (label, count, icon) => `
-            <div style="display:flex;align-items:center;gap:.75rem;padding:.7rem;background:#F5F8FC;border:1px solid rgba(6,61,125,.10);border-radius:12px;cursor:pointer;transition:all .2s ease;" onclick="adminManager.showTodayRequestsSection()">
-                <div style="width:36px;height:36px;min-width:36px;border-radius:50%;background:linear-gradient(135deg,#063D7D,#04264D);border:1px solid rgba(201,162,39,0.45);display:flex;align-items:center;justify-content:center;color:#E9CD6A;">${icon}</div>
-                <div style="flex:1;">
-                    <div style="font-size:.75rem;color:#5A6B85;font-weight:600;">${label}</div>
-                    <div style="font-size:1.1rem;font-weight:700;color:#063D7D;">${count}</div>
-                </div>
-                <i class="fas fa-chevron-left" style="color:#C9A227;opacity:.8;font-size:.8rem;"></i>
-            </div>`;
+        console.log(`🔔 Total today: ${totalToday}, Unread: ${unreadTodayCount}, Normal: ${todayNormal.length}, Bulk: ${todayBulk.length}, Company: ${todayCompany.length}`);
 
         const htmlContent = `
-            <div style="padding:1rem;background:#FFFFFF;">
-                <div style="text-align:center;margin-bottom:.9rem;padding-bottom:.75rem;border-bottom:1px solid rgba(201,162,39,.35);">
-                    <h3 style="color:#0B2545;margin:0 0 .25rem 0;font-size:1rem;font-weight:800;">طلبات اليوم</h3>
-                    <div style="font-size:1.75rem;font-weight:800;color:#063D7D;">${totalToday}</div>
-                    ${unreadTodayCount > 0 ? `<div style="display:inline-flex;align-items:center;gap:.25rem;background:rgba(201,162,39,.16);color:#8A6D12;border:1px solid rgba(201,162,39,.45);padding:.2rem .65rem;border-radius:999px;font-size:.72rem;font-weight:700;margin-top:.5rem;">${unreadTodayCount} جديد</div>` : ''}
+            <div style="padding: 1rem; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.05));">
+                <!-- Header with animated icon -->
+                <div style="text-align: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(59, 130, 246, 0.2);">
+                    <div style="font-size: 1.5rem; margin-bottom: 0.25rem; animation: pulse 2s infinite;">🔔</div>
+                    <h3 style="color: #e2e8f0; margin-bottom: 0.25rem; font-size: 1rem; font-weight: 600;">طلبات اليوم</h3>
+                    <div style="font-size: 1.75rem; font-weight: 700; color: #3b82f6; text-shadow: 0 0 10px rgba(59, 130, 246, 0.3); animation: countUp 0.3s ease-out;">${totalToday}</div>
+                    ${unreadTodayCount > 0 ? `
+                        <div style="display: inline-flex; align-items: center; gap: 0.25rem; background: linear-gradient(135deg, #10b981, #059669); color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 600; margin-top: 0.5rem; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3); animation: slideInUp 0.3s ease-out;">
+                            <i class="fas fa-sparkles" style="font-size: 0.7rem;"></i> ${unreadTodayCount} جديد${unreadTodayCount > 1 ? 'ة' : ''}
+                        </div>
+                    ` : ''}
                 </div>
-                <div style="display:flex;flex-direction:column;gap:.5rem;">
-                    ${row('طلبات عادية', todayNormal.length, iconLaptop)}
-                    ${row('طلبات جملة', todayBulk.length, iconBoxes)}
-                    ${row('موظفي الشركة', todayCompany.length, iconBuilding)}
+
+                <!-- Request Type Cards - Compact Design -->
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <!-- Normal Requests -->
+                    <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05)); border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.2); transition: all 0.2s ease; cursor: pointer;"
+                         onclick="adminManager.showTodayRequestsSection()">
+                        <div style="background: linear-gradient(135deg, #10b981, #059669); border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);">
+                            <i class="fas fa-laptop" style="color: white; font-size: 1rem;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">طلبات عادية</div>
+                            <div style="font-size: 1.1rem; font-weight: 700; color: #10b981;">${todayNormal.length}</div>
+                        </div>
+                        <i class="fas fa-chevron-left" style="color: #10b981; opacity: 0.5; font-size: 0.8rem;"></i>
+                    </div>
+
+                    <!-- Bulk Requests -->
+                    <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05)); border-radius: 8px; border: 1px solid rgba(245, 158, 11, 0.2); transition: all 0.2s ease; cursor: pointer;"
+                         onclick="adminManager.showTodayRequestsSection()">
+                        <div style="background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);">
+                            <i class="fas fa-boxes" style="color: white; font-size: 1rem;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">طلبات جملة</div>
+                            <div style="font-size: 1.1rem; font-weight: 700; color: #f59e0b;">${todayBulk.length}</div>
+                        </div>
+                        <i class="fas fa-chevron-left" style="color: #f59e0b; opacity: 0.5; font-size: 0.8rem;"></i>
+                    </div>
+
+                    <!-- Company Requests -->
+                    <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.05)); border-radius: 8px; border: 1px solid rgba(139, 92, 246, 0.2); transition: all 0.2s ease; cursor: pointer;"
+                         onclick="adminManager.showTodayRequestsSection()">
+                        <div style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);">
+                            <i class="fas fa-building" style="color: white; font-size: 1rem;"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">موظفي الشركة</div>
+                            <div style="font-size: 1.1rem; font-weight: 700; color: #8b5cf6;">${todayCompany.length}</div>
+                        </div>
+                        <i class="fas fa-chevron-left" style="color: #8b5cf6; opacity: 0.5; font-size: 0.8rem;"></i>
+                    </div>
                 </div>
-                <div style="margin-top:.9rem;text-align:center;">
-                    <button onclick="adminManager.showTodayRequestsSection()" style="padding:.6rem 1.5rem;background:linear-gradient(135deg,#063D7D,#04264D);border:1px solid rgba(201,162,39,.45);border-radius:10px;color:#fff;font-weight:700;cursor:pointer;width:100%;font-size:.875rem;">عرض طلبات اليوم</button>
+
+                <!-- Action Button -->
+                <div style="margin-top: 1rem; text-align: center;">
+                    <button onclick="adminManager.showTodayRequestsSection()" style="padding: 0.5rem 1.5rem; background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; border-radius: 8px; color: white; font-weight: 600; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3); width: 100%; font-size: 0.875rem;">
+                        <i class="fas fa-calendar-day"></i> عرض طلبات اليوم
+                    </button>
                 </div>
-            </div>`;
+            </div>
+        `;
 
         dropdown.innerHTML = htmlContent;
+        console.log(`🔔 Dropdown innerHTML set, length: ${htmlContent.length}`);
     }
 
     /**
@@ -1672,19 +1712,23 @@ class AdminManager {
         statsContainer.innerHTML = `
             <div class="stats-grid">
                 <!-- Today's Laptop Orders Counter - Separate from search -->
-                <div class="glass-card stat-card stat-card-clickable" onclick="adminManager.switchSection('today-requests')" style="position: relative; background: linear-gradient(135deg, rgba(6, 61, 125, 0.15), rgba(4, 38, 77, 0.1)); border: 2px solid #063D7D; cursor: pointer;">
-                    <div class="stat-icon" style="width:48px;height:48px;min-width:48px;border-radius:50%;background:linear-gradient(135deg,#063D7D,#04264D);border:1px solid rgba(201,162,39,0.45);display:flex;align-items:center;justify-content:center;color:#E9CD6A;box-shadow:0 2px 6px rgba(4,38,77,0.18);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="10.5" rx="2"/><path d="M2 18.5h20"/></svg></div>
+                <div class="glass-card stat-card stat-card-clickable" onclick="adminManager.switchSection('today-requests')" style="position: relative; background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(37, 99, 235, 0.1)); border: 2px solid #3b82f6; cursor: pointer;">
+                    <div class="stat-icon" style="background: rgba(59, 130, 246, 0.2);">
+                        <i class="fas fa-laptop" style="color: #3b82f6;"></i>
+                    </div>
                     <div class="stat-info">
-                        <h3 style="color: #063D7D; font-size: 2.5rem; font-weight: 700;">${stats.todayLaptopOrders}</h3>
+                        <h3 style="color: #3b82f6; font-size: 2.5rem; font-weight: 700;">${stats.todayLaptopOrders}</h3>
                         <p style="color: #1e293b; font-weight: 600;">طلبات اليوم</p>
                     </div>
                     <div style="position: absolute; top: 10px; left: 10px; font-size: 0.75rem; color: #64748b; background: rgba(255,255,255,0.9); padding: 0.25rem 0.5rem; border-radius: 4px;">
                         <i class="fas fa-calendar-day"></i> ${new Date().toLocaleDateString('ar-EG')}
                     </div>
-                    <i class="fas fa-arrow-left stat-arrow" style="color: #063D7D;"></i>
+                    <i class="fas fa-arrow-left stat-arrow" style="color: #3b82f6;"></i>
                 </div>
                 <div class="glass-card stat-card stat-card-clickable" onclick="adminManager.openStatFilter('requests','All')" style="position: relative;">
-                    <div class="stat-icon" style="width:48px;height:48px;min-width:48px;border-radius:50%;background:linear-gradient(135deg,#063D7D,#04264D);border:1px solid rgba(201,162,39,0.45);display:flex;align-items:center;justify-content:center;color:#E9CD6A;box-shadow:0 2px 6px rgba(4,38,77,0.18);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5h6v2.5H9z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></div>
+                    <div class="stat-icon">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
                     <div class="stat-info">
                         <h3>${stats.totalRequests}</h3>
                         <p>طلبات العادية</p>
@@ -1717,7 +1761,9 @@ class AdminManager {
                     </div>
                 </div>
                 <div class="glass-card stat-card stat-card-clickable" onclick="adminManager.switchSection('bulk-requests')" title="عرض طلبات الجملة">
-                    <div class="stat-icon" style="width:48px;height:48px;min-width:48px;border-radius:50%;background:linear-gradient(135deg,#063D7D,#04264D);border:1px solid rgba(201,162,39,0.45);display:flex;align-items:center;justify-content:center;color:#E9CD6A;box-shadow:0 2px 6px rgba(4,38,77,0.18);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l8.5 4v9l-8.5 4-8.5-4v-9z"/><path d="M3.5 7.5L12 11.5l8.5-4M12 11.5v9"/></svg></div>
+                    <div class="stat-icon" style="background: rgba(245, 158, 11, 0.2);">
+                        <i class="fas fa-boxes" style="color: #f59e0b;"></i>
+                    </div>
                     <div class="stat-info">
                         <h3>${stats.bulkTotalRequests}</h3>
                         <p>طلبات الجملة</p>
@@ -1725,7 +1771,9 @@ class AdminManager {
                     <i class="fas fa-arrow-left stat-arrow"></i>
                 </div>
                 <div class="glass-card stat-card stat-card-clickable" onclick="adminManager.switchSection('company-requests')" title="عرض موظفي الشركة">
-                    <div class="stat-icon" style="width:48px;height:48px;min-width:48px;border-radius:50%;background:linear-gradient(135deg,#063D7D,#04264D);border:1px solid rgba(201,162,39,0.45);display:flex;align-items:center;justify-content:center;color:#E9CD6A;box-shadow:0 2px 6px rgba(4,38,77,0.18);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.6"/><path d="M9 7.5h2M13 7.5h2M9 11h2M13 11h2M9 14.5h2M13 14.5h2"/><path d="M10 20.5v-2.6h4v2.6"/></svg></div>
+                    <div class="stat-icon" style="background: rgba(16, 185, 129, 0.2);">
+                        <i class="fas fa-building" style="color: #10b981;"></i>
+                    </div>
                     <div class="stat-info">
                         <h3>${stats.companyTotalRequests}</h3>
                         <p>موظفي الشركة</p>
@@ -2024,32 +2072,32 @@ class AdminManager {
         const unit = calculationMode === 'devices' ? 'جهاز' : 'طلب';
         
         let html = `
-            <div style="background: rgba(6, 61, 125, 0.1); border: 1px solid rgba(6, 61, 125, 0.3); border-radius: 8px; padding: 0.75rem;">
+            <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; padding: 0.75rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <span style="color: #94a3b8; font-size: 0.875rem;">الإجمالي</span>
-                    <span style="color: #063D7D; font-weight: 700; font-size: 1.25rem;">${total} ${unit}</span>
+                    <span style="color: #3b82f6; font-weight: 700; font-size: 1.25rem;">${total} ${unit}</span>
                 </div>
             </div>
             
-            <div style="background: rgba(21, 128, 61, 0.1); border: 1px solid rgba(21, 128, 61, 0.3); border-radius: 8px; padding: 0.75rem;">
+            <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 0.75rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <span style="color: #94a3b8; font-size: 0.875rem;">الطلبات العادية</span>
-                    <span style="color: #15803D; font-weight: 600; font-size: 1rem;">${detailedCounts.normalRequests}</span>
+                    <span style="color: #10b981; font-weight: 600; font-size: 1rem;">${detailedCounts.normalRequests}</span>
                 </div>
             </div>
             
-            <div style="background: rgba(165, 127, 15, 0.1); border: 1px solid rgba(165, 127, 15, 0.3); border-radius: 8px; padding: 0.75rem;">
+            <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 0.75rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <span style="color: #94a3b8; font-size: 0.875rem;">طلبات الجملة</span>
-                    <span style="color: #A57F0F; font-weight: 600; font-size: 1rem;">${calculationMode === 'devices' ? detailedCounts.bulkDevices : detailedCounts.bulkRequests}</span>
+                    <span style="color: #f59e0b; font-weight: 600; font-size: 1rem;">${calculationMode === 'devices' ? detailedCounts.bulkDevices : detailedCounts.bulkRequests}</span>
                 </div>
                 ${calculationMode === 'devices' ? `<div style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;">${detailedCounts.bulkRequests} طلب يحتوي على ${detailedCounts.bulkDevices} جهاز</div>` : ''}
             </div>
             
-            <div style="background: rgba(201, 162, 39, 0.1); border: 1px solid rgba(201, 162, 39, 0.3); border-radius: 8px; padding: 0.75rem;">
+            <div style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 8px; padding: 0.75rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <span style="color: #94a3b8; font-size: 0.875rem;">طلبات الشركات</span>
-                    <span style="color: #C9A227; font-weight: 600; font-size: 1rem;">${detailedCounts.companyRequests}</span>
+                    <span style="color: #8b5cf6; font-weight: 600; font-size: 1rem;">${detailedCounts.companyRequests}</span>
                 </div>
             </div>
             
@@ -2061,12 +2109,12 @@ class AdminManager {
             if (count > 0) {
                 const percentage = ((count / total) * 100).toFixed(1);
                 const statusColors = {
-                    'Received': '#063D7D',
-                    'Waiting Inspection': '#A57F0F',
-                    'Under Maintenance': '#C9A227',
-                    'Waiting Parts': '#8A4B12',
-                    'Ready': '#15803D',
-                    'Delivered': '#15803D'
+                    'Received': '#3b82f6',
+                    'Waiting Inspection': '#f59e0b',
+                    'Under Maintenance': '#8b5cf6',
+                    'Waiting Parts': '#ec4899',
+                    'Ready': '#10b981',
+                    'Delivered': '#22c55e'
                 };
                 const color = statusColors[status] || '#94a3b8';
                 
@@ -2139,21 +2187,21 @@ class AdminManager {
 
         // Professional color scheme with gradients based on workflow logic
         const backgroundColors = [
-            'rgba(6, 61, 125, 0.8)',   // Received - Start of process (Blue)
-            'rgba(165, 127, 15, 0.8)',   // Waiting Inspection - Next step (Amber)
-            'rgba(201, 162, 39, 0.8)',   // Under Maintenance - Active work (Purple)
-            'rgba(138, 75, 18, 0.8)',   // Waiting Parts - Blocked (Pink)
-            'rgba(21, 128, 61, 0.8)',   // Ready - Near completion (Emerald)
-            'rgba(21, 128, 61, 0.8)'     // Delivered - Completed (Green)
+            'rgba(59, 130, 246, 0.8)',   // Received - Start of process (Blue)
+            'rgba(245, 158, 11, 0.8)',   // Waiting Inspection - Next step (Amber)
+            'rgba(139, 92, 246, 0.8)',   // Under Maintenance - Active work (Purple)
+            'rgba(236, 72, 153, 0.8)',   // Waiting Parts - Blocked (Pink)
+            'rgba(16, 185, 129, 0.8)',   // Ready - Near completion (Emerald)
+            'rgba(34, 197, 94, 0.8)'     // Delivered - Completed (Green)
         ];
 
         const borderColors = [
-            '#063D7D',
-            '#A57F0F',
-            '#C9A227',
-            '#8A4B12',
-            '#15803D',
-            '#15803D'
+            '#3b82f6',
+            '#f59e0b',
+            '#8b5cf6',
+            '#ec4899',
+            '#10b981',
+            '#22c55e'
         ];
 
         this.charts.requests = new Chart(ctx, {
@@ -2203,7 +2251,7 @@ class AdminManager {
                         backgroundColor: 'rgba(15, 23, 42, 0.9)',
                         titleColor: '#e2e8f0',
                         bodyColor: '#94a3b8',
-                        borderColor: 'rgba(6, 61, 125, 0.3)',
+                        borderColor: 'rgba(59, 130, 246, 0.3)',
                         borderWidth: 1,
                         padding: 12,
                         callbacks: {
@@ -2275,7 +2323,7 @@ class AdminManager {
 
         // Orange gradient theme for bulk requests
         const backgroundColors = [
-            'rgba(165, 127, 15, 0.8)',   // Received
+            'rgba(245, 158, 11, 0.8)',   // Received
             'rgba(251, 146, 60, 0.8)',   // Waiting Inspection
             'rgba(234, 88, 12, 0.8)',    // Under Maintenance
             'rgba(194, 65, 12, 0.8)',    // Waiting Parts
@@ -2391,8 +2439,8 @@ class AdminManager {
 
         // Purple gradient theme for company requests
         const backgroundColors = [
-            'rgba(201, 162, 39, 0.8)',   // Received
-            'rgba(165, 132, 28, 0.8)',   // Waiting Inspection
+            'rgba(139, 92, 246, 0.8)',   // Received
+            'rgba(124, 58, 237, 0.8)',   // Waiting Inspection
             'rgba(109, 40, 217, 0.8)',   // Under Maintenance
             'rgba(168, 85, 247, 0.8)',   // Waiting Parts
             'rgba(192, 132, 252, 0.8)', // Ready
@@ -2547,12 +2595,12 @@ class AdminManager {
 
         // Premium gradient colors based on workflow logic
         const backgroundColors = [
-            'rgba(6, 61, 125, 0.9)',   // Received - Start of process (Premium Blue)
-            'rgba(165, 127, 15, 0.9)',   // Waiting Inspection - Next step (Amber)
-            'rgba(201, 162, 39, 0.9)',   // Under Maintenance - Active work (Purple)
-            'rgba(138, 75, 18, 0.9)',   // Waiting Parts - Blocked (Pink)
-            'rgba(21, 128, 61, 0.9)',   // Ready - Near completion (Emerald)
-            'rgba(21, 128, 61, 0.9)'     // Delivered - Completed (Green)
+            'rgba(59, 130, 246, 0.9)',   // Received - Start of process (Premium Blue)
+            'rgba(245, 158, 11, 0.9)',   // Waiting Inspection - Next step (Amber)
+            'rgba(139, 92, 246, 0.9)',   // Under Maintenance - Active work (Purple)
+            'rgba(236, 72, 153, 0.9)',   // Waiting Parts - Blocked (Pink)
+            'rgba(16, 185, 129, 0.9)',   // Ready - Near completion (Emerald)
+            'rgba(34, 197, 94, 0.9)'     // Delivered - Completed (Green)
         ];
 
         // Register custom plugin for center text
@@ -2633,7 +2681,7 @@ class AdminManager {
                         backgroundColor: 'rgba(15, 23, 42, 0.95)',
                         titleColor: '#e2e8f0',
                         bodyColor: '#94a3b8',
-                        borderColor: 'rgba(6, 61, 125, 0.5)',
+                        borderColor: 'rgba(59, 130, 246, 0.5)',
                         borderWidth: 2,
                         padding: 16,
                         titleFont: {
@@ -2692,12 +2740,12 @@ class AdminManager {
                     label: 'Products',
                     data: Object.values(categoryCounts),
                     backgroundColor: [
-                        '#063D7D',
-                        '#15803D',
-                        '#A57F0F',
-                        '#B91C1C',
-                        '#C9A227',
-                        '#8A4B12',
+                        '#3b82f6',
+                        '#10b981',
+                        '#f59e0b',
+                        '#ef4444',
+                        '#8b5cf6',
+                        '#ec4899',
                         '#06b6d4',
                         '#84cc16',
                         '#f97316'
@@ -3486,26 +3534,26 @@ class AdminManager {
                     const deviceCount = devices.length;
                     
                     return `
-                        <div class="glass-card bulk-request-accordion" style="border: 1px solid rgba(6, 61, 125, 0.3);">
+                        <div class="glass-card bulk-request-accordion" style="border: 1px solid rgba(59, 130, 246, 0.3);">
                             <!-- Customer Header -->
                             <div class="bulk-request-header" 
-                                 style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; cursor: pointer; background: linear-gradient(135deg, rgba(6, 61, 125, 0.15), rgba(4, 38, 77, 0.1)); border-radius: 12px; transition: var(--transition);"
+                                 style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; cursor: pointer; background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(37, 99, 235, 0.1)); border-radius: 12px; transition: var(--transition);"
                                  onclick="adminManager.toggleBulkRequestAccordion(${bulkRequest.id})">
                                 <div style="display: flex; align-items: center; gap: 1rem; flex: 1;">
                                     <div style="display: flex; flex-direction: column; gap: 0.25rem;">
                                         <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                            <span style="font-weight: 700; font-size: 1.1rem; color: #063D7D;">${bulkRequest.requestNumber}</span>
+                                            <span style="font-weight: 700; font-size: 1.1rem; color: #3b82f6;">${bulkRequest.requestNumber}</span>
                                             <span style="font-size: 0.875rem; color: #94a3b8;">${deviceCount} جهاز</span>
                                         </div>
                                         <div style="display: flex; align-items: center; gap: 1rem;">
                                             <span style="font-weight: 600; font-size: 1rem;">${bulkRequest.customerName}</span>
                                             <span style="color: #94a3b8; font-size: 0.875rem;" dir="ltr">${bulkRequest.customerPhone}</span>
-                                            <span style="font-weight: 600; color: #063D7D; font-size: 0.875rem;">سجل: ${bulkRequest.recordedBy || bulkRequest.recorded_by || '—'}</span>
+                                            <span style="font-weight: 600; color: #10b981; font-size: 0.875rem;">سجل: ${bulkRequest.recordedBy || bulkRequest.recorded_by || '—'}</span>
                                         </div>
                                     </div>
                                 </div>
                                 <div style="display: flex; align-items: center; gap: 1rem;">
-                                    <button class="btn btn-success" style="padding: 0.375rem 0.75rem; font-size: 0.875rem; background: linear-gradient(135deg, #15803D, #14532D); border: none;"
+                                    <button class="btn btn-success" style="padding: 0.375rem 0.75rem; font-size: 0.875rem; background: linear-gradient(135deg, #10b981, #059669); border: none;"
                                             onclick="event.stopPropagation(); adminManager.downloadBulkRequestDevicesToExcel(${bulkRequest.id})" title="تحميل Excel للأجهزة">
                                         <i class="fas fa-file-excel"></i>
                                     </button>
@@ -3517,44 +3565,69 @@ class AdminManager {
                             
                             <!-- Devices List (collapsible) -->
                             <div class="bulk-request-devices" id="bulk-request-devices-${bulkRequest.id}" style="display: ${this.openBulkAccordions.has(bulkRequest.id) ? 'block' : 'none'}; padding: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-                                ${devices.map((device, index) => `
-                                    <div class="glass-card device-card" style="margin-bottom: 1rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px;">
-                                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem;">
-                                            <div style="display: flex; align-items: center; gap: 1rem;">
-                                                <div style="background: rgba(6, 61, 125, 0.2); padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; color: #063D7D;">
-                                                    جهاز #${index + 1}
-                                                </div>
-                                                <div style="display: flex; flex-direction: column; gap: 0.25rem;">
-                                                    <div style="font-weight: 600;">${device.laptopBrand} ${device.laptopModel || ''}</div>
-                                                    ${device.serialNumber ? `<div style="font-size: 0.875rem; color: #94a3b8;" dir="ltr">SN: ${device.serialNumber}</div>` : ''}
-                                                    ${device.problemDescription ? `<div style="font-size: 0.875rem; color: #64748b; max-width: 400px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${device.problemDescription}</div>` : ''}
-                                                </div>
+                                ${devices.map((device, index) => {
+                                    const st = this.deviceStatusMeta(device.status);
+                                    const recvVal = device.receivedDate ? new Date(device.receivedDate).toLocaleDateString('en-CA') : '';
+                                    const estVal = device.estimatedCompletionDate ? new Date(device.estimatedCompletionDate).toLocaleDateString('en-CA') : '';
+                                    return `
+                                    <div class="bdev" id="bdev-${device.id}">
+                                        <div class="bdev-head">
+                                            <div class="bdev-title">
+                                                <span class="bdev-num">جهاز #${index + 1}</span>
+                                                <span class="bdev-name">${device.laptopBrand || ''} ${device.laptopModel || ''}</span>
                                             </div>
-                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                                <select class="form-select" style="padding: 0.25rem; font-size: 0.8rem; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(0, 0, 0, 0.1); min-width: 140px;" onchange="adminManager.updateDeviceStatus(${bulkRequest.id}, ${device.id}, this.value)">
-                                                    <option value="Received" ${device.status === 'Received' ? 'selected' : ''} style="background-color: rgba(6, 61, 125, 0.9); color: white;">تم الاستلام</option>
-                                                    <option value="Waiting Inspection" ${device.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color: rgba(165, 127, 15, 0.9); color: white;">بانتظار الفحص</option>
-                                                    <option value="Under Maintenance" ${device.status === 'Under Maintenance' ? 'selected' : ''} style="background-color: rgba(201, 162, 39, 0.9); color: white;">قيد الصيانة</option>
-                                                    <option value="Waiting Parts" ${device.status === 'Waiting Parts' ? 'selected' : ''} style="background-color: rgba(185, 28, 28, 0.9); color: white;">بانتظار قطع الغيار</option>
-                                                    <option value="Ready" ${device.status === 'Ready' ? 'selected' : ''} style="background-color: rgba(21, 128, 61, 0.9); color: white;">جاهز للتسليم</option>
-                                                    <option value="Delivered" ${device.status === 'Delivered' ? 'selected' : ''} style="background-color: rgba(107, 114, 128, 0.9); color: white;">تم التسليم</option>
-                                                </select>
-                                                <button class="btn btn-primary" style="padding: 0.375rem 0.75rem; font-size: 0.875rem;"
-                                                        onclick="adminManager.editDevice(${bulkRequest.id}, ${index})" title="تعديل الجهاز">
-                                                    <i class="fas fa-edit"></i>
+                                            <div class="bdev-actions">
+                                                <span class="bdev-pill bdev-pill-${st.slug}" title="حالة الجهاز الحالية">${st.label}</span>
+                                                <button type="button" class="bdev-btn bdev-btn-save" title="حفظ تواريخ الجهاز" onclick="adminManager.saveDeviceDates(${bulkRequest.id}, ${device.id})">
+                                                    <i class="fas fa-floppy-disk"></i><span>حفظ</span>
                                                 </button>
-                                                <button class="btn btn-danger" style="padding: 0.375rem 0.75rem; font-size: 0.875rem;"
-                                                        onclick="adminManager.deleteDevice(${bulkRequest.id}, ${device.id}, ${index})" title="حذف الجهاز">
-                                                    <i class="fas fa-trash"></i>
+                                                <button type="button" class="bdev-btn" title="تعديل بيانات الجهاز" onclick="adminManager.editDevice(${bulkRequest.id}, ${index})">
+                                                    <i class="fas fa-pen"></i><span>تعديل</span>
+                                                </button>
+                                                <button type="button" class="bdev-btn bdev-btn-danger" title="حذف الجهاز" onclick="adminManager.deleteDevice(${bulkRequest.id}, ${device.id}, ${index})">
+                                                    <i class="fas fa-trash-can"></i><span>حذف</span>
                                                 </button>
                                             </div>
                                         </div>
+                                        <div class="bdev-grid">
+                                            <div class="bdev-field">
+                                                <span class="bdev-label">اسم الجهاز</span>
+                                                <span class="bdev-value">${device.laptopBrand || ''} ${device.laptopModel || ''}</span>
+                                            </div>
+                                            <div class="bdev-field">
+                                                <span class="bdev-label">السيريال</span>
+                                                <span class="bdev-value bdev-mono" dir="ltr">${device.serialNumber || '—'}</span>
+                                            </div>
+                                            <div class="bdev-field bdev-field-wide">
+                                                <span class="bdev-label">العطل</span>
+                                                <span class="bdev-value">${device.problemDescription || '—'}</span>
+                                            </div>
+                                            <label class="bdev-field">
+                                                <span class="bdev-label">تاريخ استلام اللابتوب</span>
+                                                <input type="date" class="bdev-input" id="bdev-recv-${device.id}" value="${recvVal}" title="تاريخ استلام اللابتوب من العميل">
+                                            </label>
+                                            <label class="bdev-field">
+                                                <span class="bdev-label">تاريخ الاستلام المتوقع</span>
+                                                <input type="date" class="bdev-input" id="bdev-est-${device.id}" value="${estVal}" title="التاريخ المتوقع لتسليم الجهاز">
+                                            </label>
+                                            <label class="bdev-field">
+                                                <span class="bdev-label">الحالة</span>
+                                                <select class="bdev-input bdev-select" title="تغيير حالة الجهاز" onchange="adminManager.updateDeviceStatus(${bulkRequest.id}, ${device.id}, this.value)">
+                                                    <option value="Received" ${device.status === 'Received' ? 'selected' : ''}>تم الاستلام</option>
+                                                    <option value="Waiting Inspection" ${device.status === 'Waiting Inspection' ? 'selected' : ''}>بانتظار الفحص</option>
+                                                    <option value="Under Maintenance" ${device.status === 'Under Maintenance' ? 'selected' : ''}>قيد الصيانة</option>
+                                                    <option value="Waiting Parts" ${device.status === 'Waiting Parts' ? 'selected' : ''}>بانتظار قطع الغيار</option>
+                                                    <option value="Ready" ${device.status === 'Ready' ? 'selected' : ''}>جاهز للتسليم</option>
+                                                    <option value="Delivered" ${device.status === 'Delivered' ? 'selected' : ''}>تم التسليم</option>
+                                                </select>
+                                            </label>
+                                        </div>
                                     </div>
-                                `).join('')}
+                                `;}).join('')}
                                 
                                 <!-- Bulk Request Actions -->
                                 <div style="display: flex; gap: 0.5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-                                    <button class="btn btn-success" style="padding: 0.5rem 1rem; font-size: 0.875rem; background: linear-gradient(135deg, #15803D, #14532D); border: none;"
+                                    <button class="btn btn-success" style="padding: 0.5rem 1rem; font-size: 0.875rem; background: linear-gradient(135deg, #10b981, #059669); border: none;"
                                             onclick="adminManager.downloadBulkRequestDevicesToExcel(${bulkRequest.id})" title="تحميل Excel للأجهزة">
                                         <i class="fas fa-file-excel"></i> تحميل Excel
                                     </button>
@@ -3623,12 +3696,12 @@ class AdminManager {
         // Show confirmation modal
         const content = `
             <div style="text-align: center; padding: 1rem;">
-                <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #A57F0F; margin-bottom: 1rem;"></i>
+                <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #f59e0b; margin-bottom: 1rem;"></i>
                 <h3 style="margin-bottom: 0.5rem;">تأكيد حذف الجهاز</h3>
                 <p style="color: #94a3b8; margin-bottom: 1.5rem;">
                     هل أنت متأكد من حذف الجهاز التالي؟
                 </p>
-                <div style="background: rgba(6, 61, 125, 0.1); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                <div style="background: rgba(59, 130, 246, 0.1); padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
                     <div style="font-weight: 600;">${device.laptopBrand} ${device.laptopModel || ''}</div>
                     ${device.serialNumber ? `<div style="font-size: 0.875rem; color: #94a3b8;" dir="ltr">SN: ${device.serialNumber}</div>` : ''}
                 </div>
@@ -3965,7 +4038,8 @@ class AdminManager {
                         'حالة الجهاز': device.status || '',
                         'حالة الطلب': bulkRequest.status,
                         'الأولوية': bulkRequest.priority,
-                        'تاريخ الاستلام المتوقع': device.estimatedCompletionDate ? Utils.formatDate(device.estimatedCompletionDate) : (device.estimated_completion_date ? Utils.formatDate(device.estimated_completion_date) : ''),
+                        'تاريخ استلام اللابتوب': device.receivedDate ? Utils.formatDate(device.receivedDate) : '',
+                            'تاريخ الاستلام المتوقع': device.estimatedCompletionDate ? Utils.formatDate(device.estimatedCompletionDate) : (device.estimated_completion_date ? Utils.formatDate(device.estimated_completion_date) : ''),
                         'التاريخ': Utils.formatDate(bulkRequest.createdAt),
                         'ملاحظات': bulkRequest.notes || ''
                     });
@@ -4031,7 +4105,8 @@ class AdminManager {
                     'حالة الجهاز': device.status || '',
                     'حالة الطلب': bulkRequest.status,
                     'الأولوية': bulkRequest.priority,
-                    'تاريخ الاستلام المتوقع': device.estimatedCompletionDate ? Utils.formatDate(device.estimatedCompletionDate) : (device.estimated_completion_date ? Utils.formatDate(device.estimated_completion_date) : ''),
+                    'تاريخ استلام اللابتوب': device.receivedDate ? Utils.formatDate(device.receivedDate) : '',
+                            'تاريخ الاستلام المتوقع': device.estimatedCompletionDate ? Utils.formatDate(device.estimatedCompletionDate) : (device.estimated_completion_date ? Utils.formatDate(device.estimated_completion_date) : ''),
                     'التاريخ': Utils.formatDate(bulkRequest.createdAt),
                     'ملاحظات': bulkRequest.notes || ''
                 });
@@ -4429,6 +4504,7 @@ class AdminManager {
                             'الحالة': device.status,
                             'التكلفة': request.cost || 0,
                             'الفني': request.technician || '',
+                            'تاريخ استلام اللابتوب': device.receivedDate ? Utils.formatDate(device.receivedDate) : '',
                             'تاريخ الاستلام المتوقع': device.estimatedCompletionDate ? Utils.formatDate(device.estimatedCompletionDate) : (device.estimated_completion_date ? Utils.formatDate(device.estimated_completion_date) : ''),
                             'تاريخ الإنشاء': Utils.formatDate(request.createdAt),
                             'ملاحظات': request.notes || ''
@@ -4690,20 +4766,20 @@ class AdminManager {
                     <tbody>
                         ${data.map(companyRequest => `
                             <tr style="transition: background-color 0.2s;">
-                                <td style="padding: 0.5rem; font-weight: 600; color: #063D7D;">${companyRequest.request_number || companyRequest.requestNumber}</td>
+                                <td style="padding: 0.5rem; font-weight: 600; color: #3b82f6;">${companyRequest.request_number || companyRequest.requestNumber}</td>
                                 <td style="padding: 0.5rem; font-weight: 600;">${companyRequest.full_name || companyRequest.fullName}</td>
                                 <td style="padding: 0.5rem;" dir="ltr">${companyRequest.phone}</td>
-                                <td style="padding: 0.5rem; font-weight: 600; color: #063D7D;">${companyRequest.recorded_by || companyRequest.recordedBy || '—'}</td>
-                                <td style="padding: 0.5rem; font-weight: 600; color: #C9A227;">${companyRequest.employee_name || companyRequest.employeeName || '—'}</td>
+                                <td style="padding: 0.5rem; font-weight: 600; color: #10b981;">${companyRequest.recorded_by || companyRequest.recordedBy || '—'}</td>
+                                <td style="padding: 0.5rem; font-weight: 600; color: #8b5cf6;">${companyRequest.employee_name || companyRequest.employeeName || '—'}</td>
                                 <td style="padding: 0.5rem;">${companyRequest.laptop_brand || companyRequest.laptopBrand} ${companyRequest.laptop_model || companyRequest.laptopModel || ''}</td>
                                 <td style="padding: 0.5rem; font-size: 0.8rem; color: #94a3b8;" dir="ltr">${companyRequest.serial_number || companyRequest.serialNumber || '—'}</td>
                                 <td style="padding: 0.5rem;">
                                     <select class="form-select" style="padding: 0.2rem; font-size: 0.75rem; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(0, 0, 0, 0.1); min-width: 100px;" onchange="adminManager.updateCompanyRequestStatus(${companyRequest.id}, this.value)">
-                                        <option value="Received" ${companyRequest.status === 'Received' ? 'selected' : ''} style="background-color: rgba(6, 61, 125, 0.9); color: white;">تم الاستلام</option>
-                                        <option value="Waiting Inspection" ${companyRequest.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color: rgba(165, 127, 15, 0.9); color: white;">بانتظار الفحص</option>
-                                        <option value="Under Maintenance" ${companyRequest.status === 'Under Maintenance' ? 'selected' : ''} style="background-color: rgba(201, 162, 39, 0.9); color: white;">قيد الصيانة</option>
-                                        <option value="Waiting Parts" ${companyRequest.status === 'Waiting Parts' ? 'selected' : ''} style="background-color: rgba(185, 28, 28, 0.9); color: white;">بانتظار قطع الغيار</option>
-                                        <option value="Ready" ${companyRequest.status === 'Ready' ? 'selected' : ''} style="background-color: rgba(21, 128, 61, 0.9); color: white;">جاهز للتسليم</option>
+                                        <option value="Received" ${companyRequest.status === 'Received' ? 'selected' : ''} style="background-color: rgba(59, 130, 246, 0.9); color: white;">تم الاستلام</option>
+                                        <option value="Waiting Inspection" ${companyRequest.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color: rgba(245, 158, 11, 0.9); color: white;">بانتظار الفحص</option>
+                                        <option value="Under Maintenance" ${companyRequest.status === 'Under Maintenance' ? 'selected' : ''} style="background-color: rgba(139, 92, 246, 0.9); color: white;">قيد الصيانة</option>
+                                        <option value="Waiting Parts" ${companyRequest.status === 'Waiting Parts' ? 'selected' : ''} style="background-color: rgba(239, 68, 68, 0.9); color: white;">بانتظار قطع الغيار</option>
+                                        <option value="Ready" ${companyRequest.status === 'Ready' ? 'selected' : ''} style="background-color: rgba(16, 185, 129, 0.9); color: white;">جاهز للتسليم</option>
                                         <option value="Delivered" ${companyRequest.status === 'Delivered' ? 'selected' : ''} style="background-color: rgba(107, 114, 128, 0.9); color: white;">تم التسليم للعميل</option>
                                     </select>
                                 </td>
@@ -4773,7 +4849,7 @@ class AdminManager {
         if (data.length === 0) {
             container.innerHTML = `
                 <div class="glass-card" style="text-align: center; padding: 3rem;">
-                    <i class="fas fa-check-circle" style="font-size: 3rem; color: #15803D; margin-bottom: 1rem;"></i>
+                    <i class="fas fa-check-circle" style="font-size: 3rem; color: #10b981; margin-bottom: 1rem;"></i>
                     <p style="color: #94a3b8;">لا توجد طلبات حرجة حالياً</p>
                 </div>
             `;
@@ -4982,15 +5058,15 @@ class AdminManager {
         };
 
         container.innerHTML = `
-            <div class="glass-card" style="padding: 1.5rem; background: linear-gradient(135deg, rgba(185, 28, 28, 0.15), rgba(220, 38, 38, 0.1)); border: 2px solid #B91C1C;">
+            <div class="glass-card" style="padding: 1.5rem; background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.1)); border: 2px solid #ef4444;">
                 <div style="text-align: center;">
-                    <h3 style="margin: 0; color: #B91C1C; font-size: 1.5rem;">${counts.total}</h3>
+                    <h3 style="margin: 0; color: #ef4444; font-size: 1.5rem;">${counts.total}</h3>
                     <p style="margin: 0; color: #94a3b8; font-size: 0.875rem;">إجمالي الطلبات الحرجة</p>
                 </div>
             </div>
-            <div class="glass-card" style="padding: 1.5rem; background: linear-gradient(135deg, rgba(165, 127, 15, 0.15), rgba(234, 179, 8, 0.1)); border: 2px solid #A57F0F;">
+            <div class="glass-card" style="padding: 1.5rem; background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(234, 179, 8, 0.1)); border: 2px solid #f59e0b;">
                 <div style="text-align: center;">
-                    <h3 style="margin: 0; color: #A57F0F; font-size: 1.5rem;">${counts.earlyWarning}</h3>
+                    <h3 style="margin: 0; color: #f59e0b; font-size: 1.5rem;">${counts.earlyWarning}</h3>
                     <p style="margin: 0; color: #94a3b8; font-size: 0.875rem;">2-5 أيام (تحذير)</p>
                 </div>
             </div>
@@ -5000,9 +5076,9 @@ class AdminManager {
                     <p style="margin: 0; color: #94a3b8; font-size: 0.875rem;">6-15 يوم (متأخر)</p>
                 </div>
             </div>
-            <div class="glass-card" style="padding: 1.5rem; background: linear-gradient(135deg, rgba(185, 28, 28, 0.15), rgba(220, 38, 38, 0.1)); border: 2px solid #B91C1C;">
+            <div class="glass-card" style="padding: 1.5rem; background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.1)); border: 2px solid #ef4444;">
                 <div style="text-align: center;">
-                    <h3 style="margin: 0; color: #B91C1C; font-size: 1.5rem;">${counts.severelyDelayed}</h3>
+                    <h3 style="margin: 0; color: #ef4444; font-size: 1.5rem;">${counts.severelyDelayed}</h3>
                     <p style="margin: 0; color: #94a3b8; font-size: 0.875rem;">16-30 يوم (شديد التأخير)</p>
                 </div>
             </div>
@@ -5044,9 +5120,9 @@ class AdminManager {
      */
     getSeverityStyle(severity) {
         const styles = {
-            'early-warning': 'background: linear-gradient(135deg, rgba(165, 127, 15, 0.9), rgba(234, 179, 8, 0.8)); color: white;',
+            'early-warning': 'background: linear-gradient(135deg, rgba(245, 158, 11, 0.9), rgba(234, 179, 8, 0.8)); color: white;',
             'delayed': 'background: linear-gradient(135deg, rgba(249, 115, 22, 0.9), rgba(234, 88, 12, 0.8)); color: white;',
-            'severely-delayed': 'background: linear-gradient(135deg, rgba(185, 28, 28, 0.9), rgba(220, 38, 38, 0.8)); color: white;',
+            'severely-delayed': 'background: linear-gradient(135deg, rgba(239, 68, 68, 0.9), rgba(220, 38, 38, 0.8)); color: white;',
             'critically-delayed': 'background: linear-gradient(135deg, rgba(153, 27, 27, 0.9), rgba(127, 29, 29, 0.8)); color: white;'
         };
         return styles[severity] || styles['early-warning'];
@@ -5207,12 +5283,12 @@ class AdminManager {
                             <span class="request-detail-label">رقم الهاتف</span>
                             <div style="display: flex; gap: 0.5rem; align-items: center;">
                                 <span class="request-detail-value" id="companyRequestPhone_${companyRequest.id}">${companyRequest.phone || ''}</span>
-                                <button type="button" onclick="adminManager.enableCompanyRequestPhoneEdit(${companyRequest.id})" class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; white-space: nowrap; background: rgba(6, 61, 125, 0.2); border: 1px solid rgba(6, 61, 125, 0.5);">
+                                <button type="button" onclick="adminManager.enableCompanyRequestPhoneEdit(${companyRequest.id})" class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; white-space: nowrap; background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.5);">
                                     <i class="fas fa-edit"></i> تعديل
                                 </button>
                             </div>
                         </div>
-                        <div class="request-detail-item"><span class="request-detail-label">من سجل البيانات</span><span class="request-detail-value" style="font-weight: 600; color: #063D7D;">${companyRequest.recorded_by || companyRequest.recordedBy || '—'}</span></div>
+                        <div class="request-detail-item"><span class="request-detail-label">من سجل البيانات</span><span class="request-detail-value" style="font-weight: 600; color: #10b981;">${companyRequest.recorded_by || companyRequest.recordedBy || '—'}</span></div>
                         <div class="request-detail-item"><span class="request-detail-label">اسم الموظف</span><span class="request-detail-value">${companyRequest.employee_name || companyRequest.employeeName || '—'}</span></div>
                         <div class="request-detail-item"><span class="request-detail-label">الجهاز</span><span class="request-detail-value">${companyRequest.laptop_brand || companyRequest.laptopBrand || ''} ${companyRequest.laptop_model || companyRequest.laptopModel || ''}</span></div>
                         <div class="request-detail-item"><span class="request-detail-label">الرقم التسلسلي</span><span class="request-detail-value" dir="ltr">${companyRequest.serial_number || companyRequest.serialNumber || '—'}</span></div>
@@ -5657,13 +5733,13 @@ class AdminManager {
                         <div class="request-detail-item">
                             <span class="request-detail-label">رقم الهاتف</span>
                             <div style="display: flex; gap: 0.5rem; align-items: center;">
-                                <span class="request-detail-value" id="bulkRequestDevicesPhone_${bulkRequest.id}" style="font-weight: 600; color: #063D7D;">${bulkRequest.customerPhone || '—'}</span>
-                                <button type="button" onclick="adminManager.enableBulkRequestPhoneEdit(${bulkRequest.id})" class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; white-space: nowrap; background: rgba(6, 61, 125, 0.2); border: 1px solid rgba(6, 61, 125, 0.5);">
+                                <span class="request-detail-value" id="bulkRequestDevicesPhone_${bulkRequest.id}" style="font-weight: 600; color: #3b82f6;">${bulkRequest.customerPhone || '—'}</span>
+                                <button type="button" onclick="adminManager.enableBulkRequestPhoneEdit(${bulkRequest.id})" class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; white-space: nowrap; background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.5);">
                                     <i class="fas fa-edit"></i> تعديل
                                 </button>
                             </div>
                         </div>
-                        <div class="request-detail-item"><span class="request-detail-label">من سجل البيانات</span><span class="request-detail-value" style="font-weight: 600; color: #063D7D;">${bulkRequest.recordedBy || bulkRequest.recorded_by || '—'}</span></div>
+                        <div class="request-detail-item"><span class="request-detail-label">من سجل البيانات</span><span class="request-detail-value" style="font-weight: 600; color: #10b981;">${bulkRequest.recordedBy || bulkRequest.recorded_by || '—'}</span></div>
                         <div class="request-detail-item"><span class="request-detail-label">عدد الأجهزة</span><span class="request-detail-value">${bulkRequest.deviceCount}</span></div>
                     </div>
 
@@ -5702,11 +5778,11 @@ class AdminManager {
                                                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                                                     <span class="status-badge ${this.getStatusClass(device.status)}" style="font-size: 0.8rem; padding: 0.25rem 0.5rem;">${this.translateStatus(device.status)}</span>
                                                     <select class="form-select" style="padding: 0.25rem; font-size: 0.8rem; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(0, 0, 0, 0.1); width: auto;" onchange="adminManager.updateDeviceStatus(${bulkRequestId}, ${device.id}, this.value)">
-                                                        <option value="Received" ${device.status === 'Received' ? 'selected' : ''} style="background-color: rgba(6, 61, 125, 0.9); color: white;">تم الاستلام</option>
-                                                        <option value="Waiting Inspection" ${device.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color: rgba(165, 127, 15, 0.9); color: white;">بانتظار الفحص</option>
-                                                        <option value="Under Maintenance" ${device.status === 'Under Maintenance' ? 'selected' : ''} style="background-color: rgba(201, 162, 39, 0.9); color: white;">قيد الصيانة</option>
-                                                        <option value="Waiting Parts" ${device.status === 'Waiting Parts' ? 'selected' : ''} style="background-color: rgba(185, 28, 28, 0.9); color: white;">بانتظار قطع الغيار</option>
-                                                        <option value="Ready" ${device.status === 'Ready' ? 'selected' : ''} style="background-color: rgba(21, 128, 61, 0.9); color: white;">جاهز للتسليم</option>
+                                                        <option value="Received" ${device.status === 'Received' ? 'selected' : ''} style="background-color: rgba(59, 130, 246, 0.9); color: white;">تم الاستلام</option>
+                                                        <option value="Waiting Inspection" ${device.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color: rgba(245, 158, 11, 0.9); color: white;">بانتظار الفحص</option>
+                                                        <option value="Under Maintenance" ${device.status === 'Under Maintenance' ? 'selected' : ''} style="background-color: rgba(139, 92, 246, 0.9); color: white;">قيد الصيانة</option>
+                                                        <option value="Waiting Parts" ${device.status === 'Waiting Parts' ? 'selected' : ''} style="background-color: rgba(239, 68, 68, 0.9); color: white;">بانتظار قطع الغيار</option>
+                                                        <option value="Ready" ${device.status === 'Ready' ? 'selected' : ''} style="background-color: rgba(16, 185, 129, 0.9); color: white;">جاهز للتسليم</option>
                                                         <option value="Delivered" ${device.status === 'Delivered' ? 'selected' : ''} style="background-color: rgba(107, 114, 128, 0.9); color: white;">تم التسليم للعميل</option>
                                                     </select>
                                                 </div>
@@ -5894,6 +5970,64 @@ class AdminManager {
         } catch (error) {
             console.error('Error updating device status:', error);
             toast.error('فشل تحديث حالة الجهاز: ' + error.message);
+        }
+    }
+
+    /**
+     * Status label + colour key for a bulk device
+     */
+    deviceStatusMeta(status) {
+        const map = {
+            'Received': { slug: 'received', label: 'تم الاستلام' },
+            'Waiting Inspection': { slug: 'inspection', label: 'بانتظار الفحص' },
+            'Under Maintenance': { slug: 'maintenance', label: 'قيد الصيانة' },
+            'Waiting Parts': { slug: 'parts', label: 'بانتظار قطع الغيار' },
+            'Ready': { slug: 'ready', label: 'جاهز للتسليم' },
+            'Delivered': { slug: 'delivered', label: 'تم التسليم' }
+        };
+        return map[status] || { slug: 'received', label: status || 'تم الاستلام' };
+    }
+
+    /**
+     * Save the two dates of a bulk device to the database
+     */
+    async saveDeviceDates(bulkRequestId, deviceId) {
+        const recvEl = document.getElementById('bdev-recv-' + deviceId);
+        const estEl = document.getElementById('bdev-est-' + deviceId);
+        const toIso = (v) => {
+            if (!v) return null;
+            const d = new Date(v + 'T09:00:00');
+            return isNaN(d.getTime()) ? null : d.toISOString();
+        };
+        const receivedDate = toIso(recvEl ? recvEl.value : '');
+        const estimatedCompletionDate = toIso(estEl ? estEl.value : '');
+        try {
+            loading.show('جاري حفظ التواريخ...');
+            const res = await fetch('/api/bulk-requests/devices/' + deviceId, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ receivedDate: receivedDate, estimatedCompletionDate: estimatedCompletionDate })
+            });
+            if (!res.ok) {
+                const t = await res.text();
+                console.error('Error response:', t);
+                throw new Error('فشل حفظ التواريخ');
+            }
+            const saved = await res.json();
+            const bulk = this.bulkRequests.find(r => r.id === bulkRequestId);
+            if (bulk && bulk.devices) {
+                const dev = bulk.devices.find(d => d.id === deviceId);
+                if (dev) {
+                    dev.receivedDate = saved.receivedDate;
+                    dev.estimatedCompletionDate = saved.estimatedCompletionDate;
+                }
+            }
+            loading.hide();
+            toast.success('تم حفظ تواريخ الجهاز');
+        } catch (err) {
+            loading.hide();
+            console.error('Error saving device dates:', err);
+            toast.error('فشل حفظ التواريخ: ' + err.message);
         }
     }
 
@@ -6134,8 +6268,8 @@ class AdminManager {
                     <div class="request-detail-item">
                         <span class="request-detail-label">رقم الهاتف</span>
                         <div style="display: flex; gap: 0.5rem; align-items: center;">
-                            <span class="request-detail-value" id="bulkRequestPhone_${bulkRequest.id}" style="font-weight: 600; color: #063D7D;">${bulkRequest.customerPhone || '—'}</span>
-                            <button type="button" onclick="adminManager.enableBulkRequestPhoneEdit(${bulkRequest.id})" class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; white-space: nowrap; background: rgba(6, 61, 125, 0.2); border: 1px solid rgba(6, 61, 125, 0.5);">
+                            <span class="request-detail-value" id="bulkRequestPhone_${bulkRequest.id}" style="font-weight: 600; color: #3b82f6;">${bulkRequest.customerPhone || '—'}</span>
+                            <button type="button" onclick="adminManager.enableBulkRequestPhoneEdit(${bulkRequest.id})" class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; white-space: nowrap; background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.5);">
                                 <i class="fas fa-edit"></i> تعديل
                             </button>
                         </div>
@@ -6194,7 +6328,7 @@ class AdminManager {
                 <form id="editBulkRequestForm" style="margin-top: 1.5rem;">
                     <div class="form-group">
                         <label class="form-label">رقم الطلب</label>
-                        <input type="text" class="form-input" name="requestNumber" value="${bulkRequest.requestNumber || ''}" readonly style="background: rgba(6, 61, 125, 0.1);">
+                        <input type="text" class="form-input" name="requestNumber" value="${bulkRequest.requestNumber || ''}" readonly style="background: rgba(59, 130, 246, 0.1);">
                     </div>
                     <div class="form-group">
                         <label class="form-label">رقم الهاتف</label>
@@ -6474,17 +6608,17 @@ class AdminManager {
                 <table class="table" style="min-width: 1000px;">
                     <thead>
                         <tr>
-                            <th class="table-hide-mobile">رقم الطلب</th>
-                            <th>العميل</th>
-                            <th class="table-hide-mobile">الهاتف</th>
+                            <th class="table-hide-mobile">Request #</th>
+                            <th>Customer</th>
+                            <th class="table-hide-mobile">Phone</th>
                             <th>من سجل البيانات</th>
-                            <th>الجهاز</th>
-                            <th>الحالة</th>
-                            <th class="table-hide-mobile">الأولوية</th>
-                            <th class="table-hide-mobile">التكلفة</th>
-                            <th>الفني</th>
-                            <th class="table-hide-mobile">تاريخ الاستلام</th>
-                            <th>الإجراءات</th>
+                            <th>Device</th>
+                            <th>Status</th>
+                            <th class="table-hide-mobile">Priority</th>
+                            <th class="table-hide-mobile">Cost</th>
+                            <th>Technician</th>
+                            <th class="table-hide-mobile">Received</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -6493,18 +6627,18 @@ class AdminManager {
                                 <td class="table-hide-mobile"><strong>${request.requestNumber}</strong></td>
                                 <td>${request.fullName}</td>
                                 <td class="table-hide-mobile" dir="ltr">${request.phone}</td>
-                                <td style="font-weight: 600; color: #063D7D;">${request.recordedBy || request.recorded_by || '—'}</td>
+                                <td style="font-weight: 600; color: #10b981;">${request.recordedBy || request.recorded_by || '—'}</td>
                                 <td>
                                     <div>${request.laptopBrand} ${request.laptopModel || ''}</div>
                                     ${request.serialNumber && request.serialNumber !== 'N/A' ? `<div style="font-size: 0.875rem; color: #94a3b8;" dir="ltr">SN: ${request.serialNumber}</div>` : ''}
                                 </td>
                                 <td>
                                     <select class="form-select" style="padding: 0.25rem; font-size: 0.8rem; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(0, 0, 0, 0.1);" onchange="adminManager.updateRequestStatus(${request.id}, this.value)">
-                                        <option value="Received" ${request.status === 'Received' ? 'selected' : ''} style="background-color: rgba(6, 61, 125, 0.9); color: white;">تم الاستلام</option>
-                                        <option value="Waiting Inspection" ${request.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color: rgba(165, 127, 15, 0.9); color: white;">بانتظار الفحص</option>
-                                        <option value="Under Maintenance" ${request.status === 'Under Maintenance' ? 'selected' : ''} style="background-color: rgba(201, 162, 39, 0.9); color: white;">قيد الصيانة</option>
-                                        <option value="Waiting Parts" ${request.status === 'Waiting Parts' ? 'selected' : ''} style="background-color: rgba(185, 28, 28, 0.9); color: white;">بانتظار قطع الغيار</option>
-                                        <option value="Ready" ${request.status === 'Ready' ? 'selected' : ''} style="background-color: rgba(21, 128, 61, 0.9); color: white;">جاهز للتسليم</option>
+                                        <option value="Received" ${request.status === 'Received' ? 'selected' : ''} style="background-color: rgba(59, 130, 246, 0.9); color: white;">تم الاستلام</option>
+                                        <option value="Waiting Inspection" ${request.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color: rgba(245, 158, 11, 0.9); color: white;">بانتظار الفحص</option>
+                                        <option value="Under Maintenance" ${request.status === 'Under Maintenance' ? 'selected' : ''} style="background-color: rgba(139, 92, 246, 0.9); color: white;">قيد الصيانة</option>
+                                        <option value="Waiting Parts" ${request.status === 'Waiting Parts' ? 'selected' : ''} style="background-color: rgba(239, 68, 68, 0.9); color: white;">بانتظار قطع الغيار</option>
+                                        <option value="Ready" ${request.status === 'Ready' ? 'selected' : ''} style="background-color: rgba(16, 185, 129, 0.9); color: white;">جاهز للتسليم</option>
                                         <option value="Delivered" ${request.status === 'Delivered' ? 'selected' : ''} style="background-color: rgba(107, 114, 128, 0.9); color: white;">تم التسليم للعميل</option>
                                     </select>
                                 </td>
@@ -7167,10 +7301,10 @@ class AdminManager {
             let searchTermsSummary = '';
             if (searchTermInfo && searchTermInfo.length > 1) {
                 searchTermsSummary = `
-                    <div style="margin-bottom: 1rem; padding: 0.75rem; background: rgba(6, 61, 125, 0.1); border-radius: 8px; border: 1px solid rgba(6, 61, 125, 0.3);">
-                        <p style="color: var(--accent-blue, #063D7D); margin: 0; font-size: 0.875rem;">
+                    <div style="margin-bottom: 1rem; padding: 0.75rem; background: rgba(59, 130, 246, 0.1); border-radius: 8px; border: 1px solid rgba(59, 130, 246, 0.3);">
+                        <p style="color: var(--accent-blue, #3b82f6); margin: 0; font-size: 0.875rem;">
                             <i class="fas fa-layer-group"></i> البحث بأكثر من كلمة:
-                            ${searchTermInfo.map(info => `<span style="margin-right: 0.5rem; background: rgba(6, 61, 125, 0.2); padding: 0.25rem 0.5rem; border-radius: 4px; color: var(--text-primary, #e2e8f0);">"${info.term}" (${info.count} نتيجة)</span>`).join('')}
+                            ${searchTermInfo.map(info => `<span style="margin-right: 0.5rem; background: rgba(59, 130, 246, 0.2); padding: 0.25rem 0.5rem; border-radius: 4px; color: var(--text-primary, #e2e8f0);">"${info.term}" (${info.count} نتيجة)</span>`).join('')}
                         </p>
                     </div>
                 `;
@@ -7180,8 +7314,8 @@ class AdminManager {
             let todayFilterIndicator = '';
             if (todayOnly) {
                 todayFilterIndicator = `
-                    <div style="margin-bottom: 1rem; padding: 0.75rem; background: rgba(21, 128, 61, 0.1); border-radius: 8px; border: 1px solid rgba(21, 128, 61, 0.3);">
-                        <p style="color: var(--accent-green, #15803D); margin: 0; font-size: 0.875rem;">
+                    <div style="margin-bottom: 1rem; padding: 0.75rem; background: rgba(16, 185, 129, 0.1); border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                        <p style="color: var(--accent-green, #10b981); margin: 0; font-size: 0.875rem;">
                             <i class="fas fa-calendar-day"></i> يتم عرض طلبات اليوم فقط
                         </p>
                     </div>
@@ -7195,14 +7329,14 @@ class AdminManager {
                     <p style="color: var(--text-muted, #94a3b8); margin: 0;">
                         <i class="fas fa-search"></i> تم العثور على ${results.length} نتيجة
                         <span style="margin-right: 0.5rem; color: var(--text-muted, #94a3b8);">(عادي: ${counts.normal} | جملة: ${counts.bulk} | شركة: ${counts.company})</span>
-                        ${todayOnly ? '<span style="margin-right: 0.5rem; color: #15803D;">| اليوم فقط</span>' : ''}
+                        ${todayOnly ? '<span style="margin-right: 0.5rem; color: #10b981;">| اليوم فقط</span>' : ''}
                     </p>
                 </div>
                 ${searchTermsSummary}
                 ${todayFilterIndicator}
                 <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; background: var(--card-bg, rgba(255, 255, 255, 0.05)); color: var(--text-primary, #e2e8f0);">
                     <thead>
-                        <tr style="background: var(--table-header-bg, rgba(6, 61, 125, 0.1));">
+                        <tr style="background: var(--table-header-bg, rgba(59, 130, 246, 0.1));">
                             <th style="padding: 0.75rem; text-align: center; border-bottom: 2px solid rgba(255, 255, 255, 0.1); color: var(--text-primary, #e2e8f0); width: 50px;">
                                 <input type="checkbox" id="selectAllResults" onchange="window.adminManager.toggleSelectAllResults()" style="cursor: pointer;">
                             </th>
@@ -7220,10 +7354,10 @@ class AdminManager {
                     <tbody>
                         ${results.map(result => {
                             const matchedTermHtml = hasMatchedTerm ? 
-                                `<td style="padding: 0.75rem;"><span style="background: rgba(6, 61, 125, 0.2); color: #063D7D; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">${result.matchedTerm || '-'}</span></td>` : '';
+                                `<td style="padding: 0.75rem;"><span style="background: rgba(59, 130, 246, 0.2); color: #3b82f6; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">${result.matchedTerm || '-'}</span></td>` : '';
                             
                             const todayIndicator = result.isToday ? 
-                                '<span style="margin-right: 0.5rem; background: rgba(21, 128, 61, 0.2); color: #15803D; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">📅 اليوم</span>' : '';
+                                '<span style="margin-right: 0.5rem; background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">📅 اليوم</span>' : '';
                             
                             return `
                             <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: var(--text-primary, #e2e8f0); cursor: pointer;" onclick="window.adminManager.openSearchResultEdit('${result.type}', ${result.id})">
@@ -7232,9 +7366,9 @@ class AdminManager {
                                 </td>
                                 <td style="padding: 0.75rem;">
                                     <span style="padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; background: ${
-                                        result.type === 'normal' ? 'rgba(21, 128, 61, 0.2); color: #15803D;' :
-                                        result.type === 'bulk' ? 'rgba(165, 127, 15, 0.2); color: #A57F0F;' :
-                                        'rgba(201, 162, 39, 0.2); color: #C9A227;'
+                                        result.type === 'normal' ? 'rgba(16, 185, 129, 0.2); color: #10b981;' :
+                                        result.type === 'bulk' ? 'rgba(245, 158, 11, 0.2); color: #f59e0b;' :
+                                        'rgba(139, 92, 246, 0.2); color: #8b5cf6;'
                                     };">
                                         ${result.type === 'normal' ? 'عادي' : result.type === 'bulk' ? 'جملة' : 'شركة'}
                                     </span>
@@ -7474,6 +7608,7 @@ class AdminManager {
                 'وصف المشكلة': device.problemDescription,
                 'الحالة': this.translateStatus(device.status),
                 'التكلفة': device.cost || 0,
+                'تاريخ استلام اللابتوب': device.receivedDate ? Utils.formatDate(device.receivedDate) : '',
                 'تاريخ الاستلام المتوقع': device.estimatedCompletionDate ? Utils.formatDate(device.estimatedCompletionDate) : '',
                 'الملاحظات': device.notes || ''
             }));
@@ -7517,12 +7652,12 @@ class AdminManager {
                         <span class="request-detail-label">رقم الهاتف</span>
                         <div style="display: flex; gap: 0.5rem; align-items: center;">
                             <span class="request-detail-value" id="requestPhone_${request.id}">${request.phone}</span>
-                            <button type="button" onclick="adminManager.enableRequestPhoneEdit(${request.id})" class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; white-space: nowrap; background: rgba(6, 61, 125, 0.2); border: 1px solid rgba(6, 61, 125, 0.5);">
+                            <button type="button" onclick="adminManager.enableRequestPhoneEdit(${request.id})" class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; white-space: nowrap; background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.5);">
                                 <i class="fas fa-edit"></i> تعديل
                             </button>
                         </div>
                     </div>
-                    <div class="request-detail-item"><span class="request-detail-label">من سجل البيانات</span><span class="request-detail-value" style="font-weight: 600; color: #063D7D;">${request.recordedBy || request.recorded_by || '—'}</span></div>
+                    <div class="request-detail-item"><span class="request-detail-label">من سجل البيانات</span><span class="request-detail-value" style="font-weight: 600; color: #10b981;">${request.recordedBy || request.recorded_by || '—'}</span></div>
                     <div class="request-detail-item"><span class="request-detail-label">الجهاز</span><span class="request-detail-value">${request.laptopBrand} ${request.laptopModel || ''}</span></div>
                     <div class="request-detail-item"><span class="request-detail-label">الرقم التسلسلي</span><span class="request-detail-value" dir="ltr">${request.serialNumber || '—'}</span></div>
                     <div class="request-detail-item"><span class="request-detail-label">تاريخ الاستلام</span><span class="request-detail-value">${request.receivedDate || '—'}</span></div>
@@ -7606,6 +7741,10 @@ class AdminManager {
                         </div>
                     </div>
                     <div class="form-group">
+                        <label class="form-label">تاريخ استلام اللابتوب</label>
+                        <input type="date" class="form-input" name="receivedDate" value="${request.receivedDate ? new Date(request.receivedDate).toLocaleDateString('en-CA') : ''}">
+                    </div>
+                    <div class="form-group">
                         <label class="form-label">تاريخ ووقت الاستلام المتوقع</label>
                         <input type="datetime-local" class="form-input" name="estimatedCompletionDate" value="${request.estimatedCompletionDate ? new Date(request.estimatedCompletionDate).toISOString().slice(0, 16) : ''}">
                     </div>
@@ -7650,6 +7789,7 @@ class AdminManager {
                     cost: parseFloat(form.cost.value) || 0,
                     technician: Array.from(form.querySelectorAll('input[name="technician"]:checked')).map(cb => cb.value).join(' و '),
                     estimatedCompletionDate: estimatedCompletionDate,
+                    receivedDate: (form.receivedDate && form.receivedDate.value) ? new Date(form.receivedDate.value + 'T09:00:00').toISOString() : null,
                     status: form.status.value
                 };
 
@@ -8117,7 +8257,7 @@ class AdminManager {
         const container = document.getElementById('trashContainer');
         if (!container) return;
 
-        container.innerHTML = '<div style="text-align: center; padding: 2rem;"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #063D7D;"></i><p style="margin-top: 1rem; color: #94a3b8;">جاري تحميل سلة المحذوفات...</p></div>';
+        container.innerHTML = '<div style="text-align: center; padding: 2rem;"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: #3b82f6;"></i><p style="margin-top: 1rem; color: #94a3b8;">جاري تحميل سلة المحذوفات...</p></div>';
 
         try {
             // Fetch deleted items from all request types
@@ -8193,7 +8333,7 @@ class AdminManager {
                             ${allDeleted.map(item => `
                                 <tr>
                                     <td>
-                                        <span style="font-weight: 600; color: ${item.type === 'request' ? '#063D7D' : item.type === 'bulk' ? '#15803D' : '#A57F0F'};">
+                                        <span style="font-weight: 600; color: ${item.type === 'request' ? '#3b82f6' : item.type === 'bulk' ? '#10b981' : '#f59e0b'};">
                                             ${item.type === 'request' ? 'طلب عادي' : item.type === 'bulk' ? 'طلب جملة' : 'طلب شركة'}
                                         </span>
                                     </td>
@@ -8380,7 +8520,7 @@ class AdminManager {
 
         const content = `
             <div style="text-align: center; padding: 1rem;">
-                <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #A57F0F; margin-bottom: 1rem;"></i>
+                <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #f59e0b; margin-bottom: 1rem;"></i>
                 <h3 style="margin-bottom: 0.5rem;">تأكيد الحذف</h3>
                 <p style="color: #94a3b8; margin-bottom: 1rem;">هل أنت متأكد من حذف الطلب رقم <strong>${request.requestNumber}</strong>؟</p>
                 <p style="color: #94a3b8; font-size: 0.875rem;">سيتم نقله إلى سلة المحذوفات ويمكن استعادته.</p>
@@ -8419,7 +8559,7 @@ class AdminManager {
     async deleteAllRequests() {
         const content = `
             <div>
-                <p style="margin-bottom: 1rem; color: #B91C1C; font-weight: 600;">⚠️ تحذير: هذا الإجراء سيحذف جميع الطلبات!</p>
+                <p style="margin-bottom: 1rem; color: #ef4444; font-weight: 600;">⚠️ تحذير: هذا الإجراء سيحذف جميع الطلبات!</p>
                 <p style="margin-bottom: 1rem;">هل أنت متأكد من حذف جميع الطلبات؟ هذا الإجراء لا يمكن التراجع عنه.</p>
                 <div style="display: flex; gap: 1rem; justify-content: flex-end;">
                     <button class="btn btn-secondary" onclick="modalManager.close('delete-all-requests')">إلغاء</button>
@@ -8673,7 +8813,7 @@ class AdminManager {
 
             container.innerHTML = `
                 <div class="glass-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding: 1rem; background: rgba(6, 61, 125, 0.1); border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding: 1rem; background: rgba(59, 130, 246, 0.1); border-radius: 8px;">
                         <p style="color: var(--text-primary, #1e293b); margin: 0;">
                             <i class="fas fa-info-circle"></i> إجمالي الطلبات: ${deviceRows.length} (${typeSummary})
                         </p>
@@ -8699,9 +8839,9 @@ class AdminManager {
                                     <tr style="color: var(--text-primary, #e2e8f0);">
                                         <td>
                                             <span style="padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; background: ${
-                                                r.reportType === 'single' ? 'rgba(21, 128, 61, 0.2); color: #15803D;' :
-                                                r.reportType === 'bulk' ? 'rgba(165, 127, 15, 0.2); color: #A57F0F;' :
-                                                'rgba(201, 162, 39, 0.2); color: #C9A227;'
+                                                r.reportType === 'single' ? 'rgba(16, 185, 129, 0.2); color: #10b981;' :
+                                                r.reportType === 'bulk' ? 'rgba(245, 158, 11, 0.2); color: #f59e0b;' :
+                                                'rgba(139, 92, 246, 0.2); color: #8b5cf6;'
                                             };">
                                                 ${r.reportType === 'single' ? 'عادي' : r.reportType === 'bulk' ? 'جملة' : 'شركة'}
                                             </span>
@@ -8720,7 +8860,7 @@ class AdminManager {
                             </tbody>
                         </table>
                     </div>
-                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(6, 61, 125, 0.1); border-radius: 8px;">
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(59, 130, 246, 0.1); border-radius: 8px;">
                         <strong style="color: var(--text-primary, #1e293b);">إجمالي الطلبات:</strong> ${deviceRows.length}
                     </div>
                 </div>
@@ -8729,7 +8869,7 @@ class AdminManager {
             // Single requests and mixed types - apply dashboard style
             container.innerHTML = `
                 <div class="glass-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding: 1rem; background: rgba(6, 61, 125, 0.1); border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding: 1rem; background: rgba(59, 130, 246, 0.1); border-radius: 8px;">
                         <p style="color: var(--text-primary, #1e293b); margin: 0;">
                             <i class="fas fa-info-circle"></i> إجمالي الطلبات: ${requests.length} (${typeSummary})
                         </p>
@@ -8755,14 +8895,14 @@ class AdminManager {
                                     <tr style="transition: background-color 0.2s; color: var(--text-primary, #e2e8f0);">
                                         <td>
                                             <span style="padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; background: ${
-                                                r.reportType === 'single' ? 'rgba(21, 128, 61, 0.2); color: #15803D;' :
-                                                r.reportType === 'bulk' ? 'rgba(165, 127, 15, 0.2); color: #A57F0F;' :
-                                                'rgba(201, 162, 39, 0.2); color: #C9A227;'
+                                                r.reportType === 'single' ? 'rgba(16, 185, 129, 0.2); color: #10b981;' :
+                                                r.reportType === 'bulk' ? 'rgba(245, 158, 11, 0.2); color: #f59e0b;' :
+                                                'rgba(139, 92, 246, 0.2); color: #8b5cf6;'
                                             };">
                                                 ${r.reportType === 'single' ? 'عادي' : r.reportType === 'bulk' ? 'جملة' : 'شركة'}
                                             </span>
                                         </td>
-                                        <td style="font-weight: 600; color: var(--accent-blue, #063D7D);">${r.requestNumber}</td>
+                                        <td style="font-weight: 600; color: var(--accent-blue, #3b82f6);">${r.requestNumber}</td>
                                         <td style="color: var(--text-primary, #e2e8f0);">${r.fullName || r.customerName}</td>
                                         <td dir="ltr" style="color: var(--text-primary, #e2e8f0);">${r.phone || r.customerPhone}</td>
                                         <td style="color: var(--text-primary, #e2e8f0);">${r.laptopBrand} ${r.laptopModel || ''}</td>
@@ -8776,7 +8916,7 @@ class AdminManager {
                             </tbody>
                         </table>
                     </div>
-                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(6, 61, 125, 0.1); border-radius: 8px;">
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(59, 130, 246, 0.1); border-radius: 8px;">
                         <strong style="color: var(--text-primary, #1e293b);">إجمالي الطلبات:</strong> ${requests.length}
                     </div>
                 </div>
@@ -8948,8 +9088,8 @@ class AdminManager {
                 // Add section for this type
                 reportHTML += `
                     <div class="glass-card" style="margin-bottom: 2rem;">
-                        <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(6, 61, 125, 0.2), rgba(4, 38, 77, 0.1)); border-bottom: 2px solid #063D7D; border-radius: 8px 8px 0 0;">
-                            <h3 style="color: #063D7D; margin: 0; font-size: 1.25rem;">
+                        <div style="padding: 1.5rem; background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.1)); border-bottom: 2px solid #3b82f6; border-radius: 8px 8px 0 0;">
+                            <h3 style="color: #3b82f6; margin: 0; font-size: 1.25rem;">
                                 <i class="fas fa-file-alt"></i> ${typeName}
                             </h3>
                             <div style="margin-top: 0.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
@@ -8964,7 +9104,7 @@ class AdminManager {
                         <div style="overflow-x: auto;">
                             <table style="width: 100%; border-collapse: collapse;">
                                 <thead>
-                                    <tr style="background: rgba(6, 61, 125, 0.1);">
+                                    <tr style="background: rgba(59, 130, 246, 0.1);">
                                         ${tableHeaders}
                                     </tr>
                                 </thead>
@@ -9286,7 +9426,7 @@ class AdminManager {
     renderDuplicateSerials() {
         const container = document.getElementById('duplicateSerialsContainer');
         if (container) {
-            container.innerHTML = '<div style="text-align:center; padding:2rem;"><i class="fas fa-spinner fa-spin" style="font-size:2rem; color:#063D7D;"></i><p style="margin-top:1rem;">جاري فحص الأرقام التسلسلية...</p></div>';
+            container.innerHTML = '<div style="text-align:center; padding:2rem;"><i class="fas fa-spinner fa-spin" style="font-size:2rem; color:#3b82f6;"></i><p style="margin-top:1rem;">جاري فحص الأرقام التسلسلية...</p></div>';
         }
         this.checkDuplicateSerials();
     }
@@ -9296,7 +9436,7 @@ class AdminManager {
             const container = document.getElementById('duplicateSerialsContainer');
             if (!container) return;
 
-            container.innerHTML = '<div style="text-align:center; padding:2rem;"><i class="fas fa-spinner fa-spin" style="font-size:2rem; color:#063D7D;"></i><p style="margin-top:1rem;">جاري فحص الأرقام التسلسلية...</p></div>';
+            container.innerHTML = '<div style="text-align:center; padding:2rem;"><i class="fas fa-spinner fa-spin" style="font-size:2rem; color:#3b82f6;"></i><p style="margin-top:1rem;">جاري فحص الأرقام التسلسلية...</p></div>';
 
             // Fetch all requests
             const apiUrl = '/api';
@@ -9398,8 +9538,8 @@ class AdminManager {
             if (duplicates.length === 0) {
                 container.innerHTML = `
                     <div class="glass-card" style="text-align:center; padding:3rem;">
-                        <i class="fas fa-check-circle" style="font-size:3rem; color:#15803D; margin-bottom:1rem;"></i>
-                        <h3 style="color:#15803D; margin-bottom:0.5rem;">لا توجد أرقام متكررة</h3>
+                        <i class="fas fa-check-circle" style="font-size:3rem; color:#10b981; margin-bottom:1rem;"></i>
+                        <h3 style="color:#10b981; margin-bottom:0.5rem;">لا توجد أرقام متكررة</h3>
                         <p style="color:#94a3b8;">جميع الأرقام التسلسلية فريدة</p>
                     </div>
                 `;
@@ -9410,7 +9550,7 @@ class AdminManager {
             // Render duplicates table
             let html = `
                 <div class="glass-card" style="background:rgba(255,255,255,0.95);">
-                    <div style="padding:1.5rem; background: linear-gradient(135deg, rgba(185, 28, 28, 0.2), rgba(220, 38, 38, 0.1)); border-bottom: 2px solid #B91C1C; border-radius: 8px 8px 0 0;">
+                    <div style="padding:1.5rem; background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.1)); border-bottom: 2px solid #ef4444; border-radius: 8px 8px 0 0;">
                         <h3 style="color:#000000; margin:0;">
                             <i class="fas fa-exclamation-triangle"></i> تم العثور على ${duplicates.length} رقم متكرر
                         </h3>
@@ -9418,7 +9558,7 @@ class AdminManager {
                     <div style="overflow-x:auto;">
                         <table style="width:100%; border-collapse:collapse;">
                             <thead>
-                                <tr style="background:rgba(185, 28, 28, 0.1);">
+                                <tr style="background:rgba(239, 68, 68, 0.1);">
                                     <th style="padding:1rem; text-align:right; color:#000000;">الرقم التسلسلي</th>
                                     <th style="padding:1rem; text-align:right; color:#000000;">عدد التكرارات</th>
                                     <th style="padding:1rem; text-align:right; color:#000000;">التفاصيل</th>
@@ -9430,8 +9570,8 @@ class AdminManager {
 
             duplicates.forEach(dup => {
                 html += `
-                    <tr style="border-bottom:1px solid rgba(185, 28, 28, 0.2);">
-                        <td style="padding:1rem; color:#B91C1C; font-weight:600; font-family:monospace; font-size:1.1rem;">${dup.serial}</td>
+                    <tr style="border-bottom:1px solid rgba(239, 68, 68, 0.2);">
+                        <td style="padding:1rem; color:#ef4444; font-weight:600; font-family:monospace; font-size:1.1rem;">${dup.serial}</td>
                         <td style="padding:1rem; color:#000000; font-weight:600;">${dup.items.length}</td>
                         <td style="padding:1rem;">
                             <div style="max-height:200px; overflow-y:auto;">
@@ -9441,7 +9581,7 @@ class AdminManager {
                                         <div style="color:#000000;"><strong>رقم الطلب:</strong> ${item.requestNumber}</div>
                                         <div style="color:#000000;"><strong>العميل:</strong> ${item.customerName || '—'}</div>
                                         <div style="color:#000000;"><strong>الماركة:</strong> ${item.laptopBrand} ${item.laptopModel}</div>
-                                        <div style="color:#000000;"><strong>الرقم التسلسلي:</strong> <span style="color:#B91C1C; font-weight:600; font-family:monospace;">${item.serial}</span></div>
+                                        <div style="color:#000000;"><strong>الرقم التسلسلي:</strong> <span style="color:#ef4444; font-weight:600; font-family:monospace;">${item.serial}</span></div>
                                         <div style="color:#000000;"><strong>الحالة:</strong> ${this.translateStatus(item.status)}</div>
                                     </div>
                                 `).join('')}
@@ -9571,7 +9711,7 @@ class AdminManager {
             modalContent.style.cssText = `
                 background: rgba(255, 255, 255, 0.98);
                 backdrop-filter: blur(20px);
-                border: 2px solid #B91C1C;
+                border: 2px solid #ef4444;
                 border-radius: 12px;
                 padding: 2rem;
                 max-width: 800px;
@@ -9581,7 +9721,7 @@ class AdminManager {
             `;
 
             let itemsHTML = items.map((item, index) => `
-                <div class="glass-card" style="margin-bottom:1rem; border:1px solid rgba(185, 28, 28, 0.3); background:rgba(255,255,255,0.9);">
+                <div class="glass-card" style="margin-bottom:1rem; border:1px solid rgba(239, 68, 68, 0.3); background:rgba(255,255,255,0.9);">
                     <div style="padding:1rem;">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
                             <h4 style="margin:0; color:#000000;">${item.type} - ${item.requestNumber}</h4>
@@ -9596,7 +9736,7 @@ class AdminManager {
                         </div>
                         <div style="display:flex; gap:0.5rem; align-items:center; margin-bottom:1rem;">
                             <label style="color:#000000; font-weight:600;"><strong>الرقم التسلسلي:</strong></label>
-                            <input type="text" id="edit-serial-${index}" value="${item.serial}" style="flex:1; padding:0.5rem; border:1px solid #B91C1C; border-radius:4px; background:rgba(255,255,255,0.95); color:#B91C1C; font-weight:600; font-family:monospace; font-size:1.1rem;">
+                            <input type="text" id="edit-serial-${index}" value="${item.serial}" style="flex:1; padding:0.5rem; border:1px solid #ef4444; border-radius:4px; background:rgba(255,255,255,0.95); color:#ef4444; font-weight:600; font-family:monospace; font-size:1.1rem;">
                         </div>
                         <div style="display:flex; gap:0.5rem;">
                             <button class="btn btn-success" onclick="adminManager.updateSerialNumber('${item.endpoint}', ${item.requestId}, ${item.deviceIndex || 'null'}, document.getElementById('edit-serial-${index}').value, '${serial}')" style="padding:0.5rem 1rem; font-size:0.875rem;">
@@ -9613,11 +9753,11 @@ class AdminManager {
             modalContent.innerHTML = `
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
                     <h3 style="margin:0; color:#000000;">
-                        <i class="fas fa-exclamation-triangle"></i> تعديل الرقم التسلسلي: <span style="color:#B91C1C; font-weight:600; font-family:monospace;">${serial}</span>
+                        <i class="fas fa-exclamation-triangle"></i> تعديل الرقم التسلسلي: <span style="color:#ef4444; font-weight:600; font-family:monospace;">${serial}</span>
                     </h3>
                     <button onclick="this.closest('div[style*=fixed]').remove()" style="background:none; border:none; color:#000000; font-size:1.5rem; cursor:pointer;">&times;</button>
                 </div>
-                <p style="color:#000000; margin-bottom:1rem;">عدد التكرارات: <span style="color:#B91C1C; font-weight:600;">${items.length}</span></p>
+                <p style="color:#000000; margin-bottom:1rem;">عدد التكرارات: <span style="color:#ef4444; font-weight:600;">${items.length}</span></p>
                 ${itemsHTML}
             `;
 
@@ -9855,7 +9995,8 @@ class AdminManager {
                         'حالة الجهاز': device.status || '',
                         'حالة الطلب': r.status,
                         'الأولوية': r.priority,
-                        'تاريخ الاستلام المتوقع': device.estimatedCompletionDate ? Utils.formatDate(device.estimatedCompletionDate) : (device.estimated_completion_date ? Utils.formatDate(device.estimated_completion_date) : ''),
+                        'تاريخ استلام اللابتوب': device.receivedDate ? Utils.formatDate(device.receivedDate) : '',
+                            'تاريخ الاستلام المتوقع': device.estimatedCompletionDate ? Utils.formatDate(device.estimatedCompletionDate) : (device.estimated_completion_date ? Utils.formatDate(device.estimated_completion_date) : ''),
                         'التاريخ': Utils.formatDate(r.createdAt),
                         'ملاحظات': r.notes || ''
                     });
@@ -9914,7 +10055,7 @@ class AdminManager {
                         font-size: 10px;
                     }
                     th {
-                        background-color: #063D7D;
+                        background-color: #3b82f6;
                         color: white;
                         border: 1px solid #ddd;
                         padding: 8px;
@@ -10027,7 +10168,7 @@ class AdminManager {
 
         const activeBtn = document.getElementById(`todayTab${tab.charAt(0).toUpperCase() + tab.slice(1)}`);
         if (activeBtn) {
-            activeBtn.style.background = 'linear-gradient(135deg, #063D7D, #04264D)';
+            activeBtn.style.background = 'linear-gradient(135deg, #3b82f6, #2563eb)';
             activeBtn.style.border = 'none';
         }
 
@@ -10151,12 +10292,12 @@ class AdminManager {
      */
     renderNormalRequestCard(request) {
         const statusColors = {
-            'Received': '#15803D',
-            'Waiting Inspection': '#A57F0F',
-            'Under Maintenance': '#063D7D',
-            'Waiting Parts': '#C9A227',
+            'Received': '#10b981',
+            'Waiting Inspection': '#f59e0b',
+            'Under Maintenance': '#3b82f6',
+            'Waiting Parts': '#8b5cf6',
             'Ready': '#06b6d4',
-            'Delivered': '#15803D'
+            'Delivered': '#22c55e'
         };
 
         const statusColor = statusColors[request.status] || '#64748b';
@@ -10165,7 +10306,7 @@ class AdminManager {
             <div class="glass-card request-card" style="border-right: 4px solid ${statusColor};">
                 <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
                     <div>
-                        <span style="background: rgba(6, 61, 125, 0.2); color: #063D7D; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
+                        <span style="background: rgba(59, 130, 246, 0.2); color: #3b82f6; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
                             <i class="fas fa-laptop"></i> عادي
                         </span>
                         <h3 style="margin: 0.5rem 0; color: #1e293b;">${request.requestNumber}</h3>
@@ -10187,7 +10328,7 @@ class AdminManager {
                     <i class="fas fa-clock"></i> ${Utils.formatDate(request.createdAt)}
                 </div>
                 <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
-                    <button onclick="adminManager.viewRequest(${request.id})" class="btn btn-primary" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #063D7D, #04264D); border: none; border-radius: 8px; font-weight: 600; font-size: 0.875rem;">
+                    <button onclick="adminManager.viewRequest(${request.id})" class="btn btn-primary" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #3b82f6, #2563eb); border: none; border-radius: 8px; font-weight: 600; font-size: 0.875rem;">
                         <i class="fas fa-eye"></i> عرض
                     </button>
                 </div>
@@ -10200,12 +10341,12 @@ class AdminManager {
      */
     renderBulkRequestCard(request) {
         const statusColors = {
-            'Received': '#15803D',
-            'Waiting Inspection': '#A57F0F',
-            'Under Maintenance': '#063D7D',
-            'Waiting Parts': '#C9A227',
+            'Received': '#10b981',
+            'Waiting Inspection': '#f59e0b',
+            'Under Maintenance': '#3b82f6',
+            'Waiting Parts': '#8b5cf6',
             'Ready': '#06b6d4',
-            'Delivered': '#15803D'
+            'Delivered': '#22c55e'
         };
 
         const statusColor = statusColors[request.status] || '#64748b';
@@ -10214,7 +10355,7 @@ class AdminManager {
             <div class="glass-card request-card" style="border-right: 4px solid ${statusColor};">
                 <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
                     <div>
-                        <span style="background: rgba(165, 127, 15, 0.2); color: #A57F0F; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
+                        <span style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
                             <i class="fas fa-boxes"></i> جملة
                         </span>
                         <h3 style="margin: 0.5rem 0; color: #1e293b;">${request.requestNumber}</h3>
@@ -10236,7 +10377,7 @@ class AdminManager {
                     <i class="fas fa-clock"></i> ${Utils.formatDate(request.createdAt)}
                 </div>
                 <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
-                    <button onclick="adminManager.viewBulkRequest(${request.id})" class="btn btn-primary" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #A57F0F, #8A5A0C); border: none; border-radius: 8px; font-weight: 600; font-size: 0.875rem;">
+                    <button onclick="adminManager.viewBulkRequest(${request.id})" class="btn btn-primary" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #f59e0b, #d97706); border: none; border-radius: 8px; font-weight: 600; font-size: 0.875rem;">
                         <i class="fas fa-eye"></i> عرض
                     </button>
                 </div>
@@ -10249,12 +10390,12 @@ class AdminManager {
      */
     renderCompanyRequestCard(request) {
         const statusColors = {
-            'Received': '#15803D',
-            'Waiting Inspection': '#A57F0F',
-            'Under Maintenance': '#063D7D',
-            'Waiting Parts': '#C9A227',
+            'Received': '#10b981',
+            'Waiting Inspection': '#f59e0b',
+            'Under Maintenance': '#3b82f6',
+            'Waiting Parts': '#8b5cf6',
             'Ready': '#06b6d4',
-            'Delivered': '#15803D'
+            'Delivered': '#22c55e'
         };
 
         const statusColor = statusColors[request.status] || '#64748b';
@@ -10263,7 +10404,7 @@ class AdminManager {
             <div class="glass-card request-card" style="border-right: 4px solid ${statusColor};">
                 <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
                     <div>
-                        <span style="background: rgba(201, 162, 39, 0.2); color: #C9A227; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
+                        <span style="background: rgba(139, 92, 246, 0.2); color: #8b5cf6; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600;">
                             <i class="fas fa-building"></i> شركة
                         </span>
                         <h3 style="margin: 0.5rem 0; color: #1e293b;">${request.requestNumber}</h3>
@@ -10285,7 +10426,7 @@ class AdminManager {
                     <i class="fas fa-clock"></i> ${Utils.formatDate(request.createdAt)}
                 </div>
                 <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
-                    <button onclick="adminManager.viewCompanyRequest(${request.id})" class="btn btn-primary" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #C9A227, #A5841C); border: none; border-radius: 8px; font-weight: 600; font-size: 0.875rem;">
+                    <button onclick="adminManager.viewCompanyRequest(${request.id})" class="btn btn-primary" style="padding: 0.5rem 1rem; background: linear-gradient(135deg, #8b5cf6, #7c3aed); border: none; border-radius: 8px; font-weight: 600; font-size: 0.875rem;">
                         <i class="fas fa-eye"></i> عرض
                     </button>
                 </div>
@@ -10470,29 +10611,29 @@ class AdminManager {
 
         container.innerHTML = `
             <div style="padding: 2rem;">
-                <h2 style="margin-bottom: 2rem; color: #063D7D; display: flex; align-items: center; gap: 1rem;">
+                <h2 style="margin-bottom: 2rem; color: #3b82f6; display: flex; align-items: center; gap: 1rem;">
                     <i class="fas fa-chart-pie"></i>
                     الإحصائيات المتقدمة
                 </h2>
 
                 <!-- Total Laptops Counter -->
-                <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem; background: linear-gradient(135deg, rgba(6, 61, 125, 0.2), rgba(4, 38, 77, 0.1)); border: 2px solid #063D7D; text-align: center;">
+                <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem; background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(37, 99, 235, 0.1)); border: 2px solid #3b82f6; text-align: center;">
                     <h3 style="color: #94a3b8; margin-bottom: 0.5rem;">إجمالي عدد اللابتوبات</h3>
-                    <div style="font-size: 4rem; font-weight: 700; color: #063D7D; text-shadow: 0 0 20px rgba(6, 61, 125, 0.5);">
+                    <div style="font-size: 4rem; font-weight: 700; color: #3b82f6; text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);">
                         ${totalLaptops}
                     </div>
                     <div style="display: flex; justify-content: center; gap: 2rem; margin-top: 1rem; flex-wrap: wrap;">
-                        <div style="background: rgba(6, 61, 125, 0.2); padding: 0.5rem 1rem; border-radius: 8px;">
+                        <div style="background: rgba(59, 130, 246, 0.2); padding: 0.5rem 1rem; border-radius: 8px;">
                             <span style="color: #94a3b8;">عادي:</span>
-                            <span style="color: #063D7D; font-weight: 700;">${totalNormalRequests}</span>
+                            <span style="color: #3b82f6; font-weight: 700;">${totalNormalRequests}</span>
                         </div>
-                        <div style="background: rgba(21, 128, 61, 0.2); padding: 0.5rem 1rem; border-radius: 8px;">
+                        <div style="background: rgba(16, 185, 129, 0.2); padding: 0.5rem 1rem; border-radius: 8px;">
                             <span style="color: #94a3b8;">جملة:</span>
-                            <span style="color: #15803D; font-weight: 700;">${totalBulkDevices}</span>
+                            <span style="color: #10b981; font-weight: 700;">${totalBulkDevices}</span>
                         </div>
-                        <div style="background: rgba(201, 162, 39, 0.2); padding: 0.5rem 1rem; border-radius: 8px;">
+                        <div style="background: rgba(139, 92, 246, 0.2); padding: 0.5rem 1rem; border-radius: 8px;">
                             <span style="color: #94a3b8;">شركات:</span>
-                            <span style="color: #C9A227; font-weight: 700;">${totalCompanyRequests}</span>
+                            <span style="color: #8b5cf6; font-weight: 700;">${totalCompanyRequests}</span>
                         </div>
                     </div>
                 </div>
@@ -10500,7 +10641,7 @@ class AdminManager {
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
                     <!-- Most Repeated Names in Normal Requests -->
                     <div class="glass-card" style="padding: 1.5rem;">
-                        <h3 style="color: #063D7D; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <h3 style="color: #3b82f6; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
                             <i class="fas fa-users"></i>
                             أكثر الأسماء تكراراً (الطلبات العادية)
                         </h3>
@@ -10516,11 +10657,11 @@ class AdminManager {
                                     ${sortedNormalNames.map(([name, count], index) => `
                                         <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                                             <td style="padding: 0.5rem;">
-                                                <span style="color: #063D7D; font-weight: 600;">#${index + 1}</span>
+                                                <span style="color: #3b82f6; font-weight: 600;">#${index + 1}</span>
                                                 ${name}
                                             </td>
                                             <td style="padding: 0.5rem; text-align: center;">
-                                                <span style="background: rgba(6, 61, 125, 0.2); padding: 0.25rem 0.75rem; border-radius: 20px; font-weight: 700; color: #063D7D;">${count}</span>
+                                                <span style="background: rgba(59, 130, 246, 0.2); padding: 0.25rem 0.75rem; border-radius: 20px; font-weight: 700; color: #3b82f6;">${count}</span>
                                             </td>
                                         </tr>
                                     `).join('')}
@@ -10531,7 +10672,7 @@ class AdminManager {
 
                     <!-- Most Repeated Names in Company Requests -->
                     <div class="glass-card" style="padding: 1.5rem;">
-                        <h3 style="color: #C9A227; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <h3 style="color: #8b5cf6; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
                             <i class="fas fa-building"></i>
                             أكثر الأسماء تكراراً (موظفي الشركات)
                         </h3>
@@ -10547,11 +10688,11 @@ class AdminManager {
                                     ${sortedCompanyNames.map((item, index) => `
                                         <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                                             <td style="padding: 0.5rem;">
-                                                <span style="color: #C9A227; font-weight: 600;">#${index + 1}</span>
+                                                <span style="color: #8b5cf6; font-weight: 600;">#${index + 1}</span>
                                                 ${item.name}
                                             </td>
                                             <td style="padding: 0.5rem; text-align: center;">
-                                                <span style="background: rgba(201, 162, 39, 0.2); padding: 0.25rem 0.75rem; border-radius: 20px; font-weight: 700; color: #C9A227;">${item.count}</span>
+                                                <span style="background: rgba(139, 92, 246, 0.2); padding: 0.25rem 0.75rem; border-radius: 20px; font-weight: 700; color: #8b5cf6;">${item.count}</span>
                                             </td>
                                         </tr>
                                     `).join('')}
@@ -10562,7 +10703,7 @@ class AdminManager {
 
                     <!-- Most Repeated Names in Bulk Requests -->
                     <div class="glass-card" style="padding: 1.5rem;">
-                        <h3 style="color: #15803D; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <h3 style="color: #10b981; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
                             <i class="fas fa-boxes"></i>
                             أكثر الأسماء تكراراً (طلبات الجملة)
                         </h3>
@@ -10578,11 +10719,11 @@ class AdminManager {
                                     ${sortedBulkNames.map((item, index) => `
                                         <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                                             <td style="padding: 0.5rem;">
-                                                <span style="color: #15803D; font-weight: 600;">#${index + 1}</span>
+                                                <span style="color: #10b981; font-weight: 600;">#${index + 1}</span>
                                                 ${item.name}
                                             </td>
                                             <td style="padding: 0.5rem; text-align: center;">
-                                                <span style="background: rgba(21, 128, 61, 0.2); padding: 0.25rem 0.75rem; border-radius: 20px; font-weight: 700; color: #15803D;">${item.count}</span>
+                                                <span style="background: rgba(16, 185, 129, 0.2); padding: 0.25rem 0.75rem; border-radius: 20px; font-weight: 700; color: #10b981;">${item.count}</span>
                                             </td>
                                         </tr>
                                     `).join('')}
@@ -10595,7 +10736,7 @@ class AdminManager {
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem;">
                     <!-- Most Repeated Employee Names -->
                     <div class="glass-card" style="padding: 1.5rem;">
-                        <h3 style="color: #A57F0F; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <h3 style="color: #f59e0b; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
                             <i class="fas fa-user-tie"></i>
                             أكثر موظفي الشركات تكراراً
                         </h3>
@@ -10611,11 +10752,11 @@ class AdminManager {
                                     ${sortedEmployeeNames.map(([name, count], index) => `
                                         <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                                             <td style="padding: 0.5rem;">
-                                                <span style="color: #A57F0F; font-weight: 600;">#${index + 1}</span>
+                                                <span style="color: #f59e0b; font-weight: 600;">#${index + 1}</span>
                                                 ${name}
                                             </td>
                                             <td style="padding: 0.5rem; text-align: center;">
-                                                <span style="background: rgba(165, 127, 15, 0.2); padding: 0.25rem 0.75rem; border-radius: 20px; font-weight: 700; color: #A57F0F;">${count}</span>
+                                                <span style="background: rgba(245, 158, 11, 0.2); padding: 0.25rem 0.75rem; border-radius: 20px; font-weight: 700; color: #f59e0b;">${count}</span>
                                             </td>
                                         </tr>
                                     `).join('')}
@@ -10626,24 +10767,24 @@ class AdminManager {
 
                     <!-- Recorded By Statistics (user vs شروق) -->
                     <div class="glass-card" style="padding: 1.5rem;">
-                        <h3 style="color: #8A4B12; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <h3 style="color: #ec4899; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
                             <i class="fas fa-edit"></i>
                             من سجل البيانات
                         </h3>
                         <div style="display: flex; justify-content: space-around; align-items: center; margin-top: 2rem;">
                             <div style="text-align: center;">
-                                <div style="font-size: 3rem; font-weight: 700; color: #063D7D;">${recordedByCounts['user']}</div>
+                                <div style="font-size: 3rem; font-weight: 700; color: #3b82f6;">${recordedByCounts['user']}</div>
                                 <div style="color: #94a3b8; margin-top: 0.5rem;">user</div>
                             </div>
                             <div style="font-size: 2rem; color: #94a3b8;">vs</div>
                             <div style="text-align: center;">
-                                <div style="font-size: 3rem; font-weight: 700; color: #15803D;">${recordedByCounts['شروق']}</div>
+                                <div style="font-size: 3rem; font-weight: 700; color: #10b981;">${recordedByCounts['شروق']}</div>
                                 <div style="color: #94a3b8; margin-top: 0.5rem;">شروق</div>
                             </div>
                         </div>
                         <div style="margin-top: 1.5rem; text-align: center;">
                             <span style="color: #94a3b8;">الإجمالي:</span>
-                            <span style="background: rgba(138, 75, 18, 0.2); padding: 0.5rem 1rem; border-radius: 20px; font-weight: 700; color: #8A4B12; margin-right: 0.5rem;">
+                            <span style="background: rgba(236, 72, 153, 0.2); padding: 0.5rem 1rem; border-radius: 20px; font-weight: 700; color: #ec4899; margin-right: 0.5rem;">
                                 ${recordedByCounts['user'] + recordedByCounts['شروق']}
                             </span>
                         </div>
@@ -10743,8 +10884,8 @@ class AdminManager {
 
         container.innerHTML = `
             <!-- Dashboard Header -->
-            <div class="dashboard-header" style="margin-bottom: 2rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(165, 127, 15, 0.1) 0%, rgba(138, 90, 12, 0.1) 100%); border-radius: 12px; border: 2px solid rgba(165, 127, 15, 0.3);">
-                <h2 style="color: #A57F0F; font-size: 2rem; margin: 0;">📹 طلبات Hikvision (${hikvisionRequests.length})</h2>
+            <div class="dashboard-header" style="margin-bottom: 2rem; padding: 1.5rem; background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.1) 100%); border-radius: 12px; border: 2px solid rgba(245, 158, 11, 0.3);">
+                <h2 style="color: #f59e0b; font-size: 2rem; margin: 0;">📹 طلبات Hikvision (${hikvisionRequests.length})</h2>
                 <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem;">
                     <button class="btn btn-success" onclick="adminManager.exportHikvisionRequestsToExcel()" style="padding: 0.5rem 1rem;">
                         <i class="fas fa-file-excel"></i> تصدير Excel
@@ -10795,16 +10936,16 @@ class AdminManager {
                 <table class="table" style="min-width: 1300px;">
                     <thead>
                         <tr>
-                            <th class="table-hide-mobile">رقم الطلب</th>
-                            <th>العميل</th>
-                            <th class="table-hide-mobile">الهاتف</th>
-                            <th>الجهاز</th>
-                            <th>المشكلة</th>
-                            <th>الحالة</th>
-                            <th class="table-hide-mobile">التاريخ المتوقع</th>
-                            <th>الخطورة</th>
-                            <th>الصورة</th>
-                            <th>الإجراءات</th>
+                            <th class="table-hide-mobile">Request #</th>
+                            <th>Customer</th>
+                            <th class="table-hide-mobile">Phone</th>
+                            <th>Device</th>
+                            <th>Problem</th>
+                            <th>Status</th>
+                            <th class="table-hide-mobile">Expected Date</th>
+                            <th>Severity</th>
+                            <th>Image</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody id="hikvisionRequestsTableBody">
@@ -10815,19 +10956,19 @@ class AdminManager {
 
             <!-- Statistics Section -->
             <div class="hikvision-stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
-                <div class="stat-card" style="background: linear-gradient(135deg, #A57F0F 0%, #8A5A0C 100%); padding: 1.5rem; border-radius: 12px; color: white;">
+                <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); padding: 1.5rem; border-radius: 12px; color: white;">
                     <div style="font-size: 2.5rem; font-weight: bold;">${stats.total}</div>
                     <div style="font-size: 0.875rem; opacity: 0.9;">إجمالي طلبات Hikvision</div>
                 </div>
-                <div class="stat-card" style="background: linear-gradient(135deg, #063D7D 0%, #04264D 100%); padding: 1.5rem; border-radius: 12px; color: white;">
+                <div class="stat-card" style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); padding: 1.5rem; border-radius: 12px; color: white;">
                     <div style="font-size: 2.5rem; font-weight: bold;">${stats.pending}</div>
                     <div style="font-size: 0.875rem; opacity: 0.9;">قيد الانتظار</div>
                 </div>
-                <div class="stat-card" style="background: linear-gradient(135deg, #15803D 0%, #14532D 100%); padding: 1.5rem; border-radius: 12px; color: white;">
+                <div class="stat-card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 1.5rem; border-radius: 12px; color: white;">
                     <div style="font-size: 2.5rem; font-weight: bold;">${stats.completed}</div>
                     <div style="font-size: 0.875rem; opacity: 0.9;">مكتملة</div>
                 </div>
-                <div class="stat-card" style="background: linear-gradient(135deg, #C9A227 0%, #A5841C 100%); padding: 1.5rem; border-radius: 12px; color: white;">
+                <div class="stat-card" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); padding: 1.5rem; border-radius: 12px; color: white;">
                     <div style="font-size: 2.5rem; font-weight: bold;">${stats.completionRate}%</div>
                     <div style="font-size: 0.875rem; opacity: 0.9;">نسبة الإنجاز</div>
                 </div>
@@ -10836,23 +10977,23 @@ class AdminManager {
             <!-- Charts Section -->
             <div class="hikvision-charts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
                 <div class="glass-card" style="padding: 1.5rem;">
-                    <h3 style="margin-bottom: 1rem; color: #A57F0F;">📊 توزيع الموديلات</h3>
+                    <h3 style="margin-bottom: 1rem; color: #f59e0b;">📊 توزيع الموديلات</h3>
                     <canvas id="hikvisionModelChart" height="200"></canvas>
                 </div>
                 <div class="glass-card" style="padding: 1.5rem;">
-                    <h3 style="margin-bottom: 1rem; color: #A57F0F;">📈 الحالات</h3>
+                    <h3 style="margin-bottom: 1rem; color: #f59e0b;">📈 الحالات</h3>
                     <canvas id="hikvisionStatusChart" height="200"></canvas>
                 </div>
             </div>
 
             <!-- Most Requested Models -->
             <div class="glass-card" style="padding: 1.5rem; margin-bottom: 2rem;">
-                <h3 style="margin-bottom: 1rem; color: #A57F0F;">🔥 أكثر الموديلات طلباً</h3>
+                <h3 style="margin-bottom: 1rem; color: #f59e0b;">🔥 أكثر الموديلات طلباً</h3>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
                     ${stats.topModels.map((model, index) => `
-                        <div style="background: rgba(165, 127, 15, 0.1); padding: 1rem; border-radius: 8px; border: 1px solid rgba(165, 127, 15, 0.3);">
+                        <div style="background: rgba(245, 158, 11, 0.1); padding: 1rem; border-radius: 8px; border: 1px solid rgba(245, 158, 11, 0.3);">
                             <div style="font-size: 0.875rem; color: #94a3b8;">#${index + 1}</div>
-                            <div style="font-weight: 600; color: #A57F0F;">${model.name}</div>
+                            <div style="font-weight: 600; color: #f59e0b;">${model.name}</div>
                             <div style="font-size: 1.5rem; font-weight: bold; color: white;">${model.count}</div>
                         </div>
                     `).join('')}
@@ -10908,11 +11049,11 @@ class AdminManager {
                     datasets: [{
                         data: stats.topModels.map(m => m.count),
                         backgroundColor: [
-                            '#A57F0F',
-                            '#063D7D',
-                            '#15803D',
-                            '#C9A227',
-                            '#B91C1C'
+                            '#f59e0b',
+                            '#3b82f6',
+                            '#10b981',
+                            '#8b5cf6',
+                            '#ef4444'
                         ]
                     }]
                 },
@@ -10949,7 +11090,7 @@ class AdminManager {
                     datasets: [{
                         label: 'عدد الطلبات',
                         data: Object.values(statusCounts),
-                        backgroundColor: '#A57F0F'
+                        backgroundColor: '#f59e0b'
                     }]
                 },
                 options: {
@@ -11028,7 +11169,7 @@ class AdminManager {
                 <td>
                     <div style="font-weight: 600;">${request.laptopBrand || ''}</div>
                     <div style="font-size: 0.875rem; color: #94a3b8;">${request.laptopModel || ''}</div>
-                    ${request.serialNumber ? `<div style="font-size: 0.75rem; color: #A57F0F;" dir="ltr">SN: ${request.serialNumber}</div>` : ''}
+                    ${request.serialNumber ? `<div style="font-size: 0.75rem; color: #f59e0b;" dir="ltr">SN: ${request.serialNumber}</div>` : ''}
                 </td>
                 <td>
                     <div style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${request.problemDescription}">
@@ -11037,11 +11178,11 @@ class AdminManager {
                 </td>
                 <td>
                     <select class="form-select" style="padding: 0.25rem; font-size: 0.8rem; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(0, 0, 0, 0.1);" onchange="adminManager.updateRequestStatus(${request.id}, this.value)">
-                        <option value="Received" ${request.status === 'Received' ? 'selected' : ''} style="background-color: rgba(6, 61, 125, 0.9); color: white;">تم الاستلام</option>
-                        <option value="Waiting Inspection" ${request.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color: rgba(165, 127, 15, 0.9); color: white;">بانتظار الفحص</option>
-                        <option value="Under Maintenance" ${request.status === 'Under Maintenance' ? 'selected' : ''} style="background-color: rgba(201, 162, 39, 0.9); color: white;">قيد الصيانة</option>
-                        <option value="Waiting Parts" ${request.status === 'Waiting Parts' ? 'selected' : ''} style="background-color: rgba(185, 28, 28, 0.9); color: white;">بانتظار قطع الغيار</option>
-                        <option value="Ready" ${request.status === 'Ready' ? 'selected' : ''} style="background-color: rgba(21, 128, 61, 0.9); color: white;">جاهز للتسليم</option>
+                        <option value="Received" ${request.status === 'Received' ? 'selected' : ''} style="background-color: rgba(59, 130, 246, 0.9); color: white;">تم الاستلام</option>
+                        <option value="Waiting Inspection" ${request.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color: rgba(245, 158, 11, 0.9); color: white;">بانتظار الفحص</option>
+                        <option value="Under Maintenance" ${request.status === 'Under Maintenance' ? 'selected' : ''} style="background-color: rgba(139, 92, 246, 0.9); color: white;">قيد الصيانة</option>
+                        <option value="Waiting Parts" ${request.status === 'Waiting Parts' ? 'selected' : ''} style="background-color: rgba(239, 68, 68, 0.9); color: white;">بانتظار قطع الغيار</option>
+                        <option value="Ready" ${request.status === 'Ready' ? 'selected' : ''} style="background-color: rgba(16, 185, 129, 0.9); color: white;">جاهز للتسليم</option>
                         <option value="Delivered" ${request.status === 'Delivered' ? 'selected' : ''} style="background-color: rgba(107, 114, 128, 0.9); color: white;">تم التسليم للعميل</option>
                     </select>
                 </td>
@@ -11085,7 +11226,7 @@ class AdminManager {
         modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); display: flex; justify-content: center; align-items: center; z-index: 10000;';
         modal.innerHTML = `
             <div class="glass-card" style="max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto; padding: 2rem;">
-                <h2 style="color: #A57F0F; margin-bottom: 1.5rem;">تفاصيل طلب Hikvision #${request.requestNumber}</h2>
+                <h2 style="color: #f59e0b; margin-bottom: 1.5rem;">تفاصيل طلب Hikvision #${request.requestNumber}</h2>
                 <div style="display: grid; gap: 1rem;">
                     <div><strong>الاسم:</strong> ${request.fullName}</div>
                     <div><strong>رقم الهاتف:</strong> ${request.phone}</div>
@@ -11103,7 +11244,7 @@ class AdminManager {
                         <div>
                             <strong>صورة الجهاز:</strong>
                             <div style="margin-top: 0.5rem;">
-                                <img src="${request.deviceImage}" style="max-width: 100%; max-height: 300px; border-radius: 8px; border: 2px solid #A57F0F;">
+                                <img src="${request.deviceImage}" style="max-width: 100%; max-height: 300px; border-radius: 8px; border: 2px solid #f59e0b;">
                             </div>
                         </div>
                     ` : ''}
@@ -11119,7 +11260,7 @@ class AdminManager {
         modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); display: flex; justify-content: center; align-items: center; z-index: 10000;';
         modal.innerHTML = `
             <div style="max-width: 90%; max-height: 90%;">
-                <img src="${imageSrc}" style="max-width: 100%; max-height: 90vh; border-radius: 8px; border: 2px solid #A57F0F;">
+                <img src="${imageSrc}" style="max-width: 100%; max-height: 90vh; border-radius: 8px; border: 2px solid #f59e0b;">
                 <button class="btn btn-danger" style="position: absolute; top: 20px; right: 20px; padding: 0.5rem 1rem;" onclick="this.closest('div[style*=fixed]').remove()">إغلاق</button>
             </div>
         `;
