@@ -1231,6 +1231,12 @@ class AdminManager {
     /**
      * Toggle notification dropdown
      */
+    // Open the matching data section from the total notification dropdown
+    openRequestsFromBell(section) {
+        this.closeAllDropdowns();
+        this.switchSection(section);
+    }
+
     toggleNotificationDropdown(type) {
         // Map 'all' to 'total' for dropdown ID
         const dropdownType = type === 'all' ? 'total' : type;
@@ -1456,7 +1462,7 @@ class AdminManager {
                 <div style="display: flex; flex-direction: column; gap: 0.5rem;">
                     <!-- Normal Requests -->
                     <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05)); border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.2); transition: all 0.2s ease; cursor: pointer;"
-                         onclick="adminManager.showTodayRequestsSection()">
+                         onclick="adminManager.openRequestsFromBell('requests')">
                         <div style="background: linear-gradient(135deg, #10b981, #059669); border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);">
                             <i class="fas fa-laptop" style="color: white; font-size: 1rem;"></i>
                         </div>
@@ -1469,7 +1475,7 @@ class AdminManager {
 
                     <!-- Bulk Requests -->
                     <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.05)); border-radius: 8px; border: 1px solid rgba(245, 158, 11, 0.2); transition: all 0.2s ease; cursor: pointer;"
-                         onclick="adminManager.showTodayRequestsSection()">
+                         onclick="adminManager.openRequestsFromBell('bulk-requests')">
                         <div style="background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);">
                             <i class="fas fa-boxes" style="color: white; font-size: 1rem;"></i>
                         </div>
@@ -1482,7 +1488,7 @@ class AdminManager {
 
                     <!-- Company Requests -->
                     <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.05)); border-radius: 8px; border: 1px solid rgba(139, 92, 246, 0.2); transition: all 0.2s ease; cursor: pointer;"
-                         onclick="adminManager.showTodayRequestsSection()">
+                         onclick="adminManager.openRequestsFromBell('company-requests')">
                         <div style="background: linear-gradient(135deg, #8b5cf6, #7c3aed); border-radius: 8px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);">
                             <i class="fas fa-building" style="color: white; font-size: 1rem;"></i>
                         </div>

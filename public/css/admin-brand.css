@@ -346,3 +346,11 @@ html body .status-badge.status-status-received,html body .status-badge.status-st
  .bulk-actions-row .btn i{font-size:13px}
  .bulk-actions-row .bulk-act-delete{flex:1 1 100%;margin-right:0;background:#9B2C24;border-color:#9B2C24;color:#fff;font-weight:700}
 }
+
+/* Small screens: the advanced-statistics grids and the trash table must fit the column */
+@media (max-width:480px){
+  #mainContent div[style*="minmax(350px"]{grid-template-columns:1fr!important}
+  #mainContent .glass-card{width:100%!important;max-width:100%!important;min-width:0!important}
+  #trashContainer table{width:100%!important;min-width:0!important;table-layout:fixed!important}
+  #trashContainer table th,#trashContainer table td{white-space:normal!important;word-break:break-word!important;font-size:.72rem!important;padding:.35rem .25rem!important}
+}
