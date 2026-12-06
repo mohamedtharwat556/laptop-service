@@ -3635,7 +3635,7 @@ class AdminManager {
                                 
                                 <!-- Bulk Request Actions -->
                                 <div class="bulk-actions-row">
-                                    <button class="btn btn-success" style="padding: 0.5rem 1rem; font-size: 0.875rem; background: linear-gradient(135deg, #10b981, #059669); border: none;"
+                                    <button class="btn btn-success" style="background: linear-gradient(135deg, #10b981, #059669); border: none;"
                                             onclick="adminManager.downloadBulkRequestDevicesToExcel(${bulkRequest.id})" title="تحميل Excel للأجهزة">
                                         <i class="fas fa-file-excel"></i> تحميل Excel
                                     </button>
