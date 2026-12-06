@@ -3624,12 +3624,12 @@ class AdminManager {
                                             <label class="bdev-field">
                                                 <span class="bdev-label">الحالة</span>
                                                 <select class="bdev-input bdev-select" title="تغيير حالة الجهاز" onchange="adminManager.updateDeviceStatus(${bulkRequest.id}, ${device.id}, this.value)">
-                                                    <option value="Received" ${device.status === 'Received' ? 'selected' : ''}>تم الاستلام</option>
-                                                    <option value="Waiting Inspection" ${device.status === 'Waiting Inspection' ? 'selected' : ''}>بانتظار الفحص</option>
-                                                    <option value="Under Maintenance" ${device.status === 'Under Maintenance' ? 'selected' : ''}>قيد الصيانة</option>
-                                                    <option value="Waiting Parts" ${device.status === 'Waiting Parts' ? 'selected' : ''}>بانتظار قطع الغيار</option>
-                                                    <option value="Ready" ${device.status === 'Ready' ? 'selected' : ''}>جاهز للتسليم</option>
-                                                    <option value="Delivered" ${device.status === 'Delivered' ? 'selected' : ''}>تم التسليم</option>
+                                                    <option value="Received" ${device.status === 'Received' ? 'selected' : ''} style="background-color:#EAF1FA; color:#0B3D77;">تم الاستلام</option>
+                                                    <option value="Waiting Inspection" ${device.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color:#FBF3ED; color:#7A4A0A;">بانتظار الفحص</option>
+                                                    <option value="Under Maintenance" ${device.status === 'Under Maintenance' ? 'selected' : ''} style="background-color:#E7F4F6; color:#0B5F6E;">قيد الصيانة</option>
+                                                    <option value="Waiting Parts" ${device.status === 'Waiting Parts' ? 'selected' : ''} style="background-color:#FBF0E4; color:#7A3F10;">بانتظار قطع الغيار</option>
+                                                    <option value="Ready" ${device.status === 'Ready' ? 'selected' : ''} style="background-color:#E9F6EE; color:#12603A;">جاهز للتسليم</option>
+                                                    <option value="Delivered" ${device.status === 'Delivered' ? 'selected' : ''} style="background-color:#EDF4EF; color:#14532D;">تم التسليم</option>
                                                 </select>
                                             </label>
                                         </div>
@@ -3817,12 +3817,12 @@ class AdminManager {
                 <div class="form-group">
                     <label class="form-label">الحالة</label>
                     <select class="form-input" name="status">
-                        <option value="Received" ${device.status === 'Received' ? 'selected' : ''}>تم الاستلام</option>
-                        <option value="Waiting Inspection" ${device.status === 'Waiting Inspection' ? 'selected' : ''}>بانتظار الفحص</option>
-                        <option value="Under Maintenance" ${device.status === 'Under Maintenance' ? 'selected' : ''}>قيد الصيانة</option>
-                        <option value="Waiting Parts" ${device.status === 'Waiting Parts' ? 'selected' : ''}>بانتظار قطع الغيار</option>
-                        <option value="Ready" ${device.status === 'Ready' ? 'selected' : ''}>جاهز للتسليم</option>
-                        <option value="Delivered" ${device.status === 'Delivered' ? 'selected' : ''}>تم التسليم</option>
+                        <option value="Received" ${device.status === 'Received' ? 'selected' : ''} style="background-color:#EAF1FA; color:#0B3D77;">تم الاستلام</option>
+                        <option value="Waiting Inspection" ${device.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color:#FBF3ED; color:#7A4A0A;">بانتظار الفحص</option>
+                        <option value="Under Maintenance" ${device.status === 'Under Maintenance' ? 'selected' : ''} style="background-color:#E7F4F6; color:#0B5F6E;">قيد الصيانة</option>
+                        <option value="Waiting Parts" ${device.status === 'Waiting Parts' ? 'selected' : ''} style="background-color:#FBF0E4; color:#7A3F10;">بانتظار قطع الغيار</option>
+                        <option value="Ready" ${device.status === 'Ready' ? 'selected' : ''} style="background-color:#E9F6EE; color:#12603A;">جاهز للتسليم</option>
+                        <option value="Delivered" ${device.status === 'Delivered' ? 'selected' : ''} style="background-color:#EDF4EF; color:#14532D;">تم التسليم</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -4786,12 +4786,12 @@ class AdminManager {
                                 <td style="padding: 0.5rem; font-size: 0.8rem; color: #94a3b8;" dir="ltr">${companyRequest.serial_number || companyRequest.serialNumber || '—'}</td>
                                 <td style="padding: 0.5rem;">
                                     <select class="form-select" style="padding: 0.2rem; font-size: 0.75rem; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(0, 0, 0, 0.1); min-width: 100px;" onchange="adminManager.updateCompanyRequestStatus(${companyRequest.id}, this.value)">
-                                        <option value="Received" ${companyRequest.status === 'Received' ? 'selected' : ''} style="background-color: rgba(59, 130, 246, 0.9); color: white;">تم الاستلام</option>
-                                        <option value="Waiting Inspection" ${companyRequest.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color: rgba(245, 158, 11, 0.9); color: white;">بانتظار الفحص</option>
-                                        <option value="Under Maintenance" ${companyRequest.status === 'Under Maintenance' ? 'selected' : ''} style="background-color: rgba(139, 92, 246, 0.9); color: white;">قيد الصيانة</option>
-                                        <option value="Waiting Parts" ${companyRequest.status === 'Waiting Parts' ? 'selected' : ''} style="background-color: rgba(239, 68, 68, 0.9); color: white;">بانتظار قطع الغيار</option>
-                                        <option value="Ready" ${companyRequest.status === 'Ready' ? 'selected' : ''} style="background-color: rgba(16, 185, 129, 0.9); color: white;">جاهز للتسليم</option>
-                                        <option value="Delivered" ${companyRequest.status === 'Delivered' ? 'selected' : ''} style="background-color: rgba(107, 114, 128, 0.9); color: white;">تم التسليم للعميل</option>
+                                        <option value="Received" ${companyRequest.status === 'Received' ? 'selected' : ''} style="background-color:#EAF1FA; color:#0B3D77;">تم الاستلام</option>
+                                        <option value="Waiting Inspection" ${companyRequest.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color:#FBF3ED; color:#7A4A0A;">بانتظار الفحص</option>
+                                        <option value="Under Maintenance" ${companyRequest.status === 'Under Maintenance' ? 'selected' : ''} style="background-color:#E7F4F6; color:#0B5F6E;">قيد الصيانة</option>
+                                        <option value="Waiting Parts" ${companyRequest.status === 'Waiting Parts' ? 'selected' : ''} style="background-color:#FBF0E4; color:#7A3F10;">بانتظار قطع الغيار</option>
+                                        <option value="Ready" ${companyRequest.status === 'Ready' ? 'selected' : ''} style="background-color:#E9F6EE; color:#12603A;">جاهز للتسليم</option>
+                                        <option value="Delivered" ${companyRequest.status === 'Delivered' ? 'selected' : ''} style="background-color:#EDF4EF; color:#14532D;">تم التسليم للعميل</option>
                                     </select>
                                 </td>
                                 <td style="padding: 0.5rem;"><span class="priority-badge ${this.getPriorityClass(companyRequest.priority)}" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">${this.translatePriority(companyRequest.priority)}</span></td>
@@ -5382,12 +5382,12 @@ class AdminManager {
                         <div class="form-group">
                             <label class="form-label">تحديث الحالة</label>
                             <select class="form-select" name="status">
-                                <option value="Received" ${companyRequest.status === 'Received' ? 'selected' : ''}>تم الاستلام</option>
-                                <option value="Waiting Inspection" ${companyRequest.status === 'Waiting Inspection' ? 'selected' : ''}>بانتظار الفحص</option>
-                                <option value="Under Maintenance" ${companyRequest.status === 'Under Maintenance' ? 'selected' : ''}>قيد الصيانة</option>
-                                <option value="Waiting Parts" ${companyRequest.status === 'Waiting Parts' ? 'selected' : ''}>بانتظار قطع الغيار</option>
-                                <option value="Ready" ${companyRequest.status === 'Ready' ? 'selected' : ''}>جاهز للتسليم</option>
-                                <option value="Delivered" ${companyRequest.status === 'Delivered' ? 'selected' : ''}>تم التسليم للعميل</option>
+                                <option value="Received" ${companyRequest.status === 'Received' ? 'selected' : ''} style="background-color:#EAF1FA; color:#0B3D77;">تم الاستلام</option>
+                                <option value="Waiting Inspection" ${companyRequest.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color:#FBF3ED; color:#7A4A0A;">بانتظار الفحص</option>
+                                <option value="Under Maintenance" ${companyRequest.status === 'Under Maintenance' ? 'selected' : ''} style="background-color:#E7F4F6; color:#0B5F6E;">قيد الصيانة</option>
+                                <option value="Waiting Parts" ${companyRequest.status === 'Waiting Parts' ? 'selected' : ''} style="background-color:#FBF0E4; color:#7A3F10;">بانتظار قطع الغيار</option>
+                                <option value="Ready" ${companyRequest.status === 'Ready' ? 'selected' : ''} style="background-color:#E9F6EE; color:#12603A;">جاهز للتسليم</option>
+                                <option value="Delivered" ${companyRequest.status === 'Delivered' ? 'selected' : ''} style="background-color:#EDF4EF; color:#14532D;">تم التسليم للعميل</option>
                             </select>
                         </div>
                         <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> حفظ التغييرات</button>
@@ -5809,12 +5809,12 @@ class AdminManager {
                                                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                                                     <span class="status-badge ${this.getStatusClass(device.status)}" style="font-size: 0.8rem; padding: 0.25rem 0.5rem;">${this.translateStatus(device.status)}</span>
                                                     <select class="form-select" style="padding: 0.25rem; font-size: 0.8rem; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(0, 0, 0, 0.1); width: auto;" onchange="adminManager.updateDeviceStatus(${bulkRequestId}, ${device.id}, this.value)">
-                                                        <option value="Received" ${device.status === 'Received' ? 'selected' : ''} style="background-color: rgba(59, 130, 246, 0.9); color: white;">تم الاستلام</option>
-                                                        <option value="Waiting Inspection" ${device.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color: rgba(245, 158, 11, 0.9); color: white;">بانتظار الفحص</option>
-                                                        <option value="Under Maintenance" ${device.status === 'Under Maintenance' ? 'selected' : ''} style="background-color: rgba(139, 92, 246, 0.9); color: white;">قيد الصيانة</option>
-                                                        <option value="Waiting Parts" ${device.status === 'Waiting Parts' ? 'selected' : ''} style="background-color: rgba(239, 68, 68, 0.9); color: white;">بانتظار قطع الغيار</option>
-                                                        <option value="Ready" ${device.status === 'Ready' ? 'selected' : ''} style="background-color: rgba(16, 185, 129, 0.9); color: white;">جاهز للتسليم</option>
-                                                        <option value="Delivered" ${device.status === 'Delivered' ? 'selected' : ''} style="background-color: rgba(107, 114, 128, 0.9); color: white;">تم التسليم للعميل</option>
+                                                        <option value="Received" ${device.status === 'Received' ? 'selected' : ''} style="background-color:#EAF1FA; color:#0B3D77;">تم الاستلام</option>
+                                                        <option value="Waiting Inspection" ${device.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color:#FBF3ED; color:#7A4A0A;">بانتظار الفحص</option>
+                                                        <option value="Under Maintenance" ${device.status === 'Under Maintenance' ? 'selected' : ''} style="background-color:#E7F4F6; color:#0B5F6E;">قيد الصيانة</option>
+                                                        <option value="Waiting Parts" ${device.status === 'Waiting Parts' ? 'selected' : ''} style="background-color:#FBF0E4; color:#7A3F10;">بانتظار قطع الغيار</option>
+                                                        <option value="Ready" ${device.status === 'Ready' ? 'selected' : ''} style="background-color:#E9F6EE; color:#12603A;">جاهز للتسليم</option>
+                                                        <option value="Delivered" ${device.status === 'Delivered' ? 'selected' : ''} style="background-color:#EDF4EF; color:#14532D;">تم التسليم للعميل</option>
                                                     </select>
                                                 </div>
                                             </td>
@@ -6224,12 +6224,12 @@ class AdminManager {
                         <div class="form-group">
                             <label class="form-label">حالة الطلب</label>
                             <select class="form-select" name="status">
-                                <option value="Received" ${device.status === 'Received' ? 'selected' : ''}>تم الاستلام</option>
-                                <option value="Waiting Inspection" ${device.status === 'Waiting Inspection' ? 'selected' : ''}>بانتظار الفحص</option>
-                                <option value="Under Maintenance" ${device.status === 'Under Maintenance' ? 'selected' : ''}>قيد الصيانة</option>
-                                <option value="Waiting Parts" ${device.status === 'Waiting Parts' ? 'selected' : ''}>بانتظار قطع الغيار</option>
-                                <option value="Ready" ${device.status === 'Ready' ? 'selected' : ''}>جاهز للتسليم</option>
-                                <option value="Delivered" ${device.status === 'Delivered' ? 'selected' : ''}>تم التسليم للعميل</option>
+                                <option value="Received" ${device.status === 'Received' ? 'selected' : ''} style="background-color:#EAF1FA; color:#0B3D77;">تم الاستلام</option>
+                                <option value="Waiting Inspection" ${device.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color:#FBF3ED; color:#7A4A0A;">بانتظار الفحص</option>
+                                <option value="Under Maintenance" ${device.status === 'Under Maintenance' ? 'selected' : ''} style="background-color:#E7F4F6; color:#0B5F6E;">قيد الصيانة</option>
+                                <option value="Waiting Parts" ${device.status === 'Waiting Parts' ? 'selected' : ''} style="background-color:#FBF0E4; color:#7A3F10;">بانتظار قطع الغيار</option>
+                                <option value="Ready" ${device.status === 'Ready' ? 'selected' : ''} style="background-color:#E9F6EE; color:#12603A;">جاهز للتسليم</option>
+                                <option value="Delivered" ${device.status === 'Delivered' ? 'selected' : ''} style="background-color:#EDF4EF; color:#14532D;">تم التسليم للعميل</option>
                             </select>
                         </div>
                         <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> حفظ التغييرات</button>
@@ -6485,12 +6485,12 @@ class AdminManager {
                     <div class="form-group">
                         <label class="form-label">تحديث الحالة</label>
                         <select class="form-select" name="status">
-                            <option value="Received" ${bulkRequest.status === 'Received' ? 'selected' : ''}>تم الاستلام</option>
-                            <option value="Waiting Inspection" ${bulkRequest.status === 'Waiting Inspection' ? 'selected' : ''}>بانتظار الفحص</option>
-                            <option value="Under Maintenance" ${bulkRequest.status === 'Under Maintenance' ? 'selected' : ''}>قيد الصيانة</option>
-                            <option value="Waiting Parts" ${bulkRequest.status === 'Waiting Parts' ? 'selected' : ''}>بانتظار قطع الغيار</option>
-                            <option value="Ready" ${bulkRequest.status === 'Ready' ? 'selected' : ''}>جاهز للتسليم</option>
-                            <option value="Delivered" ${bulkRequest.status === 'Delivered' ? 'selected' : ''}>تم التسليم للعميل</option>
+                            <option value="Received" ${bulkRequest.status === 'Received' ? 'selected' : ''} style="background-color:#EAF1FA; color:#0B3D77;">تم الاستلام</option>
+                            <option value="Waiting Inspection" ${bulkRequest.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color:#FBF3ED; color:#7A4A0A;">بانتظار الفحص</option>
+                            <option value="Under Maintenance" ${bulkRequest.status === 'Under Maintenance' ? 'selected' : ''} style="background-color:#E7F4F6; color:#0B5F6E;">قيد الصيانة</option>
+                            <option value="Waiting Parts" ${bulkRequest.status === 'Waiting Parts' ? 'selected' : ''} style="background-color:#FBF0E4; color:#7A3F10;">بانتظار قطع الغيار</option>
+                            <option value="Ready" ${bulkRequest.status === 'Ready' ? 'selected' : ''} style="background-color:#E9F6EE; color:#12603A;">جاهز للتسليم</option>
+                            <option value="Delivered" ${bulkRequest.status === 'Delivered' ? 'selected' : ''} style="background-color:#EDF4EF; color:#14532D;">تم التسليم للعميل</option>
                         </select>
                     </div>
                     <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> حفظ التغييرات</button>
@@ -6720,12 +6720,12 @@ class AdminManager {
                                 </td>
                                 <td>
                                     <select class="form-select" style="padding: 0.25rem; font-size: 0.8rem; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(0, 0, 0, 0.1);" onchange="adminManager.updateRequestStatus(${request.id}, this.value)">
-                                        <option value="Received" ${request.status === 'Received' ? 'selected' : ''} style="background-color: rgba(59, 130, 246, 0.9); color: white;">تم الاستلام</option>
-                                        <option value="Waiting Inspection" ${request.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color: rgba(245, 158, 11, 0.9); color: white;">بانتظار الفحص</option>
-                                        <option value="Under Maintenance" ${request.status === 'Under Maintenance' ? 'selected' : ''} style="background-color: rgba(139, 92, 246, 0.9); color: white;">قيد الصيانة</option>
-                                        <option value="Waiting Parts" ${request.status === 'Waiting Parts' ? 'selected' : ''} style="background-color: rgba(239, 68, 68, 0.9); color: white;">بانتظار قطع الغيار</option>
-                                        <option value="Ready" ${request.status === 'Ready' ? 'selected' : ''} style="background-color: rgba(16, 185, 129, 0.9); color: white;">جاهز للتسليم</option>
-                                        <option value="Delivered" ${request.status === 'Delivered' ? 'selected' : ''} style="background-color: rgba(107, 114, 128, 0.9); color: white;">تم التسليم للعميل</option>
+                                        <option value="Received" ${request.status === 'Received' ? 'selected' : ''} style="background-color:#EAF1FA; color:#0B3D77;">تم الاستلام</option>
+                                        <option value="Waiting Inspection" ${request.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color:#FBF3ED; color:#7A4A0A;">بانتظار الفحص</option>
+                                        <option value="Under Maintenance" ${request.status === 'Under Maintenance' ? 'selected' : ''} style="background-color:#E7F4F6; color:#0B5F6E;">قيد الصيانة</option>
+                                        <option value="Waiting Parts" ${request.status === 'Waiting Parts' ? 'selected' : ''} style="background-color:#FBF0E4; color:#7A3F10;">بانتظار قطع الغيار</option>
+                                        <option value="Ready" ${request.status === 'Ready' ? 'selected' : ''} style="background-color:#E9F6EE; color:#12603A;">جاهز للتسليم</option>
+                                        <option value="Delivered" ${request.status === 'Delivered' ? 'selected' : ''} style="background-color:#EDF4EF; color:#14532D;">تم التسليم للعميل</option>
                                     </select>
                                 </td>
                                 <td class="table-hide-mobile">${this.translatePriority(request.priority)}</td>
@@ -7839,12 +7839,12 @@ class AdminManager {
                     <div class="form-group">
                         <label class="form-label">تحديث الحالة</label>
                         <select class="form-select" name="status">
-                            <option value="Received" ${request.status === 'Received' ? 'selected' : ''}>تم الاستلام</option>
-                            <option value="Waiting Inspection" ${request.status === 'Waiting Inspection' ? 'selected' : ''}>بانتظار الفحص</option>
-                            <option value="Under Maintenance" ${request.status === 'Under Maintenance' ? 'selected' : ''}>قيد الصيانة</option>
-                            <option value="Waiting Parts" ${request.status === 'Waiting Parts' ? 'selected' : ''}>بانتظار قطع الغيار</option>
-                            <option value="Ready" ${request.status === 'Ready' ? 'selected' : ''}>جاهز للتسليم</option>
-                            <option value="Delivered" ${request.status === 'Delivered' ? 'selected' : ''}>تم التسليم للعميل</option>
+                            <option value="Received" ${request.status === 'Received' ? 'selected' : ''} style="background-color:#EAF1FA; color:#0B3D77;">تم الاستلام</option>
+                            <option value="Waiting Inspection" ${request.status === 'Waiting Inspection' ? 'selected' : ''} style="background-color:#FBF3ED; color:#7A4A0A;">بانتظار الفحص</option>
+                            <option value="Under Maintenance" ${request.status === 'Under Maintenance' ? 'selected' : ''} style="background-color:#E7F4F6; color:#0B5F6E;">قيد الصيانة</option>
+                            <option value="Waiting Parts" ${request.status === 'Waiting Parts' ? 'selected' : ''} style="background-color:#FBF0E4; color:#7A3F10;">بانتظار قطع الغيار</option>
+                            <option value="Ready" ${request.status === 'Ready' ? 'selected' : ''} style="background-color:#E9F6EE; color:#12603A;">جاهز للتسليم</option>
+                            <option value="Delivered" ${request.status === 'Delivered' ? 'selected' : ''} style="background-color:#EDF4EF; color:#14532D;">تم التسليم للعميل</option>
                         </select>
                     </div>
                     <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> حفظ التغييرات</button>
