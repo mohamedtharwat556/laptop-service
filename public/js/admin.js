@@ -33,6 +33,7 @@ class AdminManager {
         this.selectedSearchResults = new Set(); // Track selected search results for editing
         this.openBulkAccordions = new Set(); // Track which bulk accordions are open
         this.currentTodayTab = 'all'; // Track current tab in today's requests
+        this.staffRequests = { pending: [], rejected: [], error: '' }; // Self-registrations waiting for the owner
     }
 
     /**
@@ -434,8 +435,18 @@ class AdminManager {
     canAccessSection(section) {
         if (!this.userRole) return false;
 
+        // إدارة المستخدمين and everything behind it belongs to the one account
+        // that approves registrations. Hiding it here mirrors the server rule.
+        if (section === 'users') {
+            return this.isApprover();
+        }
+
+        if (this.isApprover()) {
+            // Admin2026 can access everything
+            return true;
+        }
+
         if (this.userRole === 'admin') {
-            // Admin can access everything
             return true;
         }
 
@@ -449,7 +460,48 @@ class AdminManager {
             return section === 'hikvision-requests';
         }
 
+        // Approved staff work inside their own job. Each role lists the
+        // sections it needs and nothing else.
+        const scoped = {
+            receiver: ['dashboard', 'today-requests', 'requests', 'bulk-requests', 'company-requests'],
+            technician: ['dashboard', 'today-requests', 'requests', 'bulk-requests', 'company-requests', 'critical-orders'],
+            delivery: ['dashboard', 'today-requests', 'requests', 'bulk-requests', 'company-requests']
+        };
+        if (scoped[this.userRole]) {
+            return scoped[this.userRole].indexOf(section) !== -1;
+        }
+
         return false;
+    }
+
+    /**
+     * Only Admin2026 approves staff registrations. The server enforces the same
+     * rule, so this only decides what is shown.
+     */
+    isApprover() {
+        return !!(this.currentUser && this.currentUser.username === 'Admin2026');
+    }
+
+    roleLabel(role) {
+        const labels = {
+            admin: 'مدير',
+            receiver: 'استلام',
+            technician: 'فني صيانة',
+            delivery: 'تسليم',
+            company: 'شركات',
+            staff: 'موظف',
+            super_admin: 'مدير عام'
+        };
+        return labels[role] || 'مستخدم';
+    }
+
+    escapeHtml(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
 
     /**
@@ -467,7 +519,10 @@ class AdminManager {
             const roleNames = {
                 'admin': 'مسؤول رئيسي',
                 'company': 'مسؤول شركات',
-                'staff': 'موظف'
+                'staff': 'موظف',
+                'receiver': 'استلام',
+                'technician': 'فني صيانة',
+                'delivery': 'تسليم'
             };
             userRole.textContent = `(${roleNames[this.userRole] || this.userRole})`;
         }
@@ -487,25 +542,7 @@ class AdminManager {
             if (!link) return;
 
             const section = link.dataset.section;
-
-            if (this.userRole === 'hikvision') {
-                // Hikvision: only show Hikvision section
-                if (section === 'hikvision-requests') {
-                    item.style.display = 'block';
-                } else {
-                    item.style.display = 'none';
-                }
-            } else if (this.userRole === 'company') {
-                // Company: hide Hikvision section
-                if (section === 'hikvision-requests') {
-                    item.style.display = 'none';
-                } else {
-                    item.style.display = 'block';
-                }
-            } else {
-                // Admin: show everything
-                item.style.display = 'block';
-            }
+            item.style.display = this.canAccessSection(section) ? 'block' : 'none';
         });
     }
 
@@ -2794,14 +2831,198 @@ class AdminManager {
     }
 
     /**
+     * Load the self-registrations waiting for the owner. Only Admin2026 is
+     * allowed to see them, and the server refuses anyone else.
+     */
+    async loadStaffRequests() {
+        this.staffRequests = { pending: [], rejected: [], error: '' };
+        if (!this.isApprover()) return;
+        try {
+            const response = await fetch('/api/staff/requests');
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                this.staffRequests.error = data.message || 'تعذر تحميل طلبات الحسابات';
+                return;
+            }
+            this.staffRequests = {
+                pending: data.pending || [],
+                rejected: data.rejected || [],
+                error: ''
+            };
+        } catch (error) {
+            this.staffRequests.error = 'تعذر الاتصال بالسيرفر';
+        }
+    }
+
+    /**
+     * The approval queue: who asked, what username, when, and the two buttons.
+     */
+    renderStaffRequests() {
+        if (!this.isApprover()) return '';
+
+        const requests = this.staffRequests || { pending: [], rejected: [], error: '' };
+
+        if (requests.error) {
+            return `
+                <div style="border:1px solid #FECACA; background:#FEF2F2; color:#B91C1C; border-radius:12px; padding:1rem; margin-bottom:1.5rem;">
+                    <i class="fas fa-exclamation-circle"></i> ${this.escapeHtml(requests.error)}
+                </div>
+            `;
+        }
+
+        const roleOptions = [
+            { value: 'receiver', label: 'استلام' },
+            { value: 'technician', label: 'فني صيانة' },
+            { value: 'delivery', label: 'تسليم' },
+            { value: 'admin', label: 'مدير' },
+            { value: 'company', label: 'شركات' }
+        ];
+
+        const pendingCards = requests.pending.map(request => `
+            <article class="staff-request-card" style="border:1px solid #E2E8F0; border-radius:12px; padding:1rem; background:#FFFFFF; display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; justify-content:space-between;">
+                <div style="flex:1 1 220px; min-width:0;">
+                    <div style="font-weight:700; color:#04264D; font-size:1rem; word-break:break-word;">${this.escapeHtml(request.name)}</div>
+                    <div style="color:#475569; font-size:0.9rem; margin-top:0.25rem; word-break:break-word;">
+                        <i class="fas fa-user" style="color:#94a3b8;"></i> ${this.escapeHtml(request.username)}
+                        ${request.phone ? `<span style="margin:0 0.5rem; color:#CBD5E1;">|</span><i class="fas fa-phone" style="color:#94a3b8;"></i> ${this.escapeHtml(request.phone)}` : ''}
+                    </div>
+                    <div style="color:#64748b; font-size:0.8rem; margin-top:0.35rem;">
+                        <i class="fas fa-clock" style="color:#94a3b8;"></i>
+                        طلب في ${this.formatRequestDate(request.requestedAt)}
+                    </div>
+                </div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; width:100%; max-width:100%;">
+                    <select id="staffRole-${request.id}" class="form-select" aria-label="صلاحية الحساب" style="flex:1 1 130px; min-width:130px; min-height:44px;">
+                        ${roleOptions.map(option => `<option value="${option.value}">${option.label}</option>`).join('')}
+                    </select>
+                    <button class="btn btn-success" style="min-height:44px; padding:0.6rem 1rem; white-space:nowrap;" onclick="adminManager.approveStaff(${request.id})">
+                        <i class="fas fa-check"></i> قبول
+                    </button>
+                    <button class="btn btn-danger" style="min-height:44px; padding:0.6rem 1rem; white-space:nowrap;" onclick="adminManager.rejectStaff(${request.id})">
+                        <i class="fas fa-times"></i> رفض
+                    </button>
+                </div>
+            </article>
+        `).join('');
+
+        const rejectedCards = requests.rejected.map(request => `
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:space-between; align-items:center; border:1px solid #E2E8F0; border-radius:10px; padding:0.75rem 1rem; background:#F8FAFC;">
+                <div style="min-width:0; word-break:break-word;">
+                    <span style="font-weight:600; color:#334155;">${this.escapeHtml(request.name)}</span>
+                    <span style="color:#64748b; font-size:0.85rem;"> — ${this.escapeHtml(request.username)}</span>
+                </div>
+                <span style="background:#FEE2E2; color:#B91C1C; border-radius:999px; padding:0.2rem 0.7rem; font-size:0.8rem; font-weight:600;">مرفوض</span>
+            </div>
+        `).join('');
+
+        return `
+            <div style="border:1px solid #CBD5E1; border-radius:14px; padding:1rem; margin-bottom:1.75rem; background:#F5F8FC;">
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; justify-content:space-between; margin-bottom:1rem;">
+                    <h3 style="margin:0; color:#063D7D; font-size:1.05rem;">
+                        <i class="fas fa-user-clock" style="color:#C9A227;"></i>
+                        طلبات حسابات جديدة
+                        ${requests.pending.length ? `<span style="background:#C9A227; color:#04264D; border-radius:999px; padding:0.1rem 0.6rem; font-size:0.8rem; font-weight:700; margin-inline-start:0.35rem;">${requests.pending.length}</span>` : ''}
+                    </h3>
+                </div>
+                ${requests.pending.length
+                    ? `<div style="display:grid; gap:0.75rem;">${pendingCards}</div>`
+                    : `<p style="margin:0; color:#64748b;">مفيش طلبات جديدة مستنية.</p>`}
+                ${requests.rejected.length ? `
+                    <div style="margin-top:1.25rem;">
+                        <div style="color:#64748b; font-size:0.85rem; font-weight:600; margin-bottom:0.5rem;">طلبات مرفوضة</div>
+                        <div style="display:grid; gap:0.5rem;">${rejectedCards}</div>
+                    </div>
+                ` : ''}
+            </div>
+        `;
+    }
+
+    formatRequestDate(value) {
+        if (!value) return '—';
+        const date = new Date(value);
+        if (isNaN(date.getTime())) return '—';
+        try {
+            return date.toLocaleString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+        } catch (error) {
+            return date.toISOString().slice(0, 16).replace('T', ' ');
+        }
+    }
+
+    async approveStaff(id) {
+        const select = document.getElementById(`staffRole-${id}`);
+        const role = select ? select.value : '';
+        if (!role) {
+            toast.error('اختار الصلاحية الأول');
+            return;
+        }
+        if (!confirm('تقبل الطلب وتفعّل الحساب بالصلاحية دي؟')) return;
+
+        try {
+            const response = await fetch(`/api/staff/requests/${id}/approve`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ role })
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                toast.error(data.message || 'تعذر تفعيل الحساب');
+                return;
+            }
+            toast.success('تم تفعيل الحساب');
+            await this.renderUsers();
+        } catch (error) {
+            toast.error('تعذر الاتصال بالسيرفر، جرب تاني');
+        }
+    }
+
+    async rejectStaff(id) {
+        if (!confirm('ترفض الطلب؟ الحساب هيفضل مقفول.')) return;
+
+        try {
+            const response = await fetch(`/api/staff/requests/${id}/reject`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({})
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                toast.error(data.message || 'تعذر رفض الطلب');
+                return;
+            }
+            toast.success('تم رفض الطلب');
+            await this.renderUsers();
+        } catch (error) {
+            toast.error('تعذر الاتصال بالسيرفر، جرب تاني');
+        }
+    }
+
+    /**
      * Render users management
      */
-    renderUsers() {
+    async renderUsers() {
         const container = document.getElementById('usersContainer');
         if (!container) return;
 
+        // The section belongs to the one approver; anyone else gets nothing.
+        if (!this.isApprover()) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-lock"></i>
+                    <h3>مش متاح لحسابك</h3>
+                    <p>إدارة المستخدمين متاحة للمسؤول الرئيسي فقط.</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = `<div style="color:#64748b; padding:1rem;">جاري تحميل الحسابات...</div>`;
+        await this.loadStaffRequests();
+
+        const requestsBlock = this.renderStaffRequests();
+
         if (this.users.length === 0) {
             container.innerHTML = `
+                ${requestsBlock}
                 <div class="empty-state">
                     <i class="fas fa-users"></i>
                     <h3>لا يوجد مستخدمين</h3>
@@ -2815,6 +3036,7 @@ class AdminManager {
         }
 
         container.innerHTML = `
+            ${requestsBlock}
             <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
                 <button class="btn btn-primary" onclick="adminManager.showAddUserModal()">
                     <i class="fas fa-plus"></i> إضافة مستخدم جديد
@@ -2824,13 +3046,13 @@ class AdminManager {
                 ${this.users.map(user => `
                     <div class="glass-card user-card">
                         <div class="user-card-header">
-                            <div class="user-avatar">${(user.name || user.username || '؟').charAt(0).toUpperCase()}</div>
+                            <div class="user-avatar">${this.escapeHtml((user.name || user.username || '؟').charAt(0).toUpperCase())}</div>
                             <div class="user-info">
-                                <h4>${user.name || user.username || ''}</h4>
-                                <p>${user.email || user.username}</p>
+                                <h4>${this.escapeHtml(user.name || user.username || '')}</h4>
+                                <p>${this.escapeHtml(user.email || user.username)}</p>
                             </div>
-                            <span class="user-role user-role-${user.role}">
-                                ${user.role === 'admin' ? 'مدير' : user.role === 'super_admin' ? 'مدير عام' : 'مستخدم'}
+                            <span class="user-role user-role-${this.escapeHtml(user.role)}">
+                                ${this.roleLabel(user.role)}
                             </span>
                         </div>
                         <div class="user-actions">

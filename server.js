@@ -131,6 +131,10 @@ app.get('/api/staff-names', async (req, res) => {
 });
 
 // Use routes
+// Staff self-registration and the owner's approval queue. The router guards
+// its own routes: register is public, everything else is Admin2026 only.
+app.use('/api/staff', require('./routes/staff-accounts'));
+
 app.use('/api/users', requireStaff, usersRoutes);
 app.use('/api/requests', guardWrites, requestsRoutes);
 app.use('/api/products', publicReads, productsRoutes);
