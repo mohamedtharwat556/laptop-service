@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
 
 const SYSTEM_PROMPT = `أنت مساعد مركز YAS لصيانة اللابتوب في دمياط - الزرقا - المياسرة.
 اتكلم بنفس لغة الزائر. لو كتب عربي رد بعامية مصرية بسيطة ومهذبة. لو كتب بلغة تانية رد بلغته.
