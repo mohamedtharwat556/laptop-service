@@ -181,7 +181,8 @@ app.get('/api/search', requireStaff, async (req, res) => {
             status: r.status,
             priority: r.priority,
             createdAt: r.created_at,
-            cost: r.cost
+            cost: r.cost,
+            receivedDate: r.received_date || null
         }));
 
         // Filter bulk requests with device search
@@ -222,10 +223,16 @@ app.get('/api/search', requireStaff, async (req, res) => {
             priority: r.priority,
             totalCost: r.cost,
             createdAt: r.created_at,
+            receivedDate: (r.devices.find(d =>
+                (d.serial_number || '').toLowerCase().includes(searchTerm) ||
+                (d.laptop_brand || '').toLowerCase().includes(searchTerm) ||
+                (d.laptop_model || '').toLowerCase().includes(searchTerm)
+            ) || {}).received_date || null,
             devices: r.devices.map(d => ({
                 serialNumber: d.serial_number,
                 laptopBrand: d.laptop_brand,
-                laptopModel: d.laptop_model
+                laptopModel: d.laptop_model,
+                receivedDate: d.received_date || null
             }))
         }));
 
@@ -250,7 +257,8 @@ app.get('/api/search', requireStaff, async (req, res) => {
             status: r.status,
             priority: r.priority,
             createdAt: r.created_at,
-            cost: r.cost
+            cost: r.cost,
+            receivedDate: r.received_date || null
         }));
 
         console.log(`🔍 Search results: ${requests.length} normal, ${bulkRequests.length} bulk, ${companyRequests.length} company`);

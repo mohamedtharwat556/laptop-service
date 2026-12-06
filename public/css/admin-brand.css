@@ -335,3 +335,13 @@ html body .status-badge.status-status-received,html body .status-badge.status-st
 .bdev-cal{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:0 0 38px;border:1px solid #D8E0EC;border-radius:9px;background:#F3F7FC;color:#063D7D;cursor:pointer}
 .bdev-cal:hover{background:#E7EEF8;border-color:#B9C9DF}
 .bdev-date-native{position:absolute;bottom:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+
+/* bulk request action row: wraps so full Arabic labels stay readable */
+.bulk-actions-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.1)}
+.bulk-actions-row .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.bulk-actions-row .bulk-act-delete{margin-right:auto}
+@media (max-width:560px){
+ .bulk-actions-row{gap:8px}
+ .bulk-actions-row .btn{flex:1 1 calc(50% - 4px);min-height:44px;padding:10px 12px}
+ .bulk-actions-row .bulk-act-delete{flex:1 1 100%;margin-right:0;background:#9B2C24;border-color:#9B2C24;color:#fff;font-weight:700}
+}

@@ -3634,7 +3634,7 @@ class AdminManager {
                                 `;}).join('')}
                                 
                                 <!-- Bulk Request Actions -->
-                                <div style="display: flex; gap: 0.5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                                <div class="bulk-actions-row">
                                     <button class="btn btn-success" style="padding: 0.5rem 1rem; font-size: 0.875rem; background: linear-gradient(135deg, #10b981, #059669); border: none;"
                                             onclick="adminManager.downloadBulkRequestDevicesToExcel(${bulkRequest.id})" title="تحميل Excel للأجهزة">
                                         <i class="fas fa-file-excel"></i> تحميل Excel
@@ -3651,7 +3651,7 @@ class AdminManager {
                                             onclick="adminManager.convertBulkRequestToCompany(${bulkRequest.id})" title="تحويل لطلب موظفي شركة">
                                         <i class="fas fa-building"></i> تحويل لشركة
                                     </button>
-                                    <button class="btn btn-danger" style="padding: 0.5rem 1rem; font-size: 0.875rem; margin-right: auto;"
+                                    <button class="btn btn-danger bulk-act-delete" style="padding: 0.5rem 1rem; font-size: 0.875rem;"
                                             onclick="adminManager.deleteBulkRequest(${bulkRequest.id})">
                                         <i class="fas fa-trash"></i> حذف الطلب
                                     </button>
@@ -7112,6 +7112,7 @@ class AdminManager {
                             createdAt: req.createdAt,
                             cost: req.cost,
                             estimatedCompletionDate: req.estimatedCompletionDate || null,
+                            receivedDate: req.receivedDate || null,
                             matchedTerm: searchTerm,
                             isToday: isRequestToday
                         });
@@ -7147,6 +7148,7 @@ class AdminManager {
                             createdAt: req.createdAt,
                             cost: req.totalCost || 0,
                             estimatedCompletionDate: req.estimatedCompletionDate || null,
+                            receivedDate: req.receivedDate || null,
                             matchedTerm: searchTerm,
                             isToday: isRequestToday
                         });
@@ -7171,6 +7173,7 @@ class AdminManager {
                             createdAt: req.createdAt,
                             cost: req.cost,
                             estimatedCompletionDate: req.estimatedCompletionDate || null,
+                            receivedDate: req.receivedDate || null,
                             matchedTerm: searchTerm,
                             isToday: isRequestToday
                         });
@@ -7611,6 +7614,7 @@ class AdminManager {
                     'الموديل': result.laptopModel,
                     'الرقم التسلسلي': result.serialNumber || '',
                     'الحالة': this.translateStatus(result.status),
+                    'تاريخ استلام اللابتوب': result.receivedDate ? Utils.formatDate(result.receivedDate) : '',
                     'الأولوية': result.priority || 'متوسط',
                     'تاريخ الاستلام المتوقع': result.estimatedCompletionDate ? new Date(result.estimatedCompletionDate).toLocaleDateString('ar-EG') : '',
                     'التاريخ': new Date(result.createdAt).toLocaleDateString('ar-EG'),
@@ -7628,27 +7632,25 @@ class AdminManager {
             // Create worksheet
             const ws = XLSX.utils.json_to_sheet(excelData);
 
-            // Set column widths for better readability
-            const columnWidths = [
-                { wch: 12 }, // نوع الطلب
-                { wch: 18 }, // رقم الطلب
-                { wch: 25 }, // الاسم
-                { wch: 15 }, // الهاتف
-                { wch: 25 }, // البريد الإلكتروني
-                { wch: 20 }, // الماركة
-                { wch: 20 }, // الموديل
-                { wch: 25 }, // الرقم التسلسلي
-                { wch: 15 }, // الحالة
-                { wch: 12 }, // الأولوية
-                { wch: 15 }, // التاريخ
-                { wch: 12 }  // التكلفة
-            ];
-            
-            if (hasMatchedTerms) {
-                columnWidths.push({ wch: 15 }); // كلمة البحث
-            }
-            
-            ws['!cols'] = columnWidths;
+            // Set column widths from the actual header keys so they always line up
+            const widthByKey = {
+                'نوع الطلب': 12,
+                'رقم الطلب': 18,
+                'الاسم': 25,
+                'الهاتف': 15,
+                'البريد الإلكتروني': 25,
+                'الماركة': 20,
+                'الموديل': 20,
+                'الرقم التسلسلي': 25,
+                'الحالة': 15,
+                'تاريخ استلام اللابتوب': 18,
+                'الأولوية': 12,
+                'تاريخ الاستلام المتوقع': 18,
+                'التاريخ': 15,
+                'التكلفة': 12,
+                'كلمة البحث': 15
+            };
+            ws['!cols'] = Object.keys(excelData[0]).map(k => ({ wch: widthByKey[k] || 15 }));
 
             // Create workbook
             const wb = XLSX.utils.book_new();
