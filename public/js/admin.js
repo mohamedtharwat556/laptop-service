@@ -3567,8 +3567,8 @@ class AdminManager {
                             <div class="bulk-request-devices" id="bulk-request-devices-${bulkRequest.id}" style="display: ${this.openBulkAccordions.has(bulkRequest.id) ? 'block' : 'none'}; padding: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
                                 ${devices.map((device, index) => {
                                     const st = this.deviceStatusMeta(device.status);
-                                    const recvVal = device.receivedDate ? new Date(device.receivedDate).toLocaleDateString('en-CA') : '';
-                                    const estVal = device.estimatedCompletionDate ? new Date(device.estimatedCompletionDate).toLocaleDateString('en-CA') : '';
+                                    const recvVal = this.formatDMY(device.receivedDate);
+                                    const estVal = this.formatDMY(device.estimatedCompletionDate);
                                     return `
                                     <div class="bdev" id="bdev-${device.id}">
                                         <div class="bdev-head">
@@ -3604,11 +3604,19 @@ class AdminManager {
                                             </div>
                                             <label class="bdev-field">
                                                 <span class="bdev-label">تاريخ استلام اللابتوب</span>
-                                                <input type="date" class="bdev-input" id="bdev-recv-${device.id}" value="${recvVal}" title="تاريخ استلام اللابتوب من العميل">
+                                                <span class="bdev-datewrap">
+                                                    <input type="text" class="bdev-input bdev-date" id="bdev-recv-${device.id}" value="${recvVal}" placeholder="يوم/شهر/سنة" inputmode="numeric" autocomplete="off" dir="ltr" title="تاريخ استلام اللابتوب من العميل — اكتبه يوم/شهر/سنة">
+                                                    <button type="button" class="bdev-cal" title="اختيار من التقويم" onclick="adminManager.pickDeviceDate('bdev-recv-${device.id}')"><i class="fas fa-calendar-days"></i></button>
+                                                    <input type="date" class="bdev-date-native" id="bdev-recv-native-${device.id}" value="${this.formatISO(device.receivedDate)}" onchange="adminManager.applyPickedDate('bdev-recv-${device.id}', this.value)">
+                                                </span>
                                             </label>
                                             <label class="bdev-field">
                                                 <span class="bdev-label">تاريخ الاستلام المتوقع</span>
-                                                <input type="date" class="bdev-input" id="bdev-est-${device.id}" value="${estVal}" title="التاريخ المتوقع لتسليم الجهاز">
+                                                <span class="bdev-datewrap">
+                                                    <input type="text" class="bdev-input bdev-date" id="bdev-est-${device.id}" value="${estVal}" placeholder="يوم/شهر/سنة" inputmode="numeric" autocomplete="off" dir="ltr" title="التاريخ المتوقع لتسليم الجهاز — اكتبه يوم/شهر/سنة">
+                                                    <button type="button" class="bdev-cal" title="اختيار من التقويم" onclick="adminManager.pickDeviceDate('bdev-est-${device.id}')"><i class="fas fa-calendar-days"></i></button>
+                                                    <input type="date" class="bdev-date-native" id="bdev-est-native-${device.id}" value="${this.formatISO(device.estimatedCompletionDate)}" onchange="adminManager.applyPickedDate('bdev-est-${device.id}', this.value)">
+                                                </span>
                                             </label>
                                             <label class="bdev-field">
                                                 <span class="bdev-label">الحالة</span>
@@ -5974,6 +5982,56 @@ class AdminManager {
     }
 
     /**
+     * dd/mm/yyyy formatting for the two device dates
+     */
+    formatDMY(value) {
+        if (!value) return '';
+        const d = new Date(value);
+        if (isNaN(d.getTime())) return '';
+        const p2 = (n) => String(n).padStart(2, '0');
+        return p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear();
+    }
+
+    formatISO(value) {
+        if (!value) return '';
+        const d = new Date(value);
+        if (isNaN(d.getTime())) return '';
+        const p2 = (n) => String(n).padStart(2, '0');
+        return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+    }
+
+    /**
+     * Parse dd/mm/yyyy (also d/m/yyyy and yyyy-mm-dd) into an ISO string at 09:00 local
+     */
+    parseDMY(value) {
+        if (!value) return null;
+        const v = String(value).trim();
+        let y, m, day;
+        let mt = v.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+        if (mt) { day = +mt[1]; m = +mt[2]; y = +mt[3]; }
+        else {
+            mt = v.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/);
+            if (!mt) return null;
+            y = +mt[1]; m = +mt[2]; day = +mt[3];
+        }
+        if (m < 1 || m > 12 || day < 1 || day > 31) return null;
+        const d = new Date(y, m - 1, day, 9, 0, 0);
+        if (d.getFullYear() !== y || d.getMonth() !== m - 1 || d.getDate() !== day) return null;
+        return d.toISOString();
+    }
+
+    pickDeviceDate(textId) {
+        const native = document.getElementById(textId + '-native');
+        if (!native) return;
+        try { native.showPicker(); } catch (e) { native.click(); }
+    }
+
+    applyPickedDate(textId, isoValue) {
+        const text = document.getElementById(textId);
+        if (text) text.value = this.formatDMY(isoValue);
+    }
+
+    /**
      * Status label + colour key for a bulk device
      */
     deviceStatusMeta(status) {
@@ -5994,13 +6052,18 @@ class AdminManager {
     async saveDeviceDates(bulkRequestId, deviceId) {
         const recvEl = document.getElementById('bdev-recv-' + deviceId);
         const estEl = document.getElementById('bdev-est-' + deviceId);
-        const toIso = (v) => {
-            if (!v) return null;
-            const d = new Date(v + 'T09:00:00');
-            return isNaN(d.getTime()) ? null : d.toISOString();
-        };
-        const receivedDate = toIso(recvEl ? recvEl.value : '');
-        const estimatedCompletionDate = toIso(estEl ? estEl.value : '');
+        const recvRaw = recvEl ? recvEl.value.trim() : '';
+        const estRaw = estEl ? estEl.value.trim() : '';
+        if (recvRaw && !this.parseDMY(recvRaw)) {
+            toast.error('تاريخ استلام اللابتوب غير صحيح — اكتبه يوم/شهر/سنة');
+            return;
+        }
+        if (estRaw && !this.parseDMY(estRaw)) {
+            toast.error('تاريخ الاستلام المتوقع غير صحيح — اكتبه يوم/شهر/سنة');
+            return;
+        }
+        const receivedDate = this.parseDMY(recvRaw);
+        const estimatedCompletionDate = this.parseDMY(estRaw);
         try {
             loading.show('جاري حفظ التواريخ...');
             const res = await fetch('/api/bulk-requests/devices/' + deviceId, {
