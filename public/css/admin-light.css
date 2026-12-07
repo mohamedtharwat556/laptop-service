@@ -1,0 +1,219 @@
+/* ============================================================
+   لوحة المشرف — ثيم فاتح (أبيض) دايماً
+   بيتحمّل بعد brand.css و admin-brand.css، فبيكسب عليهم.
+   الكحلي (#063D7D) للهيدر والزرار والأكسنت بس.
+   ============================================================ */
+
+/* 1) متغيّرات فاتحة على مستوى body — بتتغلّب على ثيم الدارك */
+html body,
+html body:not(.light-mode),
+html body.light-mode {
+  --b-bg: #F6F9FD;
+  --b-surface: #FFFFFF;
+  --b-text: #12263F;
+  --b-muted: #4E6280;
+  --b-border: #DCE5F0;
+  --text-primary: #12263F;
+  --text-muted: #4E6280;
+  --text-muted-more: #64748B;
+  --card-bg: #FFFFFF;
+  --card-bg-subtle: #F1F6FC;
+  --border-dashed: #CBD8E8;
+  --table-header-bg: #EAF1FA;
+  --glass-bg: #FFFFFF;
+  --glass-border: #DCE5F0;
+  --glass-hover: #F1F6FC;
+  --light-blue: #4A7DBF;
+  background: #F6F9FD !important;
+  color: #12263F !important;
+}
+
+/* 2) المساحة الرئيسية والكروت */
+html body .dashboard-main,
+html body:not(.light-mode) .dashboard-main {
+  background: #F6F9FD !important;
+  color: #12263F !important;
+}
+html body .dashboard-header,
+html body .stat-card,
+html body .chart-card,
+html body .glass-card,
+html body .card,
+html body .table-container,
+html body .modal-content,
+html body .modal-box,
+html body .filter-bar,
+html body .search-container,
+html body .date-range-container {
+  background: #FFFFFF !important;
+  color: #12263F !important;
+  border-color: #DCE5F0 !important;
+  box-shadow: 0 4px 16px rgba(4, 38, 77, .06) !important;
+}
+
+/* 3) النصوص — غامقة وواضحة */
+html body h1, html body h2, html body h3, html body h4, html body h5, html body h6,
+html body p, html body span, html body label, html body div, html body li,
+html body strong, html body b, html body small, html body td, html body th {
+  -webkit-text-fill-color: currentColor;
+}
+html body .dashboard-main h1,
+html body .dashboard-main h2,
+html body .dashboard-main h3,
+html body .dashboard-main h4,
+html body .stat-card h3,
+html body .stat-info h3,
+html body .chart-card h3,
+html body .modal-content h3,
+html body .modal-content h2,
+html body .table td,
+html body .table th,
+html body .dashboard-main label {
+  color: #12263F !important;
+}
+html body .dashboard-main p,
+html body .stat-card p,
+html body .stat-info p,
+html body .chart-card p,
+html body .dashboard-main small,
+html body .text-muted,
+html body .form-hint {
+  color: #4E6280 !important;
+}
+
+/* 4) الجداول */
+html body .table,
+html body table {
+  background: #FFFFFF !important;
+  color: #12263F !important;
+  border-color: #DCE5F0 !important;
+}
+html body .table thead th,
+html body table thead th {
+  background: #EAF1FA !important;
+  color: #0B2A4A !important;
+  border-bottom: 2px solid #C9D9EC !important;
+}
+html body .table tbody td,
+html body table tbody td {
+  background: #FFFFFF !important;
+  color: #12263F !important;
+  border-color: #E4ECF6 !important;
+}
+html body .table tbody tr:hover td,
+html body table tbody tr:hover td {
+  background: #F4F8FE !important;
+}
+html body .table tbody tr:nth-child(even) td,
+html body table tbody tr:nth-child(even) td {
+  background: #FBFDFF !important;
+}
+
+/* 5) الحقول والأزرار */
+html body .form-input,
+html body .form-select,
+html body input[type="text"],
+html body input[type="password"],
+html body input[type="number"],
+html body input[type="date"],
+html body input[type="search"],
+html body input[type="tel"],
+html body input[type="email"],
+html body textarea,
+html body select {
+  background: #FFFFFF !important;
+  color: #12263F !important;
+  border: 1px solid #CBD8E8 !important;
+}
+html body .form-input::placeholder,
+html body input::placeholder,
+html body textarea::placeholder { color: #8A9BB3 !important; }
+html body .btn-primary,
+html body .btn:not(.btn-outline):not(.btn-danger):not(.btn-secondary) {
+  background: #063D7D !important;
+  border-color: #063D7D !important;
+  color: #FFFFFF !important;
+}
+html body .btn-outline {
+  background: #FFFFFF !important;
+  border: 1px solid #063D7D !important;
+  color: #063D7D !important;
+}
+
+/* 6) التبويبات */
+html body .tabs,
+html body .tab-btn,
+html body .nav-tabs {
+  background: #FFFFFF !important;
+  color: #12263F !important;
+  border-color: #DCE5F0 !important;
+}
+html body .tab-btn.active,
+html body .nav-tabs .active {
+  background: #063D7D !important;
+  color: #FFFFFF !important;
+}
+
+/* 7) شاشة الدخول */
+html body #adminLoginModal { background: rgba(4, 38, 77, .55) !important; }
+html body #adminLoginModal .modal-content,
+html body #adminLoginModal > div {
+  background: #FFFFFF !important;
+  color: #12263F !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px rgba(4, 38, 77, .25) !important;
+}
+html body #adminLoginModal h2,
+html body #adminLoginModal h3,
+html body #adminLoginModal label,
+html body #adminLoginModal p { color: #12263F !important; }
+html body #adminLoginErrorMessage { color: #B3261E !important; }
+
+/* 8) الشارات والحالات */
+html body .status-badge { color: #12263F !important; }
+html body .status-badge.pending, html body .badge-warning { background: #FEF3C7 !important; color: #92400E !important; }
+html body .status-badge.completed, html body .badge-success { background: #DCFCE7 !important; color: #166534 !important; }
+html body .status-badge.cancelled, html body .badge-danger { background: #FEE2E2 !important; color: #991B1B !important; }
+
+/* 9) الموبايل: مقروء على 390px */
+@media (max-width: 480px) {
+  html body .dashboard-main { padding: .6rem !important; }
+  html body .dashboard-main h1,
+  html body .dashboard-header h1 { font-size: 1.1rem !important; }
+  html body .stat-card h3 { font-size: 1.35rem !important; }
+  html body .stat-card p,
+  html body .dashboard-main p,
+  html body .dashboard-main label,
+  html body .table td,
+  html body .table th { font-size: .9rem !important; }
+  html body .modal-content { background: #FFFFFF !important; color: #12263F !important; }
+  /* جدول الموبايل (بيتحول كروت في admin-brand.css) */
+  html body table.yas-cards tr { background: #FFFFFF !important; border: 1px solid #DCE5F0 !important; }
+  html body table.yas-cards td { background: #FFFFFF !important; color: #12263F !important; border-bottom: 1px dashed #E4ECF6 !important; }
+  html body table.yas-cards td::before { color: #4E6280 !important; }
+}
+
+/* 9.5) هيدر السايدبار على الكحلي */
+html body .sidebar-header{background:transparent !important;border:0 !important;box-shadow:none !important;}
+
+/* 10) هيدر السايدبار: اللوجو الأبيض على أبيض مش بيبان — نستبدله ببراند نصي نضيف */
+html body .sidebar-header { padding: 1rem .75rem .75rem !important; text-align: center !important; }
+html body .sidebar-header img { display: none !important; }
+html body .sidebar-header::before {
+  content: 'YAS';
+  display: block;
+  color: #C9A227 !important;
+  font-weight: 800;
+  letter-spacing: .22em;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  margin-bottom: .35rem;
+}
+html body .sidebar-header h2 {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  margin: 0 !important;
+  font-size: 1.05rem !important;
+  line-height: 1.5 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+}

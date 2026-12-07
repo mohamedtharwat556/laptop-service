@@ -1,7 +1,13 @@
 const express = require('express');
 const router = express.Router();
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+// موديلات بديلة بالترتيب: لو الأول مش متاح أو فشل، بنجرب اللي بعده
+const MODELS = [
+  process.env.GEMINI_MODEL,
+  'gemini-3.8-flash',
+  'gemini-3.5-flash',
+  'gemini-2.5-flash'
+].filter((m, i, arr) => m && arr.indexOf(m) === i);
 
 const SYSTEM_PROMPT = `أنت مساعد مركز YAS لصيانة اللابتوب في دمياط - الزرقا - المياسرة.
 اتكلم بنفس لغة الزائر. لو كتب عربي رد بعامية مصرية بسيطة ومهذبة. لو كتب بلغة تانية رد بلغته.
@@ -49,29 +55,51 @@ router.post('/', async (req, res) => {
     while (contents.length && contents[0].role !== 'user') contents.shift();
     if (!contents.length) return res.status(400).json({ error: 'empty' });
 
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 9000);
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents,
-          generationConfig: { temperature: 0.5, maxOutputTokens: 500 }
-        }),
-        signal: ctrl.signal
+    const errors = [];
+    let lastError = 'unknown';
+    for (const model of MODELS) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        const r = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+              contents,
+              generationConfig: { temperature: 0.5, maxOutputTokens: 500 }
+            }),
+            signal: ctrl.signal
+          }
+        );
+        if (!r.ok) {
+          const body = await r.text().catch(() => '');
+          lastError = `model ${model} -> ${r.status} ${body.slice(0, 200)}`;
+          errors.push(lastError);
+          console.error('[chat] upstream failed:', lastError);
+          continue;
+        }
+        const data = await r.json();
+        const reply = data && data.candidates && data.candidates[0] && data.candidates[0].content &&
+          data.candidates[0].content.parts && data.candidates[0].content.parts.map(p => p.text || '').join('').trim();
+        if (reply) return res.json({ reply });
+        lastError = `model ${model} -> empty reply`;
+        errors.push(lastError);
+        console.error('[chat] empty reply from', model, JSON.stringify(data).slice(0, 300));
+      } catch (err) {
+        lastError = `model ${model} -> ${err && err.name ? err.name : 'error'} ${err && err.message ? err.message : ''}`;
+        errors.push(lastError);
+        console.error('[chat] request failed:', lastError);
+      } finally {
+        clearTimeout(timer);
       }
-    ).finally(() => clearTimeout(timer));
-
-    if (!r.ok) return res.status(502).json({ error: 'upstream' });
-    const data = await r.json();
-    const reply = data && data.candidates && data.candidates[0] && data.candidates[0].content &&
-      data.candidates[0].content.parts && data.candidates[0].content.parts.map(p => p.text || '').join('').trim();
-    if (!reply) return res.status(502).json({ error: 'empty_reply' });
-    res.json({ reply });
+    }
+    console.error('[chat] all models failed:', lastError);
+    return res.status(502).json({ error: 'upstream' });
   } catch (e) {
+    console.error('[chat] handler failed:', e && e.message ? e.message : e);
     res.status(502).json({ error: 'chat_failed' });
   }
 });
