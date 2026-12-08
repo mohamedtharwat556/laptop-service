@@ -451,11 +451,12 @@ class AdminManager {
             return true;
         }
 
-        if (this.userRole === 'company') {
-            // Company sees every section of the dashboard except users
-            return ['dashboard', 'today-requests', 'requests', 'bulk-requests', 'company-requests',
-                'statistics', 'daily-report', 'critical-orders', 'duplicate-serials', 'trash']
-                .indexOf(section) !== -1;
+        // Company and staff see the whole dashboard; only users stays with the
+        // approving account, matching the server rule.
+        const allSections = ['dashboard', 'today-requests', 'requests', 'bulk-requests', 'company-requests',
+            'statistics', 'daily-report', 'critical-orders', 'duplicate-serials', 'trash'];
+        if (this.userRole === 'company' || this.userRole === 'staff') {
+            return allSections.indexOf(section) !== -1;
         }
 
         if (this.userRole === 'hikvision') {
@@ -467,7 +468,6 @@ class AdminManager {
         // missing from this map used to get nothing at all, which left the
         // sidebar empty for accounts like شروق (role: staff).
         const scoped = {
-            staff: ['dashboard', 'today-requests', 'requests', 'bulk-requests', 'company-requests'],
             receiver: ['dashboard', 'today-requests', 'requests', 'bulk-requests', 'company-requests'],
             technician: ['dashboard', 'today-requests', 'requests', 'bulk-requests', 'company-requests', 'critical-orders'],
             delivery: ['dashboard', 'today-requests', 'requests', 'bulk-requests', 'company-requests']
@@ -8483,8 +8483,34 @@ class AdminManager {
         const request = this.requests.find(r => r.id === requestId);
         if (!request) return;
 
+        // المسؤول (الموظف المستلم) — أسماء سجل البيانات + الأسماء المستخدمة + حسابات الموظفين
+        const ownerNames = [];
+        const addOwner = (n) => { const v = (n || '').trim(); if (v && !ownerNames.includes(v)) ownerNames.push(v); };
+        (this.requests || []).forEach(r => addOwner(r.recordedBy || r.recorded_by));
+        try {
+            const hr = await fetch('/customer.html');
+            if (hr.ok) {
+                const doc = new DOMParser().parseFromString(await hr.text(), 'text/html');
+                const sel = doc.querySelector('select[name="recordedBy"]');
+                if (sel) [...sel.options].forEach(o => addOwner(o.value || o.textContent));
+            }
+        } catch (e) { /* القائمة تبقى من البيانات */ }
+        try {
+            const sr = await fetch('/api/staff-names');
+            if (sr.ok) (await sr.json()).forEach(s => addOwner(s && s.name));
+        } catch (e) { /* تجاهل */ }
+        const currentOwner = (request.recordedBy || request.recorded_by || '').trim();
+        addOwner(currentOwner);
+        const ownerOptions = ownerNames
+            .map(n => `<option value="${n}" ${n === currentOwner ? 'selected' : ''}>${n}</option>`)
+            .join('');
+
         const content = `
             <form id="quickEditForm" method="POST" style="padding: 1rem;">
+                <div class="form-group">
+                    <label class="form-label">المسؤول (الموظف المستلم)</label>
+                    <select class="form-select" name="recorded_by">${ownerOptions}</select>
+                </div>
                 <div class="form-group">
                     <label class="form-label">رقم الهاتف</label>
                     <input type="tel" class="form-input" name="phone" value="${request.phone || ''}" placeholder="أدخل رقم الهاتف">
@@ -8510,8 +8536,9 @@ class AdminManager {
                 e.stopPropagation();
 
                 const updateData = {
+                    recordedBy: form.recorded_by.value,
                     phone: form.phone.value,
-                    problem_description: form.problemDescription.value
+                    problemDescription: form.problemDescription.value
                 };
 
                 try {
