@@ -8505,7 +8505,6 @@ class AdminManager {
                 e.stopPropagation();
 
                 const updateData = {
-                    recorded_by: form.recorded_by.value,
                     phone: form.phone.value,
                     problem_description: form.problemDescription.value
                 };
@@ -8658,6 +8657,7 @@ class AdminManager {
                 e.stopPropagation();
 
                 const updateData = {
+                    recorded_by: form.recorded_by.value,
                     phone: form.phone.value,
                     problem_description: form.problemDescription.value
                 };
