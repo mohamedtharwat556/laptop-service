@@ -488,6 +488,45 @@ class AdminManager {
         return !!(this.currentUser && this.currentUser.username === 'Admin2026');
     }
 
+    /**
+     * The «المسؤول» field is only shown to شروق. It is temporary: it exists so
+     * she can move the company records that were saved under the wrong name.
+     */
+    showsOwnerField() {
+        return !!(this.currentUser && this.currentUser.username === 'شروق');
+    }
+
+    async ownerFieldHtml(currentValue) {
+        if (!this.showsOwnerField()) return '';
+        const names = [];
+        const add = (n) => { const v = (n || '').trim(); if (v && !names.includes(v)) names.push(v); };
+        (this.companyRequests || []).forEach(c => add(c.recordedBy || c.recorded_by));
+        (this.requests || []).forEach(r => add(r.recordedBy || r.recorded_by));
+        try {
+            const hr = await fetch('/company-customer.html');
+            if (hr.ok) {
+                const doc = new DOMParser().parseFromString(await hr.text(), 'text/html');
+                const sel = doc.querySelector('select[name="recordedBy"]');
+                if (sel) [...sel.options].forEach(o => add(o.value || o.textContent));
+            }
+        } catch (e) { /* القائمة تبقى من البيانات */ }
+        try {
+            const sr = await fetch('/api/staff-names');
+            if (sr.ok) (await sr.json()).forEach(s => add(s && s.name));
+        } catch (e) { /* تجاهل */ }
+        const current = (currentValue || '').trim();
+        add(current);
+        const options = names
+            .filter(n => n !== 'اختر من سجل البيانات')
+            .map(n => `<option value="${n}" ${n === current ? 'selected' : ''}>${n}</option>`)
+            .join('');
+        return `
+                <div class="form-group">
+                    <label class="form-label">المسؤول (الموظف المستلم)</label>
+                    <select class="form-select" name="recorded_by">${options}</select>
+                </div>`;
+    }
+
     roleLabel(role) {
         const labels = {
             admin: 'مدير',
@@ -8483,34 +8522,12 @@ class AdminManager {
         const request = this.requests.find(r => r.id === requestId);
         if (!request) return;
 
-        // المسؤول (الموظف المستلم) — أسماء سجل البيانات + الأسماء المستخدمة + حسابات الموظفين
-        const ownerNames = [];
-        const addOwner = (n) => { const v = (n || '').trim(); if (v && !ownerNames.includes(v)) ownerNames.push(v); };
-        (this.requests || []).forEach(r => addOwner(r.recordedBy || r.recorded_by));
-        try {
-            const hr = await fetch('/customer.html');
-            if (hr.ok) {
-                const doc = new DOMParser().parseFromString(await hr.text(), 'text/html');
-                const sel = doc.querySelector('select[name="recordedBy"]');
-                if (sel) [...sel.options].forEach(o => addOwner(o.value || o.textContent));
-            }
-        } catch (e) { /* القائمة تبقى من البيانات */ }
-        try {
-            const sr = await fetch('/api/staff-names');
-            if (sr.ok) (await sr.json()).forEach(s => addOwner(s && s.name));
-        } catch (e) { /* تجاهل */ }
-        const currentOwner = (request.recordedBy || request.recorded_by || '').trim();
-        addOwner(currentOwner);
-        const ownerOptions = ownerNames
-            .map(n => `<option value="${n}" ${n === currentOwner ? 'selected' : ''}>${n}</option>`)
-            .join('');
+        // المسؤول (الموظف المستلم) — يظهر لحساب شروق فقط
+        const ownerField = await this.ownerFieldHtml(request.recordedBy || request.recorded_by);
 
         const content = `
             <form id="quickEditForm" method="POST" style="padding: 1rem;">
-                <div class="form-group">
-                    <label class="form-label">المسؤول (الموظف المستلم)</label>
-                    <select class="form-select" name="recorded_by">${ownerOptions}</select>
-                </div>
+                ${ownerField}
                 <div class="form-group">
                     <label class="form-label">رقم الهاتف</label>
                     <input type="tel" class="form-input" name="phone" value="${request.phone || ''}" placeholder="أدخل رقم الهاتف">
@@ -8536,7 +8553,7 @@ class AdminManager {
                 e.stopPropagation();
 
                 const updateData = {
-                    recordedBy: form.recorded_by.value,
+                    ...(form.recorded_by ? { recordedBy: form.recorded_by.value } : {}),
                     phone: form.phone.value,
                     problemDescription: form.problemDescription.value
                 };
@@ -8645,34 +8662,12 @@ class AdminManager {
         const companyRequest = this.companyRequests.find(cr => cr.id === companyRequestId);
         if (!companyRequest) return;
 
-        // المسؤول (الموظف المستلم) — أسماء سجل البيانات + أسماء مستخدمة فعلاً + حسابات الموظفين
-        const ownerNames = [];
-        const addOwner = (n) => { const v = (n || '').trim(); if (v && !ownerNames.includes(v)) ownerNames.push(v); };
-        (this.companyRequests || []).forEach(c => addOwner(c.recordedBy || c.recorded_by));
-        try {
-            const hr = await fetch('/company-customer.html');
-            if (hr.ok) {
-                const doc = new DOMParser().parseFromString(await hr.text(), 'text/html');
-                const sel = doc.querySelector('select[name="recordedBy"]');
-                if (sel) [...sel.options].forEach(o => addOwner(o.value || o.textContent));
-            }
-        } catch (e) { /* القائمة تبقى من البيانات */ }
-        try {
-            const sr = await fetch('/api/staff-names');
-            if (sr.ok) (await sr.json()).forEach(s => addOwner(s && s.name));
-        } catch (e) { /* تجاهل */ }
-        const currentOwner = (companyRequest.recorded_by || companyRequest.recordedBy || '').trim();
-        addOwner(currentOwner);
-        const ownerOptions = ownerNames
-            .map(n => `<option value="${n}" ${n === currentOwner ? 'selected' : ''}>${n}</option>`)
-            .join('');
+        // المسؤول (الموظف المستلم) — يظهر لحساب شروق فقط
+        const ownerField = await this.ownerFieldHtml(companyRequest.recorded_by || companyRequest.recordedBy);
 
         const content = `
             <form id="quickEditCompanyForm" method="POST" style="padding: 1rem;">
-                <div class="form-group">
-                    <label class="form-label">المسؤول (الموظف المستلم)</label>
-                    <select class="form-select" name="recorded_by">${ownerOptions}</select>
-                </div>
+                ${ownerField}
                 <div class="form-group">
                     <label class="form-label">رقم الهاتف</label>
                     <input type="tel" class="form-input" name="phone" value="${companyRequest.phone || ''}" placeholder="أدخل رقم الهاتف">
@@ -8698,7 +8693,7 @@ class AdminManager {
                 e.stopPropagation();
 
                 const updateData = {
-                    recorded_by: form.recorded_by.value,
+                    ...(form.recorded_by ? { recorded_by: form.recorded_by.value } : {}),
                     phone: form.phone.value,
                     problem_description: form.problemDescription.value
                 };
