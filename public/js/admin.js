@@ -535,6 +535,28 @@ class AdminManager {
 
         // Hide/show sidebar items based on role
         this.updateSidebarBasedOnRole();
+        this.watchDeleteAllButtons();
+    }
+
+    /** «حذف الكل» is the admin's alone - hidden for every other role. */
+    canDeleteAll() {
+        return this.isApprover() || this.userRole === 'admin';
+    }
+
+    applyDeleteAllVisibility() {
+        const allowed = this.canDeleteAll();
+        document.querySelectorAll('button').forEach(btn => {
+            if (/حذف الكل/.test(btn.textContent || '')) {
+                btn.style.display = allowed ? '' : 'none';
+            }
+        });
+    }
+
+    watchDeleteAllButtons() {
+        this.applyDeleteAllVisibility();
+        if (this._deleteAllObserver || typeof MutationObserver === 'undefined') return;
+        this._deleteAllObserver = new MutationObserver(() => this.applyDeleteAllVisibility());
+        this._deleteAllObserver.observe(document.body, { childList: true, subtree: true });
     }
 
     /**

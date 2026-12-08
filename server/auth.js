@@ -257,6 +257,11 @@ function allowData(resource) {
 
         const role = session.role;
 
+        // Deleting (including the «حذف الكل» buttons) belongs to the admin alone.
+        if (req.method === 'DELETE' && role !== 'admin') {
+            return res.status(403).json({ error: 'forbidden', message: 'الحذف للمسؤول الرئيسي فقط' });
+        }
+
         // Built-in accounts: unchanged.
         if (BUILT_IN_ROLES.indexOf(role) !== -1) {
             req.staff = session;
