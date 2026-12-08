@@ -2937,17 +2937,17 @@ class AdminManager {
         `).join('');
 
         const rejectedCards = requests.rejected.map(request => `
-            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:space-between; align-items:center; border:1px solid #E2E8F0; border-radius:10px; padding:0.75rem 1rem; background:#F8FAFC;">
-                <div style="min-width:0; word-break:break-word;">
-                    <span style="font-weight:600; color:#334155;">${this.escapeHtml(request.name)}</span>
-                    <span style="color:#64748b; font-size:0.85rem;"> — ${this.escapeHtml(request.username)}</span>
+            <div dir="rtl" style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; justify-content:space-between; border:1px solid #FECACA; border-radius:12px; padding:0.85rem 1rem; background:#FFF5F5;">
+                <div style="display:flex; align-items:center; gap:0.6rem; min-width:0; text-align:right;">
+                    <span style="background:#FEE2E2; color:#B91C1C; border-radius:999px; padding:0.2rem 0.7rem; font-size:0.8rem; font-weight:700; white-space:nowrap;">مرفوض</span>
+                    <div style="min-width:0;">
+                        <div style="font-weight:700; color:#0F172A; line-height:1.4;">${this.escapeHtml(request.name)}</div>
+                        <div style="color:#64748b; font-size:0.8rem; line-height:1.4;" dir="ltr">${this.escapeHtml(request.username)}</div>
+                    </div>
                 </div>
-                <div style="display:flex; align-items:center; gap:0.5rem;">
-                    <span style="background:#FEE2E2; color:#B91C1C; border-radius:999px; padding:0.2rem 0.7rem; font-size:0.8rem; font-weight:600;">مرفوض</span>
-                    <button class="btn btn-danger" style="padding:0.25rem 0.5rem; font-size:0.75rem;" onclick="adminManager.deleteStaffRequest(${request.id})" title="حذف الطلب">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </div>
+                <button class="btn btn-danger" style="padding:0.35rem 0.7rem; font-size:0.8rem; white-space:nowrap;" onclick="adminManager.deleteStaffRequest(${request.id})" title="حذف الطلب">
+                    <i class="fas fa-trash"></i> حذف
+                </button>
             </div>
         `).join('');
 
@@ -2963,12 +2963,12 @@ class AdminManager {
                 ${requests.pending.length
                     ? `<div style="display:grid; gap:0.75rem;">${pendingCards}</div>`
                     : `<p style="margin:0; color:#64748b;">مفيش طلبات جديدة مستنية.</p>`}
-                ${requests.rejected.length ? `
-                    <div style="margin-top:1.25rem;">
-                        <div style="color:#64748b; font-size:0.85rem; font-weight:600; margin-bottom:0.5rem;">طلبات مرفوضة</div>
-                        <div style="display:grid; gap:0.5rem;">${rejectedCards}</div>
-                    </div>
-                ` : ''}
+                <div style="margin-top:1.25rem;">
+                    <div style="color:#64748b; font-size:0.85rem; font-weight:600; margin-bottom:0.5rem;">طلبات مرفوضة</div>
+                    ${requests.rejected.length
+                        ? `<div style="display:grid; gap:0.5rem;">${rejectedCards}</div>`
+                        : `<p style="margin:0; color:#64748b;">مفيش طلبات مرفوضة.</p>`}
+                </div>
                 ${activeCards ? `
                     <div style="margin-top:1.5rem;">
                         <div style="color:#64748b; font-size:0.85rem; font-weight:600; margin-bottom:0.5rem;">حسابات موظفين مفعّلة</div>
