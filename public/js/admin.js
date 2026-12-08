@@ -452,8 +452,10 @@ class AdminManager {
         }
 
         if (this.userRole === 'company') {
-            // Company can access everything except Hikvision
-            return section !== 'hikvision-requests';
+            // Company sees every section of the dashboard except users
+            return ['dashboard', 'today-requests', 'requests', 'bulk-requests', 'company-requests',
+                'statistics', 'daily-report', 'critical-orders', 'duplicate-serials', 'trash']
+                .indexOf(section) !== -1;
         }
 
         if (this.userRole === 'hikvision') {
@@ -461,9 +463,11 @@ class AdminManager {
             return section === 'hikvision-requests';
         }
 
-        // Approved staff work inside their own job. Each role lists the
-        // sections it needs and nothing else.
+        // Every other role lists the sections it needs, explicitly. A role
+        // missing from this map used to get nothing at all, which left the
+        // sidebar empty for accounts like شروق (role: staff).
         const scoped = {
+            staff: ['dashboard', 'today-requests', 'requests', 'bulk-requests', 'company-requests'],
             receiver: ['dashboard', 'today-requests', 'requests', 'bulk-requests', 'company-requests'],
             technician: ['dashboard', 'today-requests', 'requests', 'bulk-requests', 'company-requests', 'critical-orders'],
             delivery: ['dashboard', 'today-requests', 'requests', 'bulk-requests', 'company-requests']
@@ -472,7 +476,8 @@ class AdminManager {
             return scoped[this.userRole].indexOf(section) !== -1;
         }
 
-        return false;
+        // An unknown role still gets the working sections, never an empty dashboard.
+        return ['dashboard', 'today-requests', 'company-requests'].indexOf(section) !== -1;
     }
 
     /**
