@@ -121,6 +121,66 @@
                     <p style="font-size: 0.875rem; color: #94a3b8; margin-top: 0.5rem;">موجود عادة على ملصق أسفل اللابتوب أو في البطارية</p>
                 </div>
                 <div class="form-group">
+                    <details style="background: rgba(37, 99, 235, 0.06); border: 1px solid rgba(37, 99, 235, 0.18); border-radius: 12px; padding: 0.85rem 1rem;">
+                        <summary style="cursor: pointer; font-weight: 700; color: #1d4ed8;">
+                            بيانات HWiNFO (اختياري) - صحة البطارية والهارد والمواصفات الحقيقية
+                        </summary>
+                        <p style="font-size: 0.8rem; color: #64748b; margin: 0.5rem 0 0.75rem;">
+                            املأها من تقرير HWiNFO لو الجهاز اتفحص. لو سيبتها فاضية الطلب يتسجل عادي.
+                        </p>
+                        <div style="display: grid; gap: 0.75rem;">
+                            <div>
+                                <label class="form-label" for="batteryWearPct">صحة البطارية - نسبة التآكل (Wear %)</label>
+                                <input type="number" class="form-input" id="batteryWearPct" name="batteryWearPct" min="0" max="100" step="1" inputmode="numeric" placeholder="مثال: 18"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="diskHealth">حالة القرص (S.M.A.R.T.)</label>
+                                <select class="form-input" id="diskHealth" name="diskHealth">
+                                    <option value="">غير محدد</option>
+                                    <option value="good">سليم (Good)</option>
+                                    <option value="warning">تحذير (Warning)</option>
+                                    <option value="bad">تالف (Bad)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label" for="diskTempC">حرارة القرص (C°)</label>
+                                <input type="number" class="form-input" id="diskTempC" name="diskTempC" min="0" max="120" step="1" inputmode="numeric" placeholder="مثال: 41"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="cpuModel">المعالج (CPU)</label>
+                                <input type="text" class="form-input" id="cpuModel" name="cpuModel" placeholder="مثال: Intel Core i5-1135G7"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="ramType">نوع الرام</label>
+                                <select class="form-input" id="ramType" name="ramType">
+                                    <option value="">غير محدد</option>
+                                    <option value="DDR3">DDR3</option>
+                                    <option value="DDR4">DDR4</option>
+                                    <option value="DDR5">DDR5</option>
+                                    <option value="LPDDR4">LPDDR4</option>
+                                    <option value="LPDDR5">LPDDR5</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label" for="ramSpeedMhz">سرعة الرام (MHz)</label>
+                                <input type="number" class="form-input" id="ramSpeedMhz" name="ramSpeedMhz" min="200" max="12000" step="1" inputmode="numeric" placeholder="مثال: 3200"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="motherboardModel">المذربورد</label>
+                                <input type="text" class="form-input" id="motherboardModel" name="motherboardModel" placeholder="مثال: HP 87FD"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="gpuModel">كارت الشاشة (GPU)</label>
+                                <input type="text" class="form-input" id="gpuModel" name="gpuModel" placeholder="مثال: NVIDIA GeForce MX250"/>
+                            </div>
+                            <div>
+                                <label class="form-label" for="cpuTempC">حرارة المعالج (C°)</label>
+                                <input type="number" class="form-input" id="cpuTempC" name="cpuTempC" min="0" max="120" step="1" inputmode="numeric" placeholder="مثال: 63"/>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                <div class="form-group">
                     <label class="form-label">تاريخ الاستلام *</label>
                     <input type="date" class="form-input" name="receivedDate" required id="receivedDate">
                 </div>

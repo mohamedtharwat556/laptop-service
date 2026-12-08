@@ -28,6 +28,15 @@ router.get('/', async (req, res) => {
             laptopBrand: item.laptop_brand,
             laptopModel: item.laptop_model,
             serialNumber: item.serial_number,
+            batteryWearPct: item.battery_wear_pct,
+            diskHealth: item.disk_health,
+            diskTempC: item.disk_temp_c,
+            cpuModel: item.cpu_model,
+            ramType: item.ram_type,
+            ramSpeedMhz: item.ram_speed_mhz,
+            motherboardModel: item.motherboard_model,
+            gpuModel: item.gpu_model,
+            cpuTempC: item.cpu_temp_c,
             receivedDate: item.received_date,
             problemDescription: item.problem_description,
             priority: item.priority,
@@ -106,6 +115,15 @@ router.get('/trash', async (req, res) => {
             laptopBrand: item.laptop_brand,
             laptopModel: item.laptop_model,
             serialNumber: item.serial_number,
+            batteryWearPct: item.battery_wear_pct,
+            diskHealth: item.disk_health,
+            diskTempC: item.disk_temp_c,
+            cpuModel: item.cpu_model,
+            ramType: item.ram_type,
+            ramSpeedMhz: item.ram_speed_mhz,
+            motherboardModel: item.motherboard_model,
+            gpuModel: item.gpu_model,
+            cpuTempC: item.cpu_temp_c,
             receivedDate: item.received_date,
             problemDescription: item.problem_description,
             priority: item.priority,
@@ -212,6 +230,25 @@ router.post('/', async (req, res) => {
         if (req.body.severity !== undefined) newRequest.severity = req.body.severity;
         if (req.body.notes !== undefined) newRequest.notes = req.body.notes;
 
+        // Hardware readings from HWiNFO, all optional.
+        const hardwareFields = {
+            batteryWearPct: 'battery_wear_pct',
+            diskHealth: 'disk_health',
+            diskTempC: 'disk_temp_c',
+            cpuModel: 'cpu_model',
+            ramType: 'ram_type',
+            ramSpeedMhz: 'ram_speed_mhz',
+            motherboardModel: 'motherboard_model',
+            gpuModel: 'gpu_model',
+            cpuTempC: 'cpu_temp_c'
+        };
+        Object.keys(hardwareFields).forEach(key => {
+            const value = req.body[key];
+            if (value !== undefined && value !== null && value !== '') {
+                newRequest[hardwareFields[key]] = value;
+            }
+        });
+
         console.log('📝 Inserting request to Supabase:', newRequest);
         const { data, error } = await supabase.from('requests').insert([newRequest]).select();
         if (error) {
@@ -234,6 +271,15 @@ router.post('/', async (req, res) => {
             laptopBrand: responseData.laptop_brand,
             laptopModel: responseData.laptop_model,
             serialNumber: responseData.serial_number,
+            batteryWearPct: responseData.battery_wear_pct,
+            diskHealth: responseData.disk_health,
+            diskTempC: responseData.disk_temp_c,
+            cpuModel: responseData.cpu_model,
+            ramType: responseData.ram_type,
+            ramSpeedMhz: responseData.ram_speed_mhz,
+            motherboardModel: responseData.motherboard_model,
+            gpuModel: responseData.gpu_model,
+            cpuTempC: responseData.cpu_temp_c,
             receivedDate: responseData.received_date,
             problemDescription: responseData.problem_description,
             priority: responseData.priority,
@@ -298,6 +344,15 @@ router.put('/:id', async (req, res) => {
             else if (key === 'recordedBy') snakeCaseData.recorded_by = req.body[key];
             else if (key === 'severity') snakeCaseData.severity = req.body[key];
             else if (key === 'notes') snakeCaseData.notes = req.body[key];
+            else if (key === 'batteryWearPct') snakeCaseData.battery_wear_pct = req.body[key];
+            else if (key === 'diskHealth') snakeCaseData.disk_health = req.body[key];
+            else if (key === 'diskTempC') snakeCaseData.disk_temp_c = req.body[key];
+            else if (key === 'cpuModel') snakeCaseData.cpu_model = req.body[key];
+            else if (key === 'ramType') snakeCaseData.ram_type = req.body[key];
+            else if (key === 'ramSpeedMhz') snakeCaseData.ram_speed_mhz = req.body[key];
+            else if (key === 'motherboardModel') snakeCaseData.motherboard_model = req.body[key];
+            else if (key === 'gpuModel') snakeCaseData.gpu_model = req.body[key];
+            else if (key === 'cpuTempC') snakeCaseData.cpu_temp_c = req.body[key];
             else snakeCaseData[key] = req.body[key];
         });
         
