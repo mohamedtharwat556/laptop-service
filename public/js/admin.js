@@ -8505,6 +8505,7 @@ class AdminManager {
                 e.stopPropagation();
 
                 const updateData = {
+                    recorded_by: form.recorded_by.value,
                     phone: form.phone.value,
                     problem_description: form.problemDescription.value
                 };
@@ -8613,8 +8614,25 @@ class AdminManager {
         const companyRequest = this.companyRequests.find(cr => cr.id === companyRequestId);
         if (!companyRequest) return;
 
+        // المسؤول (الموظف المستلم) — القائمة من حسابات الموظفين
+        let staff = [];
+        try {
+            const sr = await fetch('/api/staff-names');
+            if (sr.ok) staff = await sr.json();
+        } catch (e) { staff = []; }
+        const currentOwner = companyRequest.recorded_by || companyRequest.recordedBy || '';
+        const ownerNames = (staff || []).map(s => s.name).filter(Boolean);
+        if (currentOwner && !ownerNames.includes(currentOwner)) ownerNames.unshift(currentOwner);
+        const ownerOptions = ownerNames
+            .map(n => `<option value="${n}" ${n === currentOwner ? 'selected' : ''}>${n}</option>`)
+            .join('');
+
         const content = `
             <form id="quickEditCompanyForm" method="POST" style="padding: 1rem;">
+                <div class="form-group">
+                    <label class="form-label">المسؤول (الموظف المستلم)</label>
+                    <select class="form-select" name="recorded_by">${ownerOptions}</select>
+                </div>
                 <div class="form-group">
                     <label class="form-label">رقم الهاتف</label>
                     <input type="tel" class="form-input" name="phone" value="${companyRequest.phone || ''}" placeholder="أدخل رقم الهاتف">
