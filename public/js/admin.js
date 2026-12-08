@@ -8613,15 +8613,24 @@ class AdminManager {
         const companyRequest = this.companyRequests.find(cr => cr.id === companyRequestId);
         if (!companyRequest) return;
 
-        // المسؤول (الموظف المستلم) — القائمة من حسابات الموظفين
-        let staff = [];
+        // المسؤول (الموظف المستلم) — أسماء سجل البيانات + أسماء مستخدمة فعلاً + حسابات الموظفين
+        const ownerNames = [];
+        const addOwner = (n) => { const v = (n || '').trim(); if (v && !ownerNames.includes(v)) ownerNames.push(v); };
+        (this.companyRequests || []).forEach(c => addOwner(c.recordedBy || c.recorded_by));
+        try {
+            const hr = await fetch('/company-customer.html');
+            if (hr.ok) {
+                const doc = new DOMParser().parseFromString(await hr.text(), 'text/html');
+                const sel = doc.querySelector('select[name="recordedBy"]');
+                if (sel) [...sel.options].forEach(o => addOwner(o.value || o.textContent));
+            }
+        } catch (e) { /* القائمة تبقى من البيانات */ }
         try {
             const sr = await fetch('/api/staff-names');
-            if (sr.ok) staff = await sr.json();
-        } catch (e) { staff = []; }
-        const currentOwner = companyRequest.recorded_by || companyRequest.recordedBy || '';
-        const ownerNames = (staff || []).map(s => s.name).filter(Boolean);
-        if (currentOwner && !ownerNames.includes(currentOwner)) ownerNames.unshift(currentOwner);
+            if (sr.ok) (await sr.json()).forEach(s => addOwner(s && s.name));
+        } catch (e) { /* تجاهل */ }
+        const currentOwner = (companyRequest.recorded_by || companyRequest.recordedBy || '').trim();
+        addOwner(currentOwner);
         const ownerOptions = ownerNames
             .map(n => `<option value="${n}" ${n === currentOwner ? 'selected' : ''}>${n}</option>`)
             .join('');
