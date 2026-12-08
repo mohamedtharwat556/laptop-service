@@ -555,10 +555,13 @@ class AdminManager {
     /**
      * Logout
      */
-    logout() {
+    async logout() {
+        // Drop the server session too, otherwise /api/auth/me signs the person straight back in
+        try { await fetch('/api/auth/logout', { method: 'POST' }); } catch (e) { /* ignore */ }
         sessionStorage.removeItem('YAS_currentUser');
         sessionStorage.removeItem('YAS_userRole');
         sessionStorage.removeItem('hikvisionAuthenticated');
+        localStorage.removeItem('loggedInStaff');
         this.currentUser = null;
         this.userRole = null;
         // Stay on the dashboard so the login screen comes up, not the public homepage
@@ -1663,9 +1666,12 @@ class AdminManager {
     /**
      * Logout
      */
-    logout() {
+    async logout() {
+        try { await fetch('/api/auth/logout', { method: 'POST' }); } catch (e) { /* ignore */ }
         this.currentUser = null;
         sessionStorage.removeItem('YAS_currentUser');
+        sessionStorage.removeItem('YAS_userRole');
+        localStorage.removeItem('loggedInStaff');
         window.location.href = 'admin.html';
     }
 

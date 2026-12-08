@@ -146,6 +146,7 @@
 
         // Logout function
         function staffLogout() {
+            fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
             localStorage.removeItem('loggedInStaff');
             window.location.href = 'staff-login.html?redirect=bulk-customer.html';
         }
