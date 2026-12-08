@@ -250,7 +250,19 @@ router.post('/', async (req, res) => {
         });
 
         console.log('📝 Inserting request to Supabase:', newRequest);
-        const { data, error } = await supabase.from('requests').insert([newRequest]).select();
+        let { data, error } = await supabase.from('requests').insert([newRequest]).select();
+
+        // The hardware columns arrive with their own migration. Until it runs, a request
+        // that carries them must still save, so drop them and retry once.
+        if (error && Object.keys(hardwareFields).some(key => newRequest[hardwareFields[key]] !== undefined)) {
+            console.warn('⚠️ Retrying the insert without HWiNFO fields:', error.message);
+            const fallback = { ...newRequest };
+            Object.keys(hardwareFields).forEach(key => { delete fallback[hardwareFields[key]]; });
+            const retry = await supabase.from('requests').insert([fallback]).select();
+            data = retry.data;
+            error = retry.error;
+        }
+
         if (error) {
             console.error('❌ Supabase error:', error);
             throw error;
