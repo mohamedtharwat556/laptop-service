@@ -261,7 +261,6 @@ router.put('/:id', async (req, res) => {
 
         const updateData = {
             full_name: req.body.full_name || req.body.fullName,
-            recorded_by: req.body.recorded_by || req.body.recordedBy,
             phone: req.body.phone,
             employee_name: req.body.employee_name || req.body.employeeName,
             laptop_brand: req.body.laptop_brand || req.body.laptopBrand,
