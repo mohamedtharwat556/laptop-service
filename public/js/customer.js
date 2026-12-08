@@ -3,21 +3,6 @@
  * Handles maintenance requests and tracking for customers
  */
 
-// HWiNFO hardware readings are optional: empty inputs stay out of the payload.
-function hwValue(form, name) {
-    const field = form.querySelector('[name="' + name + '"]');
-    return field ? field.value.trim() : '';
-}
-function toNum(value) {
-    if (value === undefined || value === null || String(value).trim() === '') return undefined;
-    const n = Number(value);
-    return Number.isFinite(n) ? n : undefined;
-}
-function toText(value) {
-    if (value === undefined || value === null || String(value).trim() === '') return undefined;
-    return String(value).trim();
-}
-
 class CustomerManager {
     constructor() {
         this.currentRequest = null;
@@ -67,15 +52,6 @@ class CustomerManager {
             laptopBrand: formData.laptopBrand,
             laptopModel: formData.laptopModel,
             serialNumber: formData.serialNumber,
-            batteryWearPct: toNum(formData.batteryWearPct),
-            diskHealth: toText(formData.diskHealth),
-            diskTempC: toNum(formData.diskTempC),
-            cpuModel: toText(formData.cpuModel),
-            ramType: toText(formData.ramType),
-            ramSpeedMhz: toNum(formData.ramSpeedMhz),
-            motherboardModel: toText(formData.motherboardModel),
-            gpuModel: toText(formData.gpuModel),
-            cpuTempC: toNum(formData.cpuTempC),
             receivedDate: formData.receivedDate,
             problemDescription: formData.problemDescription,
             priority: formData.priority || 'Medium',
@@ -362,15 +338,6 @@ class CustomerManager {
                 laptopBrand: form.querySelector('[name="laptopBrand"]').value,
                 laptopModel: form.querySelector('[name="laptopModel"]').value,
                 serialNumber: form.querySelector('[name="serialNumber"]').value,
-                batteryWearPct: hwValue(form, 'batteryWearPct'),
-                diskHealth: hwValue(form, 'diskHealth'),
-                diskTempC: hwValue(form, 'diskTempC'),
-                cpuModel: hwValue(form, 'cpuModel'),
-                ramType: hwValue(form, 'ramType'),
-                ramSpeedMhz: hwValue(form, 'ramSpeedMhz'),
-                motherboardModel: hwValue(form, 'motherboardModel'),
-                gpuModel: hwValue(form, 'gpuModel'),
-                cpuTempC: hwValue(form, 'cpuTempC'),
                 receivedDate: form.querySelector('[name="receivedDate"]').value,
                 problemDescription: form.querySelector('[name="problemDescription"]').value,
                 priority: form.querySelector('[name="priority"]') ? form.querySelector('[name="priority"]').value : 'Medium',
