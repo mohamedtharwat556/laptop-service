@@ -561,7 +561,8 @@ class AdminManager {
         sessionStorage.removeItem('hikvisionAuthenticated');
         this.currentUser = null;
         this.userRole = null;
-        window.location.href = 'index.html';
+        // Stay on the dashboard so the login screen comes up, not the public homepage
+        window.location.href = 'admin.html';
     }
 
     /**
@@ -1665,7 +1666,7 @@ class AdminManager {
     logout() {
         this.currentUser = null;
         sessionStorage.removeItem('YAS_currentUser');
-        window.location.href = 'index.html';
+        window.location.href = 'admin.html';
     }
 
     /**

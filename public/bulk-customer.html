@@ -54,7 +54,6 @@
                     <select class="form-input" name="requestType" required id="requestTypeSelect">
                         <option value="single">طلب عادي</option>
                         <option value="bulk" selected>طلب جملة</option>
-                        <option value="company">موظفي الشركة</option>
                     </select>
                 </div>
                 <!-- Customer Information -->
@@ -133,10 +132,16 @@
     <script src="js/storage-api.js"></script>
     <script src="js/app.js"></script>
     <script>
-        // Check if staff is logged in
+        // Check if staff is logged in — registration is for شروق and the main admin only
         const loggedInStaff = localStorage.getItem('loggedInStaff');
         if (!loggedInStaff) {
             window.location.href = 'staff-login.html?redirect=bulk-customer.html';
+        } else {
+            let staffAccount = {};
+            try { staffAccount = JSON.parse(loggedInStaff) || {}; } catch (e) { staffAccount = {}; }
+            if (['شروق', 'Admin2026'].indexOf(staffAccount.username) === -1) {
+                window.location.href = 'admin.html';
+            }
         }
 
         // Logout function

@@ -104,7 +104,7 @@ app.post('/api/data', async (req, res) => {
 });
 
 // Staff sessions: the data endpoints require one, the public pages do not.
-const { authRouter, requireStaff, guardWrites, allowData } = require('./server/auth');
+const { authRouter, requireStaff, requireApprover, guardWrites, allowData } = require('./server/auth');
 app.use('/api/auth', authRouter);
 
 // Public read-only: the public pages may read the product list and the staff
@@ -135,7 +135,8 @@ app.get('/api/staff-names', async (req, res) => {
 // its own routes: register is public, everything else is Admin2026 only.
 app.use('/api/staff', require('./routes/staff-accounts'));
 
-app.use('/api/users', requireStaff, allowData('users'), usersRoutes);
+// User management is the approving account's alone - company and staff get 403.
+app.use('/api/users', requireStaff, requireApprover, usersRoutes);
 app.use('/api/requests', guardWrites, allowData('requests'), requestsRoutes);
 app.use('/api/products', publicReads, productsRoutes);
 app.use('/api/bulk-requests', guardWrites, allowData('bulk-requests'), bulkRequestsRoutes);
