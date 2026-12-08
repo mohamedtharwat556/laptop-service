@@ -56,7 +56,13 @@ class APIStorageManager {
         // The request lists and the rest of the staff data need a session.
         const staffPages = ['/admin.html', '/customer.html', '/company-customer.html', '/bulk-customer.html'];
         const isStaffPage = staffPages.some(p => window.location.pathname.endsWith(p));
+        // admin.html fills this cache itself from AdminManager.loadData(), so syncing
+        // here as well only repeats /users, /requests and /products a second time.
+        const isAdminPage = window.location.pathname.endsWith('/admin.html');
         try {
+            if (isAdminPage) {
+                return;
+            }
             if (!isStaffPage) {
                 const [products, names] = await Promise.all([
                     this.fetchAPI('/products').catch(() => null),

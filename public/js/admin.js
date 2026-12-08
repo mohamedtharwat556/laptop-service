@@ -115,12 +115,29 @@ class AdminManager {
             this.updateTodayTotalBadge();
             this.updateCriticalBadge();
 
-            // Close notification dropdown when clicking outside
-            document.addEventListener('click', (e) => {
-                const dropdown = document.getElementById('notificationDropdown');
-                const notificationBtn = document.getElementById('notificationBtn');
-                if (dropdown && notificationBtn && !dropdown.contains(e.target) && !notificationBtn.contains(e.target)) {
-                    dropdown.style.display = 'none';
+            // Close a notification panel on a click outside it, on Escape, or on its own bell.
+            const notifTypes = ['total', 'request', 'bulk', 'company'];
+            const closeOnOutsideClick = (e) => {
+                notifTypes.forEach(t => {
+                    const panel = document.getElementById(`${t}NotificationDropdown`);
+                    if (!panel || panel.style.display !== 'block') return;
+                    const btn = document.getElementById(`${t}NotificationBtn`);
+                    if (panel.contains(e.target)) return;
+                    if (btn && btn.contains(e.target)) return;
+                    panel.style.display = 'none';
+                });
+            };
+            document.addEventListener('click', closeOnOutsideClick);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' || e.key === 'Esc') {
+                    const open = notifTypes.some(t => {
+                        const panel = document.getElementById(`${t}NotificationDropdown`);
+                        return panel && panel.style.display === 'block';
+                    });
+                    if (open) {
+                        this.closeAllDropdowns();
+                        e.stopPropagation();
+                    }
                 }
             });
             
@@ -1312,23 +1329,21 @@ class AdminManager {
         const dropdownId = `${dropdownType}NotificationDropdown`;
         const dropdown = document.getElementById(dropdownId);
 
-        console.log(`🔔 Toggling dropdown: type=${type}, dropdownType=${dropdownType}, dropdownId=${dropdownId}`);
-        console.log(`🔔 Dropdown element found: ${dropdown !== null}`);
-        console.log(`🔔 Current display style: ${dropdown ? dropdown.style.display : 'N/A'}`);
+        // A second press on the same bell closes the panel it just opened.
+        const wasOpen = !!(dropdown && dropdown.style.display === 'block');
 
-        // Close all dropdowns first
-        ['request', 'bulk', 'company', 'total'].forEach(t => {
-            const d = document.getElementById(`${t}NotificationDropdown`);
-            if (d) d.style.display = 'none';
-        });
+        this.closeAllDropdowns();
 
-        if (dropdown) {
-            dropdown.style.display = 'block';
-            console.log(`🔔 Set display to block, current display: ${dropdown.style.display}`);
-            this.renderNotificationDropdown(type);
-        } else {
+        if (!dropdown) {
             console.error(`Dropdown element not found: ${dropdownId}`);
+            return;
         }
+        if (wasOpen) {
+            return;
+        }
+
+        dropdown.style.display = 'block';
+        this.renderNotificationDropdown(type);
     }
 
     /**
@@ -1514,7 +1529,12 @@ class AdminManager {
         console.log(`🔔 Total today: ${totalToday}, Unread: ${unreadTodayCount}, Normal: ${todayNormal.length}, Bulk: ${todayBulk.length}, Company: ${todayCompany.length}`);
 
         const htmlContent = `
-            <div style="padding: 1rem; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.05));">
+            <div style="padding: 1rem; background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(37, 99, 235, 0.05)); position: relative;">
+                <!-- Close button -->
+                <button type="button" onclick="event.stopPropagation(); adminManager.closeAllDropdowns()" title="إغلاق" aria-label="إغلاق"
+                        style="position: absolute; top: 0.5rem; left: 0.5rem; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.06); border: none; border-radius: 8px; color: #64748b; cursor: pointer; font-size: 0.9rem;">
+                    <i class="fas fa-times"></i>
+                </button>
                 <!-- Header with animated icon -->
                 <div style="text-align: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(59, 130, 246, 0.2);">
                     <div style="font-size: 1.5rem; margin-bottom: 0.25rem; animation: pulse 2s infinite;">🔔</div>
@@ -1744,6 +1764,16 @@ class AdminManager {
             this.products = this.convertToCamelCase(Array.isArray(productsRes) ? productsRes : []);
             this.bulkRequests = this.convertToCamelCase(Array.isArray(bulkRequestsRes) ? bulkRequestsRes : []);
             this.companyRequests = this.convertToCamelCase(Array.isArray(companyRequestsRes) ? companyRequestsRes : []);
+
+            // Keep the shared storage cache in step with what we just fetched, so the
+            // storage.* readers and the offline fallback do not need a second sync.
+            try {
+                storage.cache.users = Array.isArray(usersRes) ? usersRes : [];
+                storage.cache.requests = Array.isArray(requestsRes) ? requestsRes : [];
+                storage.cache.products = Array.isArray(productsRes) ? productsRes : [];
+                storage.cache.orders = Array.isArray(ordersRes) ? ordersRes : [];
+                storage.saveToCache();
+            } catch (e) { /* cache is best-effort */ }
 
             console.log('📊 Loaded bulk requests:', this.bulkRequests);
             console.log('📊 Bulk requests count:', this.bulkRequests.length);
