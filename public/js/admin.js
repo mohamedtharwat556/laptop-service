@@ -1787,6 +1787,7 @@ class AdminManager {
                 console.log('🔍 First bulk request devices count:', this.bulkRequests[0].devices?.length || 0);
             }
 
+            this._dataLoaded = true;
             console.log(`✅ Data loaded: ${this.requests.length} requests, ${this.products.length} products, ${this.bulkRequests.length} bulk requests`);
 
             // Wait a moment then update total badge with today's requests
@@ -3743,8 +3744,11 @@ class AdminManager {
             }
         });
 
-        // Load fresh data from API
-        await this.loadData();
+        // Data is loaded once per page load; switching sections only renders it.
+        // Actions that change data call loadData() themselves.
+        if (!this._dataLoaded) {
+            await this.loadData();
+        }
 
         // Render section content
         switch (section) {
