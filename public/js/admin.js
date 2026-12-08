@@ -2862,6 +2862,20 @@ class AdminManager {
         }
     }
 
+    /** Remove a rejected registration for good (approver only). */
+    async deleteStaffRequest(id) {
+        if (!confirm('تحذف الطلب المرفوض ده نهائي؟ مش هينفع ترجعه.')) return;
+        try {
+            const response = await fetch(`/api/staff/requests/${id}/delete`, { method: 'POST' });
+            if (!response.ok) throw new Error('failed');
+            toast.success('تم حذف الطلب');
+            await this.switchSection('users');
+        } catch (error) {
+            console.error('Error deleting staff request:', error);
+            toast.error('فشل حذف الطلب');
+        }
+    }
+
     /**
      * The approval queue: who asked, what username, when, and the two buttons.
      */
@@ -2928,7 +2942,12 @@ class AdminManager {
                     <span style="font-weight:600; color:#334155;">${this.escapeHtml(request.name)}</span>
                     <span style="color:#64748b; font-size:0.85rem;"> — ${this.escapeHtml(request.username)}</span>
                 </div>
-                <span style="background:#FEE2E2; color:#B91C1C; border-radius:999px; padding:0.2rem 0.7rem; font-size:0.8rem; font-weight:600;">مرفوض</span>
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <span style="background:#FEE2E2; color:#B91C1C; border-radius:999px; padding:0.2rem 0.7rem; font-size:0.8rem; font-weight:600;">مرفوض</span>
+                    <button class="btn btn-danger" style="padding:0.25rem 0.5rem; font-size:0.75rem;" onclick="adminManager.deleteStaffRequest(${request.id})" title="حذف الطلب">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
             </div>
         `).join('');
 

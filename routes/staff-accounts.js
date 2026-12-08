@@ -126,6 +126,23 @@ router.post('/requests/:id/reject', requireApprover, async (req, res) => {
     }
 });
 
+// Remove a rejected (or still pending) registration for good. Approver only.
+router.post('/requests/:id/delete', requireApprover, async (req, res) => {
+    const id = parseInt(req.params.id, 10);
+    if (!id) return res.status(400).json({ error: 'invalid_id', message: 'طلب غير صحيح' });
+    try {
+        const deleted = await staffAccounts.deleteRequestById(id);
+        if (!deleted) return res.status(404).json({ error: 'not_found', message: 'الطلب مش موجود أو اتحوّل لحساب مفعّل' });
+        res.json({ ok: true });
+    } catch (error) {
+        if (staffAccounts.isSetupError(error)) {
+            return res.status(503).json({ error: 'setup_needed', message: SETUP });
+        }
+        console.error('Error deleting staff request:', error);
+        res.status(500).json({ error: 'server_error', message: 'حصلت مشكلة، جرب تاني' });
+    }
+});
+
 // The accounts the owner can delete: the built-in ones plus the approved staff.
 router.get('/accounts', requireApprover, async (req, res) => {
     try {

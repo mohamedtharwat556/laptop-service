@@ -180,6 +180,18 @@ async function listDeleted() {
     return data || [];
 }
 
+/** Remove a registration that was never approved (pending or rejected). */
+async function deleteRequestById(id) {
+    const { data, error } = await db()
+        .from(TABLE)
+        .delete()
+        .eq('id', id)
+        .in('status', ['pending', 'rejected'])
+        .select();
+    if (error) throw error;
+    return (data && data.length) ? data[0] : null;
+}
+
 async function deleteById(id) {
     const { error } = await db().from(TABLE).delete().eq('id', id);
     if (error) throw error;
@@ -210,5 +222,6 @@ module.exports = {
     markDeleted,
     listDeleted,
     deleteById,
+    deleteRequestById,
     countActiveAdmins
 };
